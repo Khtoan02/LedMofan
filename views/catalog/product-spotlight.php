@@ -23,39 +23,39 @@ $this->renderHeader($header_type ?? 'default');
 $image_url = get_the_post_thumbnail_url($product_id, 'full') ?: wc_placeholder_img_src('woocommerce_single');
 ?>
 
-<main class="bg-slate-950 text-white pt-36 md:pt-64">
-    <section class="relative overflow-hidden border-b border-white/10">
-        <div class="absolute inset-0 opacity-20">
-            <img src="<?php echo esc_url($image_url); ?>" alt="" class="h-full w-full object-cover blur-sm scale-105">
+<main class="bg-white text-slate-800 pt-36 md:pt-64">
+    <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-cyan-50/20 to-white">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <img src="<?php echo esc_url($image_url); ?>" alt="" class="h-full w-full object-cover blur-md scale-105">
         </div>
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/95 to-slate-900/70"></div>
+        <div class="absolute inset-0 mofan-tech-grid opacity-15 pointer-events-none"></div>
 
         <div class="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-4 py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
             <div>
-                <span class="inline-flex rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">
+                <span class="inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-mofan-cyan shadow-xs">
                     <?php echo esc_html__('Sản phẩm nổi bật', 'ledmofan'); ?>
                 </span>
-                <h1 class="mt-6 text-4xl font-black leading-tight sm:text-6xl">
+                <h1 class="mt-6 text-4xl font-black leading-tight sm:text-6xl text-slate-900">
                     <?php echo esc_html($product->get_name()); ?>
                 </h1>
                 <?php if ($product->get_short_description()) : ?>
-                    <div class="mt-6 max-w-2xl text-base leading-8 text-slate-300">
+                    <div class="mt-6 max-w-2xl text-base leading-8 text-slate-600">
                         <?php echo wp_kses_post(apply_filters('woocommerce_short_description', $product->get_short_description())); ?>
                     </div>
                 <?php endif; ?>
                 <?php if ($product->get_price_html()) : ?>
-                    <div class="mt-7 text-2xl font-extrabold text-amber-300">
+                    <div class="mt-7 text-2xl font-extrabold text-mofan-cyan">
                         <?php echo wp_kses_post($product->get_price_html()); ?>
                     </div>
                 <?php endif; ?>
-                <a href="#chi-tiet-san-pham" class="mt-8 inline-flex items-center rounded-full bg-red-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-red-500">
+                <a href="#chi-tiet-san-pham" class="mt-8 inline-flex items-center rounded-full bg-mofan-cyan px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-mofan-cyanDark hover:shadow-cyan-500/25">
                     <?php echo esc_html__('Xem cấu hình và báo giá', 'ledmofan'); ?>
                 </a>
             </div>
 
             <div class="relative mx-auto w-full max-w-xl">
-                <div class="absolute inset-8 rounded-full bg-red-600/20 blur-3xl"></div>
-                <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($product->get_name()); ?>" class="relative aspect-square w-full rounded-3xl border border-white/10 object-cover shadow-2xl">
+                <div class="absolute inset-8 rounded-full bg-mofan-cyan/15 blur-3xl pointer-events-none"></div>
+                <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($product->get_name()); ?>" class="relative aspect-square w-full rounded-3xl border border-slate-200 object-cover shadow-xl bg-white">
             </div>
         </div>
     </section>

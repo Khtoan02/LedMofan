@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * The template for displaying product content in the single-product.php template
  *
@@ -90,9 +90,9 @@ $price_html = $product->get_price_html();
                 </div>
 
                 <!-- Mobile Sub-row: Price on Mobile -->
-                <div class="flex lg:hidden items-center gap-1.5 text-xs font-bold text-[#D90429]">
-                    <div class="sp-sticky-price-inline text-xs font-extrabold text-[#D90429] flex items-baseline gap-1">
-                        <?php echo ! empty( $price_html ) ? $price_html : '<span class="text-xs font-extrabold text-[#D90429]">Liên hệ</span>'; ?>
+                <div class="flex lg:hidden items-center gap-1.5 text-xs font-bold text-mofan-cyan">
+                    <div class="sp-sticky-price-inline text-xs font-extrabold text-mofan-cyan flex items-baseline gap-1">
+                        <?php echo ! empty( $price_html ) ? $price_html : '<span class="text-xs font-extrabold text-mofan-cyan">Liên hệ</span>'; ?>
                     </div>
                 </div>
             </div>
@@ -108,7 +108,7 @@ $price_html = $product->get_price_html();
                 
                 <!-- CTA Button -->
                 <a href="<?php echo esc_url( ledmofan_managed_page_url( 'contact' ) ); ?>"
-                   class="bg-[#D90429] hover:bg-[#b90323] text-white font-bold px-3.5 sm:px-7 py-1.5 sm:py-2 lg:py-2.5 rounded-lg lg:rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 text-[11px] sm:text-xs lg:text-sm uppercase tracking-wider shadow-md hover:-translate-y-0.5 whitespace-nowrap">
+                   class="bg-mofan-cyan hover:bg-mofan-blue text-white font-bold px-3.5 sm:px-7 py-1.5 sm:py-2 lg:py-2.5 rounded-lg lg:rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 text-[11px] sm:text-xs lg:text-sm uppercase tracking-wider shadow-md hover:-translate-y-0.5 whitespace-nowrap">
                     <i class="ph-bold ph-headset text-sm lg:text-base"></i>
                     <span class="hidden sm:inline">Nhận Báo Giá Ngay</span>
                     <span class="inline sm:hidden">Nhận báo giá</span>
@@ -121,7 +121,7 @@ $price_html = $product->get_price_html();
     <section class="relative pt-4 pb-12 lg:pb-20 flex items-center sp-hero-section overflow-hidden">
         <!-- Subtle Glow Background -->
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1440px] h-full pointer-events-none -z-10 flex justify-between">
-            <div class="w-[30rem] h-[30rem] bg-red-50 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 -ml-20 mt-10"></div>
+            <div class="w-[30rem] h-[30rem] bg-cyan-50 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 -ml-20 mt-10"></div>
             <div class="w-[30rem] h-[30rem] bg-gray-100 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 mr-10 mt-40"></div>
         </div>
 
@@ -140,8 +140,8 @@ $price_html = $product->get_price_html();
                         $terms = get_the_terms( $product->get_id(), 'product_cat' );
                         $cat_name = ( ! empty( $terms ) ) ? esc_html( $terms[0]->name ) : 'Sản phẩm';
                         ?>
-                        <div class="inline-flex items-center border border-red-200 px-3 py-1.5 bg-red-50 text-red-600 text-xs lg:text-sm font-bold rounded-full mb-4 tracking-widest shadow-sm">
-                            <span class="w-2 h-2 rounded-full bg-red-500 mr-2 animate-pulse"></span> <?php echo strtoupper( $cat_name ); ?>
+                        <div class="inline-flex items-center border border-cyan-200 px-3 py-1.5 bg-cyan-50 text-mofan-cyan text-xs lg:text-sm font-bold rounded-full mb-4 tracking-widest shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-mofan-cyan mr-2 animate-pulse"></span> <?php echo strtoupper( $cat_name ); ?>
                         </div>
 
                         <!-- Product Title H1 -->
@@ -171,7 +171,7 @@ $price_html = $product->get_price_html();
                         </div>
 
                         <a href="<?php echo esc_url( ledmofan_managed_page_url( 'contact' ) ); ?>"
-                           class="w-full sm:w-auto bg-[#D90429] hover:bg-[#b90323] text-white font-bold px-10 py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-[0_10px_20px_rgba(217,4,41,0.20)] hover:-translate-y-1 text-sm lg:text-base uppercase tracking-wider whitespace-nowrap">
+                           class="w-full sm:w-auto bg-gradient-to-r from-mofan-cyan to-mofan-blue hover:opacity-95 text-white font-bold px-10 py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-[0_10px_20px_rgba(45,175,201,0.25)] hover:-translate-y-1 text-sm lg:text-base uppercase tracking-wider whitespace-nowrap">
                             <i class="ph-bold ph-headset text-lg opacity-90"></i> Nhận Báo Giá Ngay
                         </a>
                     </div>
@@ -293,13 +293,13 @@ $price_html = $product->get_price_html();
                 <!-- Tab Headers -->
                 <div class="flex border-b border-gray-200 bg-white rounded-t-xl p-2 gap-2">
                     <button @click="activeTab = 'info'" 
-                            :class="activeTab === 'info' ? 'bg-[#D90429] text-white' : 'text-gray-600 hover:bg-gray-50'"
+                            :class="activeTab === 'info' ? 'bg-mofan-cyan text-white shadow-md' : 'text-gray-600 hover:bg-gray-50'"
                             class="px-5 py-3 rounded-lg font-bold text-sm transition-all duration-200 flex items-center gap-2">
                         <i class="ph-bold ph-file-text"></i>
                         Thông tin sản phẩm
                     </button>
                     <button @click="activeTab = 'specs'" 
-                            :class="activeTab === 'specs' ? 'bg-[#D90429] text-white' : 'text-gray-600 hover:bg-gray-50'"
+                            :class="activeTab === 'specs' ? 'bg-mofan-cyan text-white shadow-md' : 'text-gray-600 hover:bg-gray-50'"
                             class="px-5 py-3 rounded-lg font-bold text-sm transition-all duration-200 flex items-center gap-2">
                         <i class="ph-bold ph-sliders"></i>
                         Thông số sản phẩm
@@ -387,7 +387,7 @@ $price_html = $product->get_price_html();
                              :class="expanded ? 'sticky bottom-6 z-[120] mt-8 pb-4 w-fit mx-auto' : 'text-center mt-4 border-t border-gray-100 pt-4'"
                              class="transition-all duration-300">
                             <button @click="if (expanded) { expanded = false; window.scrollTo({ top: $refs.content.getBoundingClientRect().top + window.scrollY - 180, behavior: 'smooth' }); } else { expanded = true; }" 
-                                    :class="expanded ? 'inline-flex items-center gap-2 bg-[#D90429] hover:bg-[#b90323] text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5' : 'inline-flex items-center gap-1 text-xs font-bold text-[#D90429] hover:text-red-700 transition-colors uppercase tracking-wider'">
+                                    :class="expanded ? 'inline-flex items-center gap-2 bg-mofan-cyan hover:bg-mofan-blue text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5' : 'inline-flex items-center gap-1 text-xs font-bold text-mofan-cyan hover:text-cyan-700 transition-colors uppercase tracking-wider'">
                                 <span x-text="expanded ? 'Thu gọn nội dung' : 'Xem thêm chi tiết'"></span>
                                 <i class="ph-bold" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
                             </button>
@@ -449,12 +449,12 @@ $price_html = $product->get_price_html();
 
                             <div class="space-y-4" x-data="{ openFaq: 0 }">
                               <?php foreach ($faq['items'] as $faq_idx => $faqItem): ?>
-                                <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/40 p-4 transition-all duration-300 open:border-[#D90429]/30 open:bg-white open:shadow-[0_15px_30px_rgba(217,4,41,0.03)]"
+                                <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/40 p-4 transition-all duration-300 open:border-mofan-cyan/50 open:bg-white open:shadow-[0_15px_30px_rgba(217,4,41,0.03)]"
                                   :open="openFaq === <?php echo $faq_idx; ?>"
                                   @toggle="if ($event.target.open) openFaq = <?php echo $faq_idx; ?>">
-                                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xs md:text-sm font-heading font-extrabold text-slate-800 transition-colors hover:text-[#D90429] group-open:text-[#D90429] [&_::-webkit-details-marker]:hidden">
+                                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xs md:text-sm font-heading font-extrabold text-slate-800 transition-colors hover:text-mofan-cyan group-open:text-mofan-cyan [&_::-webkit-details-marker]:hidden">
                                     <span><?php echo esc_html($faqItem['question']); ?></span>
-                                    <i class="ph-bold ph-caret-down text-slate-500 transition-transform duration-300 group-open:text-[#D90429] group-open:rotate-180 text-xs md:text-sm"></i>
+                                    <i class="ph-bold ph-caret-down text-slate-500 transition-transform duration-300 group-open:text-mofan-cyan group-open:rotate-180 text-xs md:text-sm"></i>
                                   </summary>
                                   <div class="border-t border-slate-100 mt-3 pt-3 text-[12px] md:text-xs leading-relaxed text-slate-600 prose prose-slate max-w-none">
                                     <?php echo wp_kses_post($faqItem['answer']); ?>
@@ -469,7 +469,7 @@ $price_html = $product->get_price_html();
                     <!-- Tab 2: Specs content -->
                     <div x-show="activeTab === 'specs'" x-transition:enter="transition ease-out duration-200" style="display: none;">
                         <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2 border-b border-gray-100 pb-3">
-                            <i class="ph-bold ph-sliders text-[#D90429]"></i>
+                            <i class="ph-bold ph-sliders text-mofan-cyan"></i>
                             Thông số kỹ thuật chi tiết
                         </h3>
                         <div class="specs-table-wrapper overflow-hidden rounded-xl border border-gray-100 text-xs">
@@ -492,7 +492,7 @@ $price_html = $product->get_price_html();
                 <!-- Widget 1: Sản phẩm cùng danh mục -->
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                     <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-                        <i class="ph-bold ph-squares-four text-[#D90429]"></i>
+                        <i class="ph-bold ph-squares-four text-mofan-cyan"></i>
                         Sản phẩm cùng danh mục
                     </h3>
                     <div class="space-y-4">
@@ -521,10 +521,10 @@ $price_html = $product->get_price_html();
                                             <?php the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110' ) ); ?>
                                         </a>
                                         <div class="min-w-0 flex-1">
-                                            <a href="<?php the_permalink(); ?>" class="text-xs font-semibold text-gray-800 hover:text-[#D90429] transition-colors line-clamp-2 leading-tight">
+                                            <a href="<?php the_permalink(); ?>" class="text-xs font-semibold text-gray-800 hover:text-mofan-cyan transition-colors line-clamp-2 leading-tight">
                                                 <?php the_title(); ?>
                                             </a>
-                                            <div class="text-[11px] font-bold text-[#D90429] mt-0.5">
+                                            <div class="text-[11px] font-bold text-mofan-cyan mt-0.5">
                                                 <?php echo ! empty( $rel_price ) ? $rel_price : 'Liên hệ tư vấn'; ?>
                                             </div>
                                         </div>
@@ -548,7 +548,7 @@ $price_html = $product->get_price_html();
                 <!-- Widget 3: Bài viết mới nhất -->
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                     <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-                        <i class="ph-bold ph-newspaper text-[#D90429]"></i>
+                        <i class="ph-bold ph-newspaper text-mofan-cyan"></i>
                         Tin tức công nghệ LED
                     </h3>
                     <div class="space-y-4">
@@ -568,7 +568,7 @@ $price_html = $product->get_price_html();
                                         <?php the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110' ) ); ?>
                                     </a>
                                     <div class="min-w-0 flex-1">
-                                        <a href="<?php the_permalink(); ?>" class="text-xs font-semibold text-gray-800 hover:text-[#D90429] transition-colors line-clamp-2 leading-tight">
+                                        <a href="<?php the_permalink(); ?>" class="text-xs font-semibold text-gray-800 hover:text-mofan-cyan transition-colors line-clamp-2 leading-tight">
                                             <?php the_title(); ?>
                                         </a>
                                         <span class="text-[10px] text-gray-400"><?php echo get_the_date('d/m/Y'); ?></span>

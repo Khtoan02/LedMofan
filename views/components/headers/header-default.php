@@ -19,40 +19,63 @@
 
   <style>
     :root {
-      --mofan-dark: #111B24;
-      --mofan-dark-deep: #0B1219;
       --mofan-cyan: #2DAFC9;
-      --mofan-cyan-light: #38C0DB;
+      --mofan-cyan-light: #E6F7FA;
       --mofan-cyan-dark: #1B7C91;
       --mofan-green: #8CCA40;
-      --mofan-green-soft: #F0F9E8;
+      --mofan-green-soft: #F2F9EC;
+      --mofan-green-dark: #70A630;
       --mofan-red: #C93345;
-      --mofan-surface: #F6F8F7;
-      --mofan-ink: #0F1720;
+      --mofan-red-soft: #FDF2F4;
+      --mofan-surface: #FFFFFF;
+      --mofan-bg: #F8FAFC;
+      --mofan-ink: #0F172A;
       --mofan-muted: #64748B;
-      --mofan-gradient-shell: linear-gradient(135deg, #162430 0%, #111B24 55%, #0B1219 100%);
-      --mofan-gradient-panel: linear-gradient(135deg, #1A2936 0%, #111B24 100%);
+      --mofan-dark: #0F172A;
+      --mofan-dark-deep: #020617;
+      --mofan-border: #E2E8F0;
+      --mofan-gradient-shell: #FFFFFF;
+      --mofan-gradient-panel: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 50%, #F0FDF4 100%);
       --mofan-gradient-line: linear-gradient(90deg, #2DAFC9 0%, #8CCA40 100%);
     }
 
-    /* Core Critical Header Styles */
+    /* Core Critical Header Styles - Clean Light Mode */
     .site-header {
       position: fixed;
       top: 0;
       left: 0;
       z-index: 200;
       width: 100%;
+      background: #FFFFFF !important;
+      border-bottom: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.06);
     }
     .mofan-brand-shell {
-      background: var(--mofan-gradient-shell) !important;
+      background: #FFFFFF !important;
     }
     .mofan-accent-line {
       background: var(--mofan-gradient-line) !important;
     }
     .hdr-logo img, #hdr-logo-el img {
-      height: 60px;
-      width: auto;
+      height: 42px !important;
+      max-height: 44px !important;
+      width: auto !important;
       object-fit: contain;
+    }
+    @media (min-width: 1280px) {
+      .hdr-logo img, #hdr-logo-el img {
+        height: 44px !important;
+        max-height: 46px !important;
+      }
+    }
+    @media (min-width: 1024px) {
+      .group\/navitem:hover > .mega-menu-wrapper,
+      .group\\/navitem:hover > .mofan-nav-dropdown {
+        display: flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+      }
     }
     @media (max-width: 1023px) {
       .mofan-desktop-navigation {
@@ -69,9 +92,8 @@
       display: none !important;
     }
 
-    /* Prevent home-critical.css from applying transform: translate(-50%, -50%) which misaligns the drum stamp on homepage */
     .hdr-logo-ds {
-      transform: none !important;
+      display: none !important;
     }
 
     php-block {
@@ -84,7 +106,7 @@
     }
 
     .mobile-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(100, 116, 139, 0.25);
       border-radius: 99px;
     }
   </style>
@@ -152,615 +174,285 @@
   <!-- ═══════════════════════════════════════════════════════════
      SITE HEADER – LED Mofan Brand Navigation
      ═══════════════════════════════════════════════════════════ -->
-  <header id="site-header" x-data="{ mobile: false, scrolled: false }" @scroll.window="scrolled = (window.scrollY > 80)"
-    class="site-header fixed top-0 left-0 z-[200] w-full transition-transform duration-500 ease-out"
-    :class="scrolled ? 'translate-y-[-1px] is-scrolled' : ''">
+  <header id="site-header" x-data="{ mobile: false, scrolled: false, searchOpen: false }" @scroll.window="scrolled = (window.scrollY > 30)"
+    class="site-header fixed top-0 left-0 z-[200] w-full transition-all duration-300 ease-out bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
+    :class="scrolled ? 'shadow-md bg-white/98' : 'bg-white/95'">
 
-    <div class="mofan-desktop-navigation hidden lg:block">
+    <!-- ══ Technical Accent Line ══ -->
+    <div class="h-[2.5px] w-full relative z-30 mofan-accent-line"></div>
 
-      <!-- ══ Sắc nét Technical Accent Line ══ -->
-      <div class="h-[3px] w-full relative z-20 mofan-accent-line"></div>
+    <!-- ══ SINGLE UNIFIED NAVBAR (DESKTOP) ══ -->
+    <div class="mofan-desktop-navigation hidden lg:block w-full relative">
+      <div class="max-w-[1560px] mx-auto px-4 lg:px-8 h-[74px] flex items-center justify-between gap-6 relative z-20">
 
-      <!-- ══ KHỐI NỀN THAN ĐẬM (MONOLITHIC WRAPPER - WITHOUT OVERFLOW-HIDDEN) ══ -->
-      <div class="w-full relative">
-
-        <!-- LỚP NỀN MOFAN TECHNICAL BACKDROP -->
-        <div class="absolute inset-0 mofan-brand-shell overflow-hidden pointer-events-none z-0">
-          <div class="absolute inset-0 opacity-[0.06] mofan-module-grid"></div>
+        <!-- 1. LOGO -->
+        <div class="hdr-logo shrink-0" id="hdr-logo-el">
+          <a href="<?php echo esc_url(home_url('/')); ?>" class="hdr-logo-link block py-1.5 focus:outline-none" aria-label="LED Mofan - Trang chủ">
+            <img src="<?php echo esc_url($logo); ?>" alt="LED Mofan" class="h-[42px] xl:h-[44px] w-auto object-contain transition-transform duration-300 hover:scale-[1.02]" />
+          </a>
         </div>
 
-        <!-- ══ BREAKING NEWS TICKER (Top Header Bar) ══ -->
-        <?php
-        $ticker_posts_query = new WP_Query([
-            'post_type'           => 'post',
-            'posts_per_page'      => 6,
-            'post_status'         => 'publish',
-            'orderby'             => 'date',
-            'order'               => 'DESC',
-            'ignore_sticky_posts' => true,
-        ]);
-        $ticker_items = [];
-        if ($ticker_posts_query->have_posts()) {
-            while ($ticker_posts_query->have_posts()) {
-                $ticker_posts_query->the_post();
-                $cats = get_the_category();
-                $cat_name = !empty($cats) ? $cats[0]->name : __('Tin mới', 'ledmofan');
-                $ticker_items[] = [
-                    'title'     => get_the_title(),
-                    'permalink' => get_permalink(),
-                    'category'  => $cat_name,
-                ];
-            }
-            wp_reset_postdata();
-        }
+        <!-- 2. STREAMLINED MENU -->
+        <nav class="flex items-center gap-1 xl:gap-2">
 
-        if (empty($ticker_items)) {
-            $ticker_items = [
-                ['title' => __('Lắp đặt màn hình LED P1.5 trong nhà cự ly nét cao cấp', 'ledmofan'), 'permalink' => ledmofan_managed_page_url('projects'), 'category' => __('Dự án', 'ledmofan')],
-                ['title' => __('LED Mofan cung cấp giải pháp hiển thị và màn hình ghép chính hãng', 'ledmofan'), 'permalink' => ledmofan_managed_page_url('blog'), 'category' => __('Tin tức', 'ledmofan')],
-                ['title' => __('Tuyển dụng Kỹ sư lắp đặt & vận hành màn hình LED chuyên nghiệp', 'ledmofan'), 'permalink' => ledmofan_managed_page_url('careers'), 'category' => __('Tuyển dụng', 'ledmofan')],
-            ];
-        }
-
-        $display_ticker = $ticker_items;
-        if (count($display_ticker) < 6) {
-            $display_ticker = array_merge($display_ticker, $display_ticker);
-            if (count($display_ticker) < 6) {
-                $display_ticker = array_merge($display_ticker, $display_ticker);
-            }
-        }
-        ?>
-        <div class="w-full relative z-10 py-1.5 border-b border-white/10" x-show="!scrolled"
-          x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 max-h-10"
-          x-transition:leave-end="opacity-0 max-h-0">
-          <div
-            class="max-w-[1440px] mx-auto px-4 lg:px-8 flex items-center justify-between gap-4 text-[11px] text-white/90 font-medium">
-            <div class="flex items-center gap-2 shrink-0 text-white/60">
-              <i class="ph-bold ph-calendar text-[11px]"></i>
-              <span><?php echo date_i18n('l, d/m/Y'); ?></span>
-            </div>
-            <div class="flex-1 overflow-hidden relative flex items-center gap-3">
-              <span
-                class="bg-white/15 text-white px-2 py-0.5 rounded text-[8px] font-extrabold uppercase tracking-wider shrink-0 animate-pulse border border-white/20">Tin
-                Mới</span>
-              <div class="relative w-full overflow-hidden h-4">
-                <div class="absolute whitespace-nowrap animate-marquee flex gap-12 text-white/80">
-                  <?php foreach ($display_ticker as $item): ?>
-                    <a href="<?php echo esc_url($item['permalink']); ?>" class="hover:text-[#fbbf24] transition-colors inline-flex items-center gap-1.5">
-                      <span>🔥 <strong class="text-white font-bold">[<?php echo esc_html($item['category']); ?>]</strong> <?php echo esc_html($item['title']); ?></span>
-                    </a>
-                  <?php endforeach; ?>
-                </div>
-              </div>
-            </div>
-            <a href="tel:0931056111"
-              class="shrink-0 text-mofan-cyan hover:text-white flex items-center gap-1.5 font-bold text-[10px] uppercase tracking-wider">
-              <i class="ph-fill ph-phone-call text-[11px]"></i> 0931.056.111
+          <!-- ── MÀN HÌNH LED (MEGA MENU) ── -->
+          <?php if (ledmofan_header_menu_enabled('led')): ?>
+          <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('led')" @mouseenter="openMenu()" @mouseleave="scheduleClose()">
+            <a href="<?php echo esc_url(ledmofan_header_menu_url('led')); ?>"
+              class="group relative font-sans font-semibold text-slate-800 hover:text-mofan-cyan flex items-center gap-1.5 px-3.5 xl:px-4 py-6 transition-colors whitespace-nowrap text-[15px] xl:text-[15.5px]">
+              <span><?php echo esc_html(ledmofan_header_menu_label('led')); ?></span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-mofan-cyan transition-transform duration-200" :class="open ? 'rotate-180 text-mofan-cyan' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] bg-gradient-to-r from-mofan-cyan to-mofan-green transition-all duration-300" :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
             </a>
+            <div x-show="open" x-cloak @click.away="open = false"
+              x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150"
+              x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
+              class="mega-menu-wrapper">
+              <?php get_template_part('views/components/headers/mega/led'); ?>
+            </div>
           </div>
-        </div>
+          <?php endif; ?>
 
-        <!-- ── TOP BAR: Logo & Search ── -->
-        <div id="hdr-top" class="w-full relative transition-all duration-300 ease-out py-3.5 lg:py-5"
-          :class="scrolled ? 'lg:!py-0 lg:!h-0 lg:!opacity-0 lg:!pointer-events-none overflow-hidden !py-2' : 'py-3.5 lg:py-5'">
-
-          <div
-            class="max-w-[1440px] mx-auto px-4 lg:px-8 flex items-center justify-between gap-6 lg:gap-12 relative z-10">
-
-            <!-- Logo -->
-            <div class="hdr-logo" id="hdr-logo-el">
-              <a href="<?php echo esc_url(home_url('/')); ?>" class="hdr-logo-link" aria-label="LED Mofan">
-                <img src="<?php echo esc_url($logo); ?>" alt="LED Mofan" class="h-[56px] sm:h-[64px] w-auto object-contain" />
-              </a>
-            </div>
-
-            <!-- SEARCH BAR (Sleek Glassmorphism) -->
-            <div class="hidden md:block flex-1 max-w-2xl">
-              <form method="get" action="<?php echo esc_url(home_url('/')); ?>" role="search" class="relative group">
-                <input type="search" name="s"
-                  placeholder="<?php esc_attr_e('Tìm sản phẩm, module LED, màn hình ghép, giải pháp...', 'ledmofan'); ?>"
-                  class="w-full rounded-full pl-12 pr-10 py-3 text-[13px] text-white placeholder-white/70 focus:outline-none transition-all duration-300 focus:bg-black/20 border border-white/20 focus:border-mofan-cyan"
-                  style="background: rgba(0, 0, 0, 0.15);" />
-                <span
-                  class="absolute left-4.5 top-1/2 -translate-y-1/2 text-white/60 group-hover:text-white transition-colors pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24"
-                    stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.602 10.602z" />
-                  </svg>
-                </span>
-                <span
-                  class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-white/50 border border-white/30 rounded px-1.5 py-0.5 font-sans pointer-events-none group-focus-within:hidden">⌘K</span>
-              </form>
-            </div>
-
-            <!-- HOTLINES -->
-            <div class="hidden lg:flex items-center gap-6 ml-auto text-white flex-shrink-0">
-              <!-- Kỹ thuật -->
-              <a href="tel:02866728779" class="flex items-center gap-3 group">
-                <div
-                  class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-white group-hover:scale-105 border border-white/30"
-                  style="background: rgba(255,255,255,0.1);">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white group-hover:text-mofan-cyan"
-                    fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
-                  </svg>
-                </div>
-                <div class="leading-tight">
-                  <span class="block text-[9px] font-bold uppercase tracking-widest text-slate-300">Kỹ thuật & CSKH</span>
-                  <span
-                    class="block text-[14px] font-extrabold tracking-wide font-display group-hover:text-mofan-green transition-colors">0286.672.8779</span>
-                </div>
-              </a>
-
-              <div class="w-[1px] h-8 bg-white/20"></div>
-
-              <!-- Báo giá -->
-              <a href="tel:0931056111" class="flex items-center gap-3 group">
-                <div
-                  class="w-10 h-10 rounded-full flex items-center justify-center relative transition-all duration-300 group-hover:scale-105 border border-mofan-green/60"
-                  style="background: rgba(140,202,64,0.15);">
-                  <span class="absolute inset-0 rounded-full animate-ping opacity-30 bg-mofan-green"></span>
-                  <svg xmlns="http://www.w3.org/2000/svg"
-                    class="w-4 h-4 text-mofan-green relative z-10 group-hover:text-white" fill="none" viewBox="0 0 24 24"
-                    stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.127-4.106-6.93-6.93l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25z" />
-                  </svg>
-                </div>
-                <div class="leading-tight">
-                  <span class="block text-[9px] font-bold uppercase tracking-widest text-mofan-green">Hotline báo giá</span>
-                  <span
-                    class="block text-[15px] font-extrabold tracking-wide text-white font-display">0931.056.111</span>
-                </div>
-              </a>
-            </div>
-
-            <!-- Mobile Toggle (Hidden in favor of bottom navigation bar) -->
-            <button @click="mobile = !mobile" class="hidden">
-              <svg x-show="!mobile" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          <!-- ── MÀN HÌNH GHÉP (MEGA MENU) ── -->
+          <?php if (ledmofan_header_menu_enabled('videowall')): ?>
+          <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('videowall')" @mouseenter="openMenu()" @mouseleave="scheduleClose()">
+            <a href="<?php echo esc_url(ledmofan_header_menu_url('videowall')); ?>"
+              class="group relative font-sans font-semibold text-slate-800 hover:text-mofan-cyan flex items-center gap-1.5 px-3.5 xl:px-4 py-6 transition-colors whitespace-nowrap text-[15px] xl:text-[15.5px]">
+              <span><?php echo esc_html(ledmofan_header_menu_label('videowall')); ?></span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-mofan-cyan transition-transform duration-200" :class="open ? 'rotate-180 text-mofan-cyan' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
-              <svg x-show="mobile" x-cloak class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
-            </button>
-
-          </div>
-        </div>
-
-        <!-- ── NAV BAR: BẮT ĐẦU TỪ TRÁI, GAP CỐ ĐỊNH CHUẨN PIXEL-PERFECT ── -->
-        <nav id="hdr-nav" class="hidden lg:block w-full transition-all duration-300 relative z-20 pt-1 pb-3"
-          :class="scrolled ? 'bg-mofan-dark shadow-lg !py-0' : 'pt-1 pb-3'">
-
-          <div class="max-w-[1440px] mx-auto px-4 lg:px-8 flex items-center justify-start w-full relative">
-
-            <!-- Compact Logo (Sticky mode) -->
-            <div
-              class="flex-shrink-0 transition-all duration-500 ease-in-out relative w-0 opacity-0 mr-0 pointer-events-none overflow-hidden"
-              :class="scrolled ? '!w-[115px] xl:!w-[125px] !opacity-100 !mr-5 lg:!mr-8 !pointer-events-auto' : 'w-0 opacity-0 mr-0 pointer-events-none'">
-              <div class="hdr-logo-ds"></div>
-              <a href="<?php echo esc_url(home_url('/')); ?>" :tabindex="scrolled ? 0 : -1" class="block relative z-10">
-                <img src="<?php echo esc_url($logo); ?>" alt="LED Mofan" class="h-7 w-auto object-contain rounded" />
-              </a>
+              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] bg-gradient-to-r from-mofan-cyan to-mofan-green transition-all duration-300" :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
+            </a>
+            <div x-show="open" x-cloak @click.away="open = false"
+              x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150"
+              x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
+              class="mega-menu-wrapper mega-sm">
+              <?php get_template_part('views/components/headers/mega/videowall'); ?>
             </div>
-
-            <!-- ── NAV LINKS CONTAINER (Dàn đều cân bằng 2 bên lề) ── -->
-            <div class="flex flex-1 items-center justify-between w-full transition-all duration-300">
-
-              <!-- TRANG CHỦ -->
-              <a href="<?php echo esc_url(home_url('/')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-                </svg>
-                <?php echo esc_html(ledmofan_header_menu_label('home')); ?>
-                <span
-                  class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-[#fbbf24] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-
-              <!-- GIỚI THIỆU (DROPDOWN) -->
-              <div class="relative group/navitem" x-data="ledmofanNavMenu('about')" @mouseenter="openMenu()"
-                @mouseleave="scheduleClose()">
-                <a href="<?php echo esc_url(ledmofan_header_menu_url('about')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                  class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                  <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                    stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-                  </svg>
-                  <?php echo esc_html(ledmofan_header_menu_label('about')); ?>
-                  <svg class="w-3 h-3 text-white/50 transition-transform"
-                    :class="open ? 'rotate-180 text-[#fbbf24]' : 'group-hover:text-[#fbbf24]'" fill="none"
-                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                  <span
-                    class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#fbbf24] transition-all duration-300"
-                    :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
-
-                <!-- Dropdown Menu -->
-                <div x-show="open" x-cloak @click.away="open = false"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
-                  class="absolute top-full left-1/2 -translate-x-1/2 translate-y-[15px] w-64 bg-white rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] border border-slate-100/50 p-3 z-[150]">
-
-                  <!-- Indicator arrow pointing up -->
-                  <div
-                    class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-l border-t border-slate-100/50">
-                  </div>
-
-                  <div class="relative z-10 flex flex-col space-y-1">
-                    <a href="<?php echo esc_url($about_url); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-red-50 text-[#b31217] flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Giới thiệu chung</div>
-                    </a>
-
-                    <a href="<?php echo esc_url(home_url('/cam-ket-chat-luong/')); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Cam kết chất lượng</div>
-                    </a>
-
-                    <a href="<?php echo esc_url(home_url('/tuyen-dung/')); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Tuyển dụng</div>
-                    </a>
-
-                    <a href="<?php echo esc_url(home_url('/su-kien/')); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Sự kiện</div>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- ── MÀN HÌNH LED (MEGA MENU TẠP CHÍ + ẢNH MỚI) ── -->
-              <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('led')" @mouseenter="openMenu()"
-                @mouseleave="scheduleClose()">
-                <a href="<?php echo esc_url(ledmofan_header_menu_url('led')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                  class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                  <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                    stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z" />
-                  </svg>
-                  <?php echo esc_html(ledmofan_header_menu_label('led')); ?>
-                  <svg class="w-3 h-3 text-white/50 transition-transform"
-                    :class="open ? 'rotate-180 text-[#fbbf24]' : 'group-hover:text-[#fbbf24]'" fill="none"
-                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                  <span
-                    class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#fbbf24] transition-all duration-300"
-                    :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
-
-                <!-- Menu Nội Dung + Ảnh Dự Án Lớn -->
-                <div x-show="open" x-cloak @click.away="open = false"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
-                  class="mega-menu-wrapper">
-                  <?php get_template_part('views/components/headers/mega/led'); ?>
-                </div>
-              </div>
-
-              <!-- ── MÀN HÌNH GHÉP (MINI MEGA MENU) ── -->
-              <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('videowall')" @mouseenter="openMenu()"
-                @mouseleave="scheduleClose()">
-                <a href="<?php echo esc_url(ledmofan_header_menu_url('videowall')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                  class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                  <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                    stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z" />
-                  </svg>
-                  <?php echo esc_html(ledmofan_header_menu_label('videowall')); ?>
-                  <svg class="w-3 h-3 text-white/50 transition-transform"
-                    :class="open ? 'rotate-180 text-[#fbbf24]' : 'group-hover:text-[#fbbf24]'" fill="none"
-                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                  <span
-                    class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#fbbf24] transition-all duration-300"
-                    :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
-
-                <!-- Menu Nội Dung + Ảnh Dự Án Lớn -->
-                <div x-show="open" x-cloak @click.away="open = false"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
-                  class="mega-menu-wrapper mega-sm">
-                  <?php get_template_part('views/components/headers/mega/videowall'); ?>
-                </div>
-              </div>
-
-              <!-- ── LED TRANG TRÍ TÒA NHÀ ── -->
-              <?php if (ledmofan_header_menu_enabled('led_trang_tri')): ?>
-              <a href="<?php echo esc_url(ledmofan_header_menu_url('led_trang_tri')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
-                </svg>
-                <?php echo esc_html(ledmofan_header_menu_label('led_trang_tri')); ?>
-                <span
-                  class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-[#fbbf24] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-              <?php endif; ?>
-
-              <!-- ── GIẢI PHÁP (GRID LƯỚI HÌNH ẢNH CỰC ĐỈNH) ── -->
-              <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('solutions')" @mouseenter="openMenu()"
-                @mouseleave="scheduleClose()">
-                <a href="<?php echo esc_url(ledmofan_header_menu_url('solutions')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                  class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                  <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                    stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.82 1.508-2.316a7.5 7.5 0 10-7.516 0c.85.496 1.508 1.333 1.508 2.316V18" />
-                  </svg>
-                  <?php echo esc_html(ledmofan_header_menu_label('solutions')); ?>
-                  <svg class="w-3 h-3 text-white/50 transition-transform"
-                    :class="open ? 'rotate-180 text-[#fbbf24]' : 'group-hover:text-[#fbbf24]'" fill="none"
-                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                  <span
-                    class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#fbbf24] transition-all duration-300"
-                    :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
-
-                <!-- Menu Nội Dung + Ảnh Dự Án Lớn -->
-                <div x-show="open" x-cloak @click.away="open = false"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
-                  class="mega-menu-wrapper">
-                  <?php get_template_part('views/components/headers/mega/solutions'); ?>
-                </div>
-              </div>
-
-              <!-- ── ÂM THANH (BỔ SUNG VISUAL CARD BÊN PHẢI) ── -->
-              <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('audio')" @mouseenter="openMenu()"
-                @mouseleave="scheduleClose()">
-                <a href="<?php echo esc_url(ledmofan_header_menu_url('audio')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                  class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                  <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                    stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
-                  </svg>
-                  <?php echo esc_html(ledmofan_header_menu_label('audio')); ?>
-                  <svg class="w-3 h-3 text-white/50 transition-transform"
-                    :class="open ? 'rotate-180 text-[#fbbf24]' : 'group-hover:text-[#fbbf24]'" fill="none"
-                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                  <span
-                    class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#fbbf24] transition-all duration-300"
-                    :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
-
-                <!-- Menu Nội Dung + Ảnh Dự Án Lớn -->
-                <div x-show="open" x-cloak @click.away="open = false"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
-                  class="mega-menu-wrapper">
-                  <?php get_template_part('views/components/headers/mega/audio'); ?>
-                </div>
-              </div>
-
-              <!-- ── DỰ ÁN (CHUYỂN THÀNH MỘT LIST & ẢNH ĐẠI DIỆN LỚN) ── -->
-              <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('projects')" @mouseenter="openMenu()"
-                @mouseleave="scheduleClose()">
-                <a href="<?php echo esc_url(ledmofan_header_menu_url('projects')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                  class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                  <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                    stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
-                  </svg>
-                  <?php echo esc_html(ledmofan_header_menu_label('projects')); ?>
-                  <svg class="w-3 h-3 text-white/50 transition-transform"
-                    :class="open ? 'rotate-180 text-[#fbbf24]' : 'group-hover:text-[#fbbf24]'" fill="none"
-                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                  <span
-                    class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#fbbf24] transition-all duration-300"
-                    :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
-
-                <!-- Menu Nội Dung + Ảnh Dự Án Lớn -->
-                <div x-show="open" x-cloak @click.away="open = false"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
-                  class="mega-menu-wrapper mega-md">
-                  <?php get_template_part('views/components/headers/mega/projects'); ?>
-                </div>
-              </div>
-
-              <!-- DỊCH VỤ -->
-              <a href="<?php echo esc_url($services_url); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.827M11.42 15.17l2.492-3.396M11.42 15.17l-3.396 2.492m0-5.888l5.888-5.888a2.652 2.652 0 00-3.75-3.75l-5.888 5.888m7.5 7.5l-3.396 2.492m-5.888-5.888L2.25 17.25A2.652 2.652 0 006 21l5.827-5.877" />
-                </svg>
-                <?php echo esc_html(ledmofan_header_menu_label('services')); ?>
-                <span
-                  class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-[#fbbf24] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-
-              <!-- ── TIN TỨC & BLOG (Dropdown Drop) ── -->
-              <div class="inline-block group/navitem relative" x-data="ledmofanNavMenu('news')" @mouseenter="openMenu()"
-                @mouseleave="scheduleClose()">
-                <a href="<?php echo esc_url(ledmofan_header_menu_url('news')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                  class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                  <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                    stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                  </svg>
-                  <?php echo esc_html(ledmofan_header_menu_label('news')); ?>
-                  <svg class="w-3 h-3 text-white/50 transition-transform"
-                    :class="open ? 'rotate-180 text-[#fbbf24]' : 'group-hover:text-[#fbbf24]'" fill="none"
-                    stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                  <span
-                    class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-[#fbbf24] transition-all duration-300"
-                    :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
-                </a>
-
-                <div x-show="open" x-cloak @click.away="open = false"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
-                  class="absolute top-full left-1/2 -translate-x-1/2 translate-y-[15px] w-64 bg-white rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] border border-slate-100/50 p-3 z-[150]">
-
-                  <!-- Indicator arrow pointing up -->
-                  <div
-                    class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-l border-t border-slate-100/50">
-                  </div>
-
-                  <div class="relative z-10 flex flex-col space-y-1">
-                    <a href="<?php echo esc_url($led_url); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-red-50 text-[#b31217] flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Blog về màn hình LED</div>
-                    </a>
-
-                    <a href="<?php echo esc_url($audio_url); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Blog về âm thanh</div>
-                    </a>
-
-                    <a href="<?php echo esc_url($tech_url); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Hướng dẫn kỹ thuật</div>
-                    </a>
-
-                    <a href="<?php echo esc_url($news_url); ?>"
-                      class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition-colors group/link">
-                      <div
-                        class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" />
-                        </svg>
-                      </div>
-                      <div
-                        class="text-[13.5px] font-bold text-slate-700 group-hover/link:text-[#b31217] transition-colors whitespace-nowrap">
-                        Tin Tức</div>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-
-
-              <a href="<?php echo esc_url(ledmofan_header_menu_url('contact')); ?>" :class="scrolled ? 'py-4' : 'py-2'"
-                class="group relative font-display font-medium text-white/95 flex items-center gap-1.5 transition-colors hover:text-[#fbbf24] whitespace-nowrap text-[13px] xl:text-[14px]">
-                <svg class="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
-                <?php echo esc_html(ledmofan_header_menu_label('contact')); ?>
-                <span
-                  class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-[#fbbf24] transition-all duration-300 group-hover:w-full"></span>
-              </a>
-
-            </div> <!-- KẾT THÚC CỤM MENU FLEXBOX -->
           </div>
+          <?php endif; ?>
+
+          <!-- ── LED TRANG TRÍ TÒA NHÀ (LINK) ── -->
+          <?php if (ledmofan_header_menu_enabled('led_trang_tri')): ?>
+          <a href="<?php echo esc_url(ledmofan_header_menu_url('led_trang_tri')); ?>"
+            class="group relative font-sans font-semibold text-slate-800 hover:text-mofan-cyan flex items-center gap-1.5 px-3.5 xl:px-4 py-6 transition-colors whitespace-nowrap text-[15px] xl:text-[15.5px]">
+            <span><?php echo esc_html(ledmofan_header_menu_label('led_trang_tri')); ?></span>
+            <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2.5px] bg-gradient-to-r from-mofan-cyan to-mofan-green transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <?php endif; ?>
+
+          <!-- ── GIẢI PHÁP (MEGA MENU) ── -->
+          <?php if (ledmofan_header_menu_enabled('solutions')): ?>
+          <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('solutions')" @mouseenter="openMenu()" @mouseleave="scheduleClose()">
+            <a href="<?php echo esc_url(ledmofan_header_menu_url('solutions')); ?>"
+              class="group relative font-sans font-semibold text-slate-800 hover:text-mofan-cyan flex items-center gap-1.5 px-3.5 xl:px-4 py-6 transition-colors whitespace-nowrap text-[15px] xl:text-[15.5px]">
+              <span><?php echo esc_html(ledmofan_header_menu_label('solutions')); ?></span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-mofan-cyan transition-transform duration-200" :class="open ? 'rotate-180 text-mofan-cyan' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] bg-gradient-to-r from-mofan-cyan to-mofan-green transition-all duration-300" :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
+            </a>
+            <div x-show="open" x-cloak @click.away="open = false"
+              x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150"
+              x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
+              class="mega-menu-wrapper">
+              <?php get_template_part('views/components/headers/mega/solutions'); ?>
+            </div>
+          </div>
+          <?php endif; ?>
+
+          <!-- ── ÂM THANH (MEGA MENU) ── -->
+          <?php if (ledmofan_header_menu_enabled('audio')): ?>
+          <div class="navitem-relative group/navitem" x-data="ledmofanNavMenu('audio')" @mouseenter="openMenu()" @mouseleave="scheduleClose()">
+            <a href="<?php echo esc_url(ledmofan_header_menu_url('audio')); ?>"
+              class="group relative font-sans font-semibold text-slate-800 hover:text-mofan-cyan flex items-center gap-1.5 px-3.5 xl:px-4 py-6 transition-colors whitespace-nowrap text-[15px] xl:text-[15.5px]">
+              <span><?php echo esc_html(ledmofan_header_menu_label('audio')); ?></span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-mofan-cyan transition-transform duration-200" :class="open ? 'rotate-180 text-mofan-cyan' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] bg-gradient-to-r from-mofan-cyan to-mofan-green transition-all duration-300" :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
+            </a>
+            <div x-show="open" x-cloak @click.away="open = false"
+              x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150"
+              x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
+              class="mega-menu-wrapper">
+              <?php get_template_part('views/components/headers/mega/audio'); ?>
+            </div>
+          </div>
+          <?php endif; ?>
+
+          <!-- ── VỀ MOFAN LED (CONSOLIDATED DROPDOWN) ── -->
+          <div class="relative group/navitem" x-data="ledmofanNavMenu('about')" @mouseenter="openMenu()" @mouseleave="scheduleClose()">
+            <a href="<?php echo esc_url(home_url('/gioi-thieu/')); ?>"
+              class="group relative font-sans font-semibold text-slate-800 hover:text-mofan-cyan flex items-center gap-1.5 px-3.5 xl:px-4 py-6 transition-colors whitespace-nowrap text-[15px] xl:text-[15.5px]">
+              <span>Về Mofan LED</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-mofan-cyan transition-transform duration-200" :class="open ? 'rotate-180 text-mofan-cyan' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] bg-gradient-to-r from-mofan-cyan to-mofan-green transition-all duration-300" :class="open ? 'w-full' : 'w-0 group-hover:w-full'"></span>
+            </a>
+
+            <!-- Consolidated Dropdown Menu -->
+            <div x-show="open" x-cloak @click.away="open = false"
+              x-transition:enter="transition ease-out duration-200"
+              x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+              x-transition:leave="transition ease-in duration-150"
+              x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2"
+              class="mofan-nav-dropdown absolute top-full right-0 translate-y-[2px] w-[360px] bg-white rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.18)] border border-slate-200/90 p-3.5 z-[150]">
+              
+              <div class="flex flex-col space-y-1">
+                <!-- 1. Giới thiệu chung -->
+                <a href="<?php echo esc_url(ledmofan_managed_page_url('about')); ?>" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-cyan-50 text-mofan-cyan flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-slate-800 group-hover/item:text-mofan-cyan transition-colors">Giới thiệu chung</div>
+                    <div class="text-[11px] text-slate-500">Năng lực &amp; lịch sử LED Mofan</div>
+                  </div>
+                </a>
+
+                <!-- 2. Dịch vụ -->
+                <a href="<?php echo esc_url(ledmofan_managed_page_url('services')); ?>" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.07a4.5 4.5 0 004.486-6.32l-3.27 3.27-2.83-2.83 3.27-3.27a4.5 4.5 0 00-6.32 4.486c.118.58.094 1.193-.07 1.743" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-slate-800 group-hover/item:text-mofan-cyan transition-colors">Dịch vụ chuyên nghiệp</div>
+                    <div class="text-[11px] text-slate-500">Thi công, bảo trì, sửa chữa 24/7</div>
+                  </div>
+                </a>
+
+                <!-- 3. Dự án đã thi công -->
+                <a href="<?php echo esc_url(ledmofan_managed_page_url('projects')); ?>" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-slate-800 group-hover/item:text-mofan-cyan transition-colors">Dự án đã thực hiện</div>
+                    <div class="text-[11px] text-slate-500">Hàng ngàn công trình thực tế tiêu biểu</div>
+                  </div>
+                </a>
+
+                <!-- 4. Tin tức & Blog -->
+                <a href="<?php echo esc_url(home_url('/tin-tuc-su-kien/')); ?>" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-slate-800 group-hover/item:text-mofan-cyan transition-colors">Tin tức &amp; Blog</div>
+                    <div class="text-[11px] text-slate-500">Kiến thức công nghệ &amp; sự kiện mới</div>
+                  </div>
+                </a>
+
+                <!-- 5. Cam kết chất lượng -->
+                <a href="<?php echo esc_url(home_url('/cam-ket-chat-luong/')); ?>" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-green-50 text-mofan-green flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-slate-800 group-hover/item:text-mofan-cyan transition-colors">Cam kết chất lượng</div>
+                    <div class="text-[11px] text-slate-500">CO/CQ chuẩn, bảo hành tới 36 tháng</div>
+                  </div>
+                </a>
+
+                <!-- 6. Tuyển dụng -->
+                <a href="<?php echo esc_url(ledmofan_managed_page_url('careers')); ?>" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors group/item">
+                  <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-slate-800 group-hover/item:text-mofan-cyan transition-colors">Tuyển dụng nhân tài</div>
+                    <div class="text-[11px] text-slate-500">Cơ hội phát triển cùng LED Mofan</div>
+                  </div>
+                </a>
+
+                <!-- 7. Liên hệ -->
+                <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50/80 hover:bg-cyan-50 transition-colors group/item border border-slate-200/60 mt-1">
+                  <div class="w-9 h-9 rounded-lg bg-mofan-cyan text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.127-4.106-6.93-6.93l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-[13.5px] font-bold text-slate-900 group-hover/item:text-mofan-cyan transition-colors">Liên hệ tư vấn</div>
+                    <div class="text-[11px] text-slate-500">Hotline: 0931.056.111 (Hỗ trợ 24/7)</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
         </nav>
 
+        <!-- 3. ACTIONS: NÚT TÌM KIẾM + BUTTON BÁO GIÁ NGAY -->
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Nút tìm kiếm (kích hoạt Search Drawer) -->
+          <button type="button" @click="searchOpen = !searchOpen"
+                  class="w-10 h-10 rounded-full flex items-center justify-center text-slate-600 hover:text-mofan-cyan hover:bg-slate-100 transition-all border border-slate-200/80 shadow-xs cursor-pointer"
+                  aria-label="Tìm kiếm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.602 10.602z" />
+            </svg>
+          </button>
 
-      </div> <!-- End Monolithic Wrapper -->
-    </div> <!-- End Desktop Header Wrapper -->
+          <!-- Button Báo giá ngay -->
+          <a href="<?php echo esc_url(home_url('/lien-he/')); ?>"
+             class="inline-flex items-center justify-center gap-2 px-5 xl:px-6 py-2.5 rounded-full bg-gradient-to-r from-mofan-cyan to-mofan-cyanDark hover:from-mofan-cyanDark hover:to-mofan-cyan text-white text-[13.5px] xl:text-[14px] font-bold tracking-wide shadow-md shadow-mofan-cyan/25 hover:shadow-mofan-cyan/40 hover:-translate-y-0.5 transition-all duration-200">
+            <span>Báo giá ngay</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Quick Search Overlay Dropdown -->
+      <div x-show="searchOpen" x-cloak @click.away="searchOpen = false"
+           x-transition:enter="transition ease-out duration-200"
+           x-transition:enter-start="opacity-0 -translate-y-2"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           x-transition:leave="transition ease-in duration-150"
+           x-transition:leave-start="opacity-100 translate-y-0"
+           x-transition:leave-end="opacity-0 -translate-y-2"
+           class="absolute top-full left-0 w-full bg-white/98 backdrop-blur-md border-b border-slate-200 shadow-xl py-4 px-4 z-[190]">
+        <div class="max-w-2xl mx-auto">
+          <form method="get" action="<?php echo esc_url(home_url('/')); ?>" role="search" class="relative">
+            <input type="search" name="s" autofocus
+                   placeholder="Tìm sản phẩm, module LED, màn hình ghép, giải pháp..."
+                   class="w-full rounded-full pl-12 pr-12 py-3 text-sm text-slate-800 placeholder-slate-400 bg-slate-50 border border-slate-200 focus:outline-none focus:border-mofan-cyan focus:bg-white focus:ring-2 focus:ring-mofan-cyan/20 transition-all shadow-inner" />
+            <span class="absolute left-4.5 top-1/2 -translate-y-1/2 text-slate-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.602 10.602z" />
+              </svg>
+            </span>
+            <button type="button" @click="searchOpen = false" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs px-2 py-1 bg-slate-200/60 rounded">ESC</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MOBILE HEADER (TOP BAR) ══ -->
+    <div class="lg:hidden flex items-center justify-between px-4 h-16 bg-white relative z-20">
+      <a href="<?php echo esc_url(home_url('/')); ?>" class="block py-1" aria-label="LED Mofan">
+        <img src="<?php echo esc_url($logo); ?>" alt="LED Mofan" class="h-9 w-auto object-contain" />
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="<?php echo esc_url(home_url('/lien-he/')); ?>" class="px-3.5 py-1.5 rounded-full bg-mofan-cyan text-white text-xs font-bold shadow-sm">
+          Báo giá
+        </a>
+      </div>
+    </div>
   </header>
 
   <?php
@@ -814,14 +506,14 @@
 
       <!-- Bottom Navigation Bar -->
       <nav aria-label="Mobile Navigation"
-        class="mofan-mobile-bottom-bar fixed bottom-0 left-0 right-0 z-[210] bg-mofan-dark/95 backdrop-blur-md border-t border-white/10 shadow-[0_-5px_25px_rgba(0,0,0,0.4)]"
+        class="mofan-mobile-bottom-bar fixed bottom-0 left-0 right-0 z-[210] bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_25px_rgba(0,0,0,0.08)]"
         style="padding-bottom: env(safe-area-inset-bottom);">
         <div class="flex justify-around items-center h-16 px-2">
 
           <!-- Tab 1: Trang chủ -->
           <a href="<?php echo esc_url(home_url('/')); ?>"
             class="flex items-center justify-center w-16 h-full transition-all duration-200"
-            :class="activeDrawer === null && (window.location.pathname === '/' || window.location.pathname === '/index.php') ? 'text-mofan-cyan scale-105' : 'text-white/70 hover:text-white'">
+            :class="activeDrawer === null && (window.location.pathname === '/' || window.location.pathname === '/index.php') ? 'text-mofan-cyan scale-105' : 'text-slate-500 hover:text-mofan-cyan'">
             <i class="text-[26px]"
               :class="activeDrawer === null && (window.location.pathname === '/' || window.location.pathname === '/index.php') ? 'ph-fill ph-house' : 'ph-bold ph-house'"></i>
           </a>
@@ -829,7 +521,7 @@
           <!-- Tab 2: Sản phẩm -->
           <button aria-label="Sản phẩm" @click="activeDrawer = activeDrawer === 'products' ? null : 'products'"
             class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'products' ? 'text-mofan-cyan scale-105' : 'text-white/70 hover:text-white'">
+            :class="activeDrawer === 'products' ? 'text-mofan-cyan scale-105' : 'text-slate-500 hover:text-mofan-cyan'">
             <i class="text-[26px]"
               :class="activeDrawer === 'products' ? 'ph-fill ph-package' : 'ph-bold ph-package'"></i>
           </button>
@@ -837,7 +529,7 @@
           <!-- Tab 3: Blog -->
           <button aria-label="Blog" @click="activeDrawer = activeDrawer === 'blog' ? null : 'blog'"
             class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'blog' ? 'text-mofan-cyan scale-105' : 'text-white/70 hover:text-white'">
+            :class="activeDrawer === 'blog' ? 'text-mofan-cyan scale-105' : 'text-slate-500 hover:text-mofan-cyan'">
             <i class="text-[26px]"
               :class="activeDrawer === 'blog' ? 'ph-fill ph-newspaper' : 'ph-bold ph-newspaper'"></i>
           </button>
@@ -845,14 +537,14 @@
           <!-- Tab 4: Info -->
           <button aria-label="Thông tin" @click="activeDrawer = activeDrawer === 'info' ? null : 'info'"
             class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'info' ? 'text-mofan-cyan scale-105' : 'text-white/70 hover:text-white'">
+            :class="activeDrawer === 'info' ? 'text-mofan-cyan scale-105' : 'text-slate-500 hover:text-mofan-cyan'">
             <i class="text-[26px]" :class="activeDrawer === 'info' ? 'ph-fill ph-info' : 'ph-bold ph-info'"></i>
           </button>
 
           <!-- Tab 5: Menu -->
           <button aria-label="Menu" @click="activeDrawer = activeDrawer === 'menu' ? null : 'menu'"
             class="flex items-center justify-center w-16 h-full transition-all duration-200 outline-none"
-            :class="activeDrawer === 'menu' ? 'text-mofan-cyan scale-105' : 'text-white/70 hover:text-white'">
+            :class="activeDrawer === 'menu' ? 'text-mofan-cyan scale-105' : 'text-slate-500 hover:text-mofan-cyan'">
             <i class="text-[26px]" :class="activeDrawer === 'menu' ? 'ph-fill ph-list' : 'ph-bold ph-list'"></i>
           </button>
 
@@ -864,22 +556,16 @@
         x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
         x-transition:leave="transition ease-in duration-200 transform" x-transition:leave-start="translate-y-0"
         x-transition:leave-end="translate-y-full"
-        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[80vh] rounded-t-[2.5rem] mofan-brand-panel border-t border-white/20 text-white flex flex-col shadow-2xl pb-20 overflow-hidden">
+        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[80vh] rounded-t-[2.5rem] bg-white border-t border-slate-200 text-slate-800 flex flex-col shadow-2xl pb-20 overflow-hidden">
 
-        <!-- Dong Son Bronze Drum watermark background -->
-        <div
-          class="absolute -bottom-16 -right-16 w-64 h-64 bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen z-0"
-          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg/960px-Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg.png'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%); opacity: 0.05;">
-        </div>
-
-        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
+        <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
           @click="activeDrawer = null"></div>
-        <div class="px-6 pb-4 flex items-center justify-between border-b border-white/10 shrink-0 relative z-10">
-          <h3 class="text-base font-extrabold uppercase tracking-wider text-[#fbbf24] flex items-center gap-2">
+        <div class="px-6 pb-4 flex items-center justify-between border-b border-slate-200 shrink-0 relative z-10 bg-white">
+          <h3 class="text-base font-extrabold uppercase tracking-wider text-mofan-cyan flex items-center gap-2">
             <i class="ph-fill ph-package text-lg"></i> Danh Mục Sản Phẩm
           </h3>
           <button @click="activeDrawer = null"
-            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+            class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors">
             <i class="ph-bold ph-x"></i>
           </button>
         </div>
@@ -888,32 +574,32 @@
           <!-- LED TRONG NHÀ -->
           <div>
             <h4
-              class="text-[12px] font-black uppercase tracking-wider text-[#fbbf24]/90 mb-2 border-b border-white/5 pb-1">
+              class="text-[12px] font-black uppercase tracking-wider text-mofan-cyan/90 mb-2 border-b border-slate-200 pb-1 text-slate-800 font-bold">
               Màn Hình LED Trong Nhà</h4>
             <div class="grid grid-cols-2 gap-2">
               <a href="https://ledmofan.com/man-hinh-led-trong-nha/"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Tất
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Tất
                 cả trong nhà</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p0-9-trong-nha/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P0.9</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p1-25-trong-nha/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P1.25</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p1-53-trong-nha/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P1.53</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p1-8-trong-nha/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P1.8</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p2-trong-nha/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P2</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p2-5-trong-nha/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P2.5</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p3-trong-nha/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P3</a>
             </div>
           </div>
@@ -921,26 +607,26 @@
           <!-- LED NGOÀI TRỜI -->
           <div>
             <h4
-              class="text-[12px] font-black uppercase tracking-wider text-[#fbbf24]/90 mb-2 border-b border-white/5 pb-1">
+              class="text-[12px] font-black uppercase tracking-wider text-mofan-cyan/90 mb-2 border-b border-slate-200 pb-1 text-slate-800 font-bold">
               Màn Hình LED Ngoài Trời</h4>
             <div class="grid grid-cols-2 gap-2">
               <a href="https://ledmofan.com/man-hinh-led-ngoai-troi/"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Tất
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Tất
                 cả ngoài trời</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p2-5-ngoai-troi/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P2.5</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p3-ngoai-troi/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P3</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p4-ngoai-troi/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P4</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p5-ngoai-troi/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P5</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-led-p10-ngoai-troi/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">LED
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">LED
                 P10</a>
             </div>
           </div>
@@ -948,20 +634,20 @@
           <!-- MÀN HÌNH GHÉP LCD -->
           <div>
             <h4
-              class="text-[12px] font-black uppercase tracking-wider text-[#fbbf24]/90 mb-2 border-b border-white/5 pb-1">
+              class="text-[12px] font-black uppercase tracking-wider text-mofan-cyan/90 mb-2 border-b border-slate-200 pb-1 text-slate-800 font-bold">
               Màn Hình Ghép LCD</h4>
             <div class="grid grid-cols-2 gap-2">
               <a href="https://ledmofan.com/man-hinh-ghep/"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Tất
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Tất
                 cả màn ghép</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-ghep-boe/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Màn
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Màn
                 ghép BOE</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-ghep-orion/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Màn
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Màn
                 ghép Orion</a>
               <a href="<?php echo esc_url(home_url('/man-hinh-ghep-vestel/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Màn
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Màn
                 ghép Vestel</a>
             </div>
           </div>
@@ -969,20 +655,20 @@
           <!-- ÂM THANH & ÁNH SÁNG -->
           <div>
             <h4
-              class="text-[12px] font-black uppercase tracking-wider text-[#fbbf24]/90 mb-2 border-b border-white/5 pb-1">
+              class="text-[12px] font-black uppercase tracking-wider text-mofan-cyan/90 mb-2 border-b border-slate-200 pb-1 text-slate-800 font-bold">
               Âm Thanh | Ánh Sáng</h4>
             <div class="grid grid-cols-2 gap-2">
               <a href="https://ledmofan.com/am-thanh/"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Tất
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Tất
                 cả âm thanh</a>
               <a href="<?php echo esc_url(home_url('/dbacoustic-loa/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Loa
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Loa
                 DBacoustic</a>
               <a href="<?php echo esc_url(home_url('/dbacoustic-amply/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Amply
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Amply
                 DBacoustic</a>
               <a href="<?php echo esc_url(home_url('/dbacoustic-micro/')); ?>"
-                class="block p-3 bg-white/5 border border-white/10 rounded-xl text-center text-xs font-semibold hover:bg-white/10 hover:border-[#fbbf24] transition-all">Micro
+                class="block p-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-xs font-semibold text-slate-700 hover:bg-cyan-50 hover:border-mofan-cyan hover:text-mofan-cyan transition-all">Micro
                 DBacoustic</a>
             </div>
           </div>
@@ -995,46 +681,40 @@
         x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
         x-transition:leave="transition ease-in duration-200 transform" x-transition:leave-start="translate-y-0"
         x-transition:leave-end="translate-y-full"
-        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[80vh] rounded-t-[2.5rem] mofan-brand-panel border-t border-white/20 text-white flex flex-col shadow-2xl pb-20 overflow-hidden">
+        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[80vh] rounded-t-[2.5rem] bg-white border-t border-slate-200 text-slate-800 flex flex-col shadow-2xl pb-20 overflow-hidden">
 
-        <!-- Dong Son Bronze Drum watermark background -->
-        <div
-          class="absolute -bottom-16 -right-16 w-64 h-64 bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen z-0"
-          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg/960px-Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg.png'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%); opacity: 0.05;">
-        </div>
-
-        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
+        <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
           @click="activeDrawer = null"></div>
-        <div class="px-6 pb-4 flex items-center justify-between border-b border-white/10 shrink-0 relative z-10">
-          <h3 class="text-base font-extrabold uppercase tracking-wider text-[#fbbf24] flex items-center gap-2">
+        <div class="px-6 pb-4 flex items-center justify-between border-b border-slate-200 shrink-0 relative z-10 bg-white">
+          <h3 class="text-base font-extrabold uppercase tracking-wider text-mofan-cyan flex items-center gap-2">
             <i class="ph-fill ph-article text-lg"></i> Tin Tức & Blog
           </h3>
           <button @click="activeDrawer = null"
-            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+            class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors">
             <i class="ph-bold ph-x"></i>
           </button>
         </div>
         <div class="overflow-y-auto px-6 py-5 space-y-3 mobile-scroll flex-1 text-left relative z-10">
           <a href="<?php echo esc_url($footer_news_url); ?>"
             class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#fbbf24] transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-[#fbbf24] flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-mofan-cyan flex items-center justify-center shrink-0">
               <i class="ph-bold ph-newspaper text-xl"></i>
             </div>
             <div class="flex-1 text-left">
               <p class="font-bold text-sm">Xem tất cả Tin Tức & Blog</p>
-              <p class="text-xs text-white/50">Cập nhật xu hướng & dự án nổi bật</p>
+              <p class="text-xs text-slate-400 group-hover:text-mofan-cyan">Cập nhật xu hướng & dự án nổi bật</p>
             </div>
             <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
           </a>
 
           <a href="<?php echo esc_url(home_url('/blog-man-hinh-led/')); ?>"
             class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#fbbf24] transition-all group">
-            <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-mofan-cyan flex items-center justify-center shrink-0">
               <i class="ph-bold ph-monitor text-xl"></i>
             </div>
             <div class="flex-1 text-left">
               <p class="font-bold text-sm">Blog về màn hình LED</p>
-              <p class="text-xs text-white/50">Kiến thức chuyên sâu về màn hình LED</p>
+              <p class="text-xs text-slate-400 group-hover:text-mofan-cyan">Kiến thức chuyên sâu về màn hình LED</p>
             </div>
             <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
           </a>
@@ -1046,7 +726,7 @@
             </div>
             <div class="flex-1 text-left">
               <p class="font-bold text-sm">Blog về âm thanh</p>
-              <p class="text-xs text-white/50">Tư vấn, đánh giá thiết bị âm thanh</p>
+              <p class="text-xs text-slate-400 group-hover:text-mofan-cyan">Tư vấn, đánh giá thiết bị âm thanh</p>
             </div>
             <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
           </a>
@@ -1058,7 +738,7 @@
             </div>
             <div class="flex-1 text-left">
               <p class="font-bold text-sm">Hướng dẫn kỹ thuật</p>
-              <p class="text-xs text-white/50">Tài liệu, hướng dẫn vận hành kỹ thuật</p>
+              <p class="text-xs text-slate-400 group-hover:text-mofan-cyan">Tài liệu, hướng dẫn vận hành kỹ thuật</p>
             </div>
             <i class="ph-bold ph-caret-right text-white/30 group-hover:text-white transition-colors"></i>
           </a>
@@ -1070,22 +750,16 @@
         x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
         x-transition:leave="transition ease-in duration-200 transform" x-transition:leave-start="translate-y-0"
         x-transition:leave-end="translate-y-full"
-        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[85vh] rounded-t-[2.5rem] mofan-brand-panel border-t border-white/20 text-white flex flex-col shadow-2xl pb-20 overflow-hidden">
+        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[85vh] rounded-t-[2.5rem] bg-white border-t border-slate-200 text-slate-800 flex flex-col shadow-2xl pb-20 overflow-hidden">
 
-        <!-- Dong Son Bronze Drum watermark background -->
-        <div
-          class="absolute -bottom-16 -right-16 w-64 h-64 bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen z-0"
-          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg/960px-Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg.png'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%); opacity: 0.05;">
-        </div>
-
-        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
+        <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
           @click="activeDrawer = null"></div>
-        <div class="px-6 pb-4 flex items-center justify-between border-b border-white/10 shrink-0 relative z-10">
-          <h3 class="text-base font-extrabold uppercase tracking-wider text-[#fbbf24] flex items-center gap-2">
+        <div class="px-6 pb-4 flex items-center justify-between border-b border-slate-200 shrink-0 relative z-10 bg-white">
+          <h3 class="text-base font-extrabold uppercase tracking-wider text-mofan-cyan flex items-center gap-2">
             <i class="ph-fill ph-info text-lg"></i> Thông Tin Liên Hệ
           </h3>
           <button @click="activeDrawer = null"
-            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+            class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors">
             <i class="ph-bold ph-x"></i>
           </button>
         </div>
@@ -1141,19 +815,19 @@
             <a href="tel:0931056111"
               class="p-3 bg-white/5 border border-white/10 rounded-2xl flex flex-col items-center text-center">
               <i class="ph-fill ph-phone text-xl text-mofan-cyan mb-1"></i>
-              <span class="text-[10px] text-white/50 font-bold uppercase">Hotline Báo Giá</span>
+              <span class="text-[10px] text-slate-400 group-hover:text-mofan-cyan font-bold uppercase">Hotline Báo Giá</span>
               <span class="text-xs font-extrabold text-white">0931.056.111</span>
             </a>
             <a href="tel:02866728779"
               class="p-3 bg-white/5 border border-white/10 rounded-2xl flex flex-col items-center text-center">
               <i class="ph-fill ph-headset text-xl text-mofan-cyan mb-1"></i>
-              <span class="text-[10px] text-white/50 font-bold uppercase">CSKH & Kỹ Thuật</span>
+              <span class="text-[10px] text-slate-400 group-hover:text-mofan-cyan font-bold uppercase">CSKH & Kỹ Thuật</span>
               <span class="text-xs font-extrabold text-white">0286.672.8779</span>
             </a>
             <a href="mailto:contact@ledmofan.com"
               class="p-3 bg-white/5 border border-white/10 rounded-2xl flex flex-col items-center text-center col-span-2">
               <i class="ph-fill ph-envelope text-xl text-mofan-cyan mb-1"></i>
-              <span class="text-[10px] text-white/50 font-bold uppercase">Email Liên Hệ</span>
+              <span class="text-[10px] text-slate-400 group-hover:text-mofan-cyan font-bold uppercase">Email Liên Hệ</span>
               <span class="text-xs font-semibold text-white">contact@ledmofan.com</span>
             </a>
           </div>
@@ -1189,7 +863,7 @@
                class="w-full py-2.5 bg-mofan-cyan hover:bg-[#259bb3] text-mofan-dark font-extrabold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md">
               <i class="ph-bold ph-envelope-simple text-sm"></i> Trang Liên Hệ & Báo Giá
             </a>
-            <span class="text-[11px] text-white/50">LED Mofan – Giải Pháp Màn Hình LED Chuyên Nghiệp</span>
+            <span class="text-[11px] text-slate-400 group-hover:text-mofan-cyan">LED Mofan – Giải Pháp Màn Hình LED Chuyên Nghiệp</span>
           </div>
 
         </address>
@@ -1200,22 +874,16 @@
         x-transition:enter-start="translate-y-full" x-transition:enter-end="translate-y-0"
         x-transition:leave="transition ease-in duration-200 transform" x-transition:leave-start="translate-y-0"
         x-transition:leave-end="translate-y-full"
-        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[85vh] rounded-t-[2.5rem] mofan-brand-panel border-t border-white/20 text-white flex flex-col shadow-2xl pb-20 overflow-hidden">
+        class="fixed bottom-0 left-0 right-0 z-[200] max-h-[85vh] rounded-t-[2.5rem] bg-white border-t border-slate-200 text-slate-800 flex flex-col shadow-2xl pb-20 overflow-hidden">
 
-        <!-- Dong Son Bronze Drum watermark background -->
-        <div
-          class="absolute -bottom-16 -right-16 w-64 h-64 bg-no-repeat bg-contain bg-center pointer-events-none mix-blend-screen z-0"
-          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg/960px-Tr%E1%BB%91ng_%C4%91%E1%BB%93ng_%C4%90%C3%B4ng_S%C6%A1n.svg.png'); filter: invert(80%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(102%) contrast(98%); opacity: 0.05;">
-        </div>
-
-        <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
+        <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto my-3 shrink-0 cursor-pointer relative z-10"
           @click="activeDrawer = null"></div>
-        <div class="px-6 pb-4 flex items-center justify-between border-b border-white/10 shrink-0 relative z-10">
-          <h3 class="text-base font-extrabold uppercase tracking-wider text-[#fbbf24] flex items-center gap-2">
+        <div class="px-6 pb-4 flex items-center justify-between border-b border-slate-200 shrink-0 relative z-10 bg-white">
+          <h3 class="text-base font-extrabold uppercase tracking-wider text-mofan-cyan flex items-center gap-2">
             <i class="ph-fill ph-list text-lg"></i> Menu Điều Hướng
           </h3>
           <button @click="activeDrawer = null"
-            class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+            class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition-colors">
             <i class="ph-bold ph-x"></i>
           </button>
         </div>
@@ -1226,7 +894,7 @@
             <form method="get" action="<?php echo esc_url(home_url('/')); ?>" class="relative">
               <input type="search" name="s" placeholder="Tìm kiếm sản phẩm, dịch vụ..."
                 class="w-full rounded-xl pl-10 pr-4 py-2.5 text-[13px] text-white placeholder-white/60 bg-white/5 border border-white/15 focus:outline-none focus:border-[#fbbf24] focus:bg-white/10 transition-all" />
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/50">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-hover:text-mofan-cyan">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.602 10.602z" />

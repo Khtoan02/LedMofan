@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Controller-owned product category view.
  *
@@ -25,22 +25,22 @@ $latest_articles = $latest_articles ?? [];
 
   <!-- Ambient Light glows (Theme design system) -->
   <div
-    class="absolute top-20 left-10 w-[400px] h-[400px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none z-0">
+    class="absolute top-20 left-10 w-[400px] h-[400px] bg-mofan-cyan/8 rounded-full blur-[120px] pointer-events-none z-0">
   </div>
   <div
-    class="absolute top-1/2 right-10 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none z-0">
+    class="absolute top-1/2 right-10 w-[500px] h-[500px] bg-mofan-green/8 rounded-full blur-[140px] pointer-events-none z-0">
   </div>
 
   <div class="max-w-[1440px] mx-auto px-4 lg:px-8 relative z-10">
 
     <!-- Category Hero Header (LED Mofan Technical Brand Panel) -->
-    <div class="mofan-brand-panel relative rounded-3xl p-6 md:p-10 lg:p-12 mb-8 overflow-hidden shadow-2xl bg-mofan-dark border border-white/10 text-white">
+    <div class="mofan-brand-panel relative rounded-3xl p-6 md:p-10 lg:p-12 mb-8 overflow-hidden shadow-lg bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border border-slate-200 text-slate-800">
       <!-- Technical Grid Overlay -->
-      <div class="absolute inset-0 mofan-tech-grid opacity-25 pointer-events-none"></div>
+      <div class="absolute inset-0 mofan-tech-grid opacity-15 pointer-events-none"></div>
 
       <!-- Cyan and Green Ambient Glows -->
-      <div class="absolute -top-20 -right-10 w-80 h-80 bg-mofan-cyan rounded-full opacity-[0.12] blur-[80px] pointer-events-none"></div>
-      <div class="absolute -bottom-20 -left-10 w-64 h-64 bg-mofan-green rounded-full opacity-[0.10] blur-[70px] pointer-events-none"></div>
+      <div class="absolute -top-20 -right-10 w-80 h-80 bg-mofan-cyan rounded-full opacity-[0.08] blur-[80px] pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-10 w-64 h-64 bg-mofan-green rounded-full opacity-[0.06] blur-[70px] pointer-events-none"></div>
 
       <!-- Top specular hairline -->
       <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-mofan-cyan to-transparent"></div>
@@ -49,7 +49,7 @@ $latest_articles = $latest_articles ?? [];
       <div class="relative z-10 max-w-4xl">
         <!-- Breadcrumb (Clean & Minimal) -->
         <nav
-          class="text-[11px] md:text-xs text-slate-300 mb-5 flex flex-wrap items-center gap-2 font-medium uppercase tracking-wider">
+          class="text-[11px] md:text-xs text-slate-500 mb-5 flex flex-wrap items-center gap-2 font-medium uppercase tracking-wider">
           <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-mofan-cyan transition-colors">Trang chủ</a>
           <i class="ph ph-caret-right text-[10px] text-mofan-cyan"></i>
           <?php
@@ -58,9 +58,9 @@ $latest_articles = $latest_articles ?? [];
               echo '<a href="' . esc_url($breadcrumb['url']) . '" class="hover:text-mofan-cyan transition-colors">' . esc_html($breadcrumb['name']) . '</a>';
               echo '<i class="ph ph-caret-right text-[10px] text-mofan-cyan"></i>';
             }
-            echo '<span class="text-white font-bold">' . esc_html($current_term->name) . '</span>';
+            echo '<span class="text-slate-900 font-bold">' . esc_html($current_term->name) . '</span>';
           } else {
-            echo '<span class="text-white font-bold">Danh mục sản phẩm</span>';
+            echo '<span class="text-slate-900 font-bold">Danh mục sản phẩm</span>';
           }
           ?>
         </nav>
@@ -68,11 +68,11 @@ $latest_articles = $latest_articles ?? [];
         <!-- Header Badge & Icon -->
         <div class="flex flex-wrap items-center gap-3 mb-5">
           <div
-            class="w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center bg-mofan-cyan/15 border border-mofan-cyan/30 text-mofan-cyan shadow-sm shrink-0">
+            class="w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center bg-cyan-50 border border-cyan-200 text-mofan-cyan shadow-xs shrink-0">
             <i class="ph-bold ph-monitor text-lg md:text-xl text-mofan-cyan"></i>
           </div>
           <div
-            class="flex items-center gap-2 border border-mofan-cyan/30 bg-mofan-cyan/10 backdrop-blur-md rounded-full px-4 py-1.5 shadow-sm">
+            class="flex items-center gap-2 border border-cyan-200 bg-cyan-50/80 backdrop-blur-md rounded-full px-4 py-1.5 shadow-xs">
             <i class="ph-fill ph-sparkle text-mofan-green text-sm"></i>
             <span class="text-mofan-cyan text-[11px] md:text-xs font-extrabold uppercase tracking-[0.18em]">Giải pháp hiển thị chuyên nghiệp</span>
           </div>
@@ -80,87 +80,79 @@ $latest_articles = $latest_articles ?? [];
 
         <!-- H1 Title -->
         <h1
-          class="font-heading font-black text-3xl md:text-5xl lg:text-6xl uppercase tracking-wider text-white mb-4 drop-shadow-md">
+          class="font-heading font-black text-3xl md:text-5xl lg:text-6xl uppercase tracking-wider text-slate-900 mb-4">
           <?php echo esc_html($category_name); ?>
         </h1>
 
         <!-- Description -->
         <?php if (!empty($description)): ?>
           <p
-            class="text-xs md:text-sm lg:text-base text-slate-300 line-clamp-3 leading-relaxed font-normal max-w-3xl">
+            class="text-xs md:text-sm lg:text-base text-slate-600 line-clamp-3 leading-relaxed font-normal max-w-3xl">
             <?php echo wp_strip_all_tags($description); ?>
           </p>
         <?php endif; ?>
 
         <!-- Shimmering hairline divider -->
-        <div class="sp-priv-gold-hairline sp-priv-shimmer my-6"></div>
+        <div class="w-full h-px bg-slate-200 my-6"></div>
 
         <!-- Service Experience 3T & CTAs -->
         <div class="relative z-10">
           <h3
-            class="text-xs md:text-sm font-extrabold text-[#FFE8A3] mb-4 uppercase tracking-[0.15em] flex items-center gap-2">
+            class="text-xs md:text-sm font-extrabold text-slate-900 mb-4 uppercase tracking-[0.15em] flex items-center gap-2">
             <span
-              class="w-6 h-6 rounded-lg flex items-center justify-center border border-[#FFD700]/40 bg-[#000000]/25 shadow-sm">
-              <i class="ph-bold ph-shield-check text-[#FFD700] text-xs"></i>
+              class="w-6 h-6 rounded-lg flex items-center justify-center border border-cyan-200 bg-cyan-50 shadow-xs">
+              <i class="ph-bold ph-shield-check text-mofan-cyan text-xs"></i>
             </span>
             Trải nghiệm dịch vụ 3T: Tận Tâm - Nhanh Chóng - Trọn Vẹn
           </h3>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6">
             <!-- Tận Tâm -->
-            <div class="flex flex-col gap-1.5 rounded-xl p-3.5 border border-[#FFD700]/25 shadow-inner"
-              style="background: rgba(0, 0, 0, 0.22);">
+            <div class="flex flex-col gap-1.5 rounded-xl p-3.5 border border-slate-200 bg-white shadow-xs">
               <div class="flex items-center gap-2.5">
                 <span
-                  class="w-7 h-7 rounded-lg flex items-center justify-center border border-[#FFD700]/30 bg-[#000000]/30 shrink-0 shadow-sm">
-                  <i class="ph-bold ph-heart text-[#FFD700] text-xs"></i>
+                  class="w-7 h-7 rounded-lg flex items-center justify-center border border-cyan-200 bg-cyan-50 shrink-0 shadow-xs">
+                  <i class="ph-bold ph-heart text-mofan-cyan text-xs"></i>
                 </span>
-                <span class="font-extrabold text-[#FFE8A3] uppercase tracking-wider text-xs">Tận Tâm</span>
+                <span class="font-extrabold text-slate-900 uppercase tracking-wider text-xs">Tận Tâm</span>
               </div>
-              <p class="text-[11px] md:text-xs text-white/90 leading-relaxed font-medium">Lắng nghe và đồng hành bằng
-                tâm huyết và hỗ trợ khách hàng hết mình.</p>
+              <p class="text-[11px] md:text-xs text-slate-600 leading-relaxed font-medium">Lắng nghe và đồng hành bằng tâm huyết và hỗ trợ khách hàng hết mình.</p>
             </div>
 
             <!-- Nhanh Chóng -->
-            <div class="flex flex-col gap-1.5 rounded-xl p-3.5 border border-[#FFD700]/25 shadow-inner"
-              style="background: rgba(0, 0, 0, 0.22);">
+            <div class="flex flex-col gap-1.5 rounded-xl p-3.5 border border-slate-200 bg-white shadow-xs">
               <div class="flex items-center gap-2.5">
                 <span
-                  class="w-7 h-7 rounded-lg flex items-center justify-center border border-[#FFD700]/30 bg-[#000000]/30 shrink-0 shadow-sm">
-                  <i class="ph-bold ph-lightning text-[#FFD700] text-xs"></i>
+                  class="w-7 h-7 rounded-lg flex items-center justify-center border border-cyan-200 bg-cyan-50 shrink-0 shadow-xs">
+                  <i class="ph-bold ph-lightning text-mofan-cyan text-xs"></i>
                 </span>
-                <span class="font-extrabold text-[#FFE8A3] uppercase tracking-wider text-xs">Nhanh Chóng</span>
+                <span class="font-extrabold text-slate-900 uppercase tracking-wider text-xs">Nhanh Chóng</span>
               </div>
-              <p class="text-[11px] md:text-xs text-white/90 leading-relaxed font-medium">Thời gian phản hồi nhanh nhất
-                và luôn sẵn sàng hỗ trợ 24/7.</p>
+              <p class="text-[11px] md:text-xs text-slate-600 leading-relaxed font-medium">Thời gian phản hồi nhanh nhất và luôn sẵn sàng hỗ trợ 24/7.</p>
             </div>
 
             <!-- Trọn Vẹn -->
-            <div class="flex flex-col gap-1.5 rounded-xl p-3.5 border border-[#FFD700]/25 shadow-inner"
-              style="background: rgba(0, 0, 0, 0.22);">
+            <div class="flex flex-col gap-1.5 rounded-xl p-3.5 border border-slate-200 bg-white shadow-xs">
               <div class="flex items-center gap-2.5">
                 <span
-                  class="w-7 h-7 rounded-lg flex items-center justify-center border border-[#FFD700]/30 bg-[#000000]/30 shrink-0 shadow-sm">
-                  <i class="ph-bold ph-seal-check text-[#FFD700] text-xs"></i>
+                  class="w-7 h-7 rounded-lg flex items-center justify-center border border-emerald-200 bg-emerald-50 shrink-0 shadow-xs">
+                  <i class="ph-bold ph-seal-check text-mofan-green text-xs"></i>
                 </span>
-                <span class="font-extrabold text-[#FFE8A3] uppercase tracking-wider text-xs">Trọn Vẹn</span>
+                <span class="font-extrabold text-slate-900 uppercase tracking-wider text-xs">Trọn Vẹn</span>
               </div>
-              <p class="text-[11px] md:text-xs text-white/90 leading-relaxed font-medium">Cung cấp đầy đủ thủ tục pháp
-                lý, chất lượng chuẩn mực đúng hợp đồng.</p>
+              <p class="text-[11px] md:text-xs text-slate-600 leading-relaxed font-medium">Cung cấp đầy đủ thủ tục pháp lý, chất lượng chuẩn mực đúng hợp đồng.</p>
             </div>
           </div>
 
           <!-- CTAs -->
           <div class="flex flex-wrap items-center gap-3.5">
             <a href="<?php echo esc_url(ledmofan_managed_page_url('commitment')); ?>"
-              class="group relative px-6 py-3 bg-gradient-to-r from-[#FFD700] via-[#F5A623] to-[#D90429] text-[#2D0202] text-[11px] font-extrabold uppercase tracking-widest rounded-xl shadow-lg hover:shadow-red-500/30 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 border border-[#FFD700]/40">
-              <span
-                class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700"></span>
+              class="group relative px-6 py-3 bg-mofan-cyan hover:bg-mofan-cyanDark text-white text-[11px] font-extrabold uppercase tracking-widest rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2">
               <i class="ph-bold ph-file-text text-sm"></i>
               Xem chi tiết cam kết
             </a>
             <a href="tel:0931056111"
-              class="px-6 py-3 bg-white/10 hover:bg-white/20 border border-mofan-cyan/35 text-white text-[11px] font-extrabold uppercase tracking-widest rounded-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 shadow-sm">
+              class="px-6 py-3 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] font-extrabold uppercase tracking-widest rounded-xl transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 shadow-xs">
               <i class="ph-bold ph-phone-call text-sm text-mofan-cyan"></i>
               Liên hệ ngay
             </a>
@@ -205,7 +197,7 @@ $latest_articles = $latest_articles ?? [];
         <?php if (!empty($navigation_categories)): ?>
           <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-              <i class="ph-bold ph-squares-four text-[#D90429]"></i>
+              <i class="ph-bold ph-squares-four text-mofan-cyan"></i>
               <span><?php esc_html_e('Giải pháp liên quan', 'ledmofan'); ?></span>
             </h3>
             <div class="flex flex-col gap-2">
@@ -222,16 +214,16 @@ $latest_articles = $latest_articles ?? [];
 
         <!-- Widget 2: Hotline & Support commitments (Mofanled privileges - Premium Light Style) -->
         <div
-          class="bg-gradient-to-br from-white to-red-50/20 border border-gray-100 rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+          class="bg-gradient-to-br from-white to-cyan-50/20 border border-gray-100 rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden group">
           <div
             class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-[0.03] pointer-events-none transition-transform group-hover:scale-110 duration-500">
-            <i class="ph-fill ph-shield-check text-[120px] text-red-500"></i>
+            <i class="ph-fill ph-shield-check text-[120px] text-cyan-500"></i>
           </div>
 
           <h3
             class="text-sm font-extrabold pb-3 border-b border-gray-100 mb-4 flex items-center gap-2.5 text-gray-900 uppercase tracking-wide">
             <div
-              class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#D90429] to-red-600 flex items-center justify-center text-white shadow-md shadow-red-200">
+              class="w-7 h-7 rounded-lg bg-gradient-to-br from-mofan-cyan to-mofan-blue flex items-center justify-center text-white shadow-md shadow-cyan-200">
               <i class="ph-bold ph-crown text-xs"></i>
             </div>
             <span>Đặc quyền tại Mofanled</span>
@@ -249,7 +241,7 @@ $latest_articles = $latest_articles ?? [];
               </div>
             </li>
             <li class="flex items-start gap-3">
-              <div class="mt-0.5 w-6 h-6 rounded-md bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+              <div class="mt-0.5 w-6 h-6 rounded-md bg-cyan-50 text-mofan-cyan flex items-center justify-center shrink-0">
                 <i class="ph-bold ph-wrench text-sm"></i>
               </div>
               <div>
@@ -381,7 +373,7 @@ $latest_articles = $latest_articles ?? [];
               class="transition-all duration-300">
               <button
                 @click="if (expanded) { expanded = false; window.scrollTo({ top: $refs.content.getBoundingClientRect().top + window.scrollY - 180, behavior: 'smooth' }); } else { const currentScroll = window.scrollY; expanded = true; $nextTick(function() { window.scrollTo(0, currentScroll); }); }"
-                :class="expanded ? 'inline-flex items-center gap-2 bg-[#D90429] hover:bg-[#b90323] text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5' : 'inline-flex items-center gap-1 text-xs font-bold text-[#D90429] hover:text-red-700 transition-colors uppercase tracking-wider'">
+                :class="expanded ? 'inline-flex items-center gap-2 bg-mofan-cyan hover:bg-mofan-blue text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5' : 'inline-flex items-center gap-1 text-xs font-bold text-mofan-cyan hover:text-cyan-700 transition-colors uppercase tracking-wider'">
                 <span x-text="expanded ? 'Thu gọn nội dung' : 'Xem thêm chi tiết'"></span>
                 <i class="ph-bold" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
               </button>
@@ -436,11 +428,11 @@ $latest_articles = $latest_articles ?? [];
 
             <div class="space-y-4">
               <?php foreach ($faq['items'] as $index => $faqItem): ?>
-                <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/40 p-5 md:p-6 transition-all duration-300 open:border-[#D90429]/30 open:bg-white open:shadow-[0_15px_30px_rgba(217,4,41,0.03)]"
+                <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/40 p-5 md:p-6 transition-all duration-300 open:border-mofan-cyan/50 open:bg-white open:shadow-[0_15px_30px_rgba(217,4,41,0.03)]"
                   <?php echo $index === 0 ? 'open' : ''; ?>>
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm md:text-base font-heading font-extrabold text-slate-800 transition-colors hover:text-[#D90429] group-open:text-[#D90429] [&_::-webkit-details-marker]:hidden focus:outline-none outline-none">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm md:text-base font-heading font-extrabold text-slate-800 transition-colors hover:text-mofan-cyan group-open:text-mofan-cyan [&_::-webkit-details-marker]:hidden focus:outline-none outline-none">
                     <span><?php echo esc_html($faqItem['question']); ?></span>
-                    <i class="ph-bold ph-caret-down text-slate-500 transition-transform duration-300 group-open:text-[#D90429] group-open:rotate-180 text-sm md:text-base"></i>
+                    <i class="ph-bold ph-caret-down text-slate-500 transition-transform duration-300 group-open:text-mofan-cyan group-open:rotate-180 text-sm md:text-base"></i>
                   </summary>
                   <div class="border-t border-slate-100 mt-4 pt-4 text-sm leading-relaxed text-slate-600 prose prose-slate max-w-none">
                     <?php echo wp_kses_post($faqItem['answer']); ?>
@@ -459,12 +451,12 @@ $latest_articles = $latest_articles ?? [];
     <div class="mt-16 pt-12 border-t border-slate-200/60">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
         <div>
-          <span class="text-xs font-extrabold text-[#D90429] uppercase tracking-widest mb-1 block">Tin tức & Hướng
+          <span class="text-xs font-extrabold text-mofan-cyan uppercase tracking-widest mb-1 block">Tin tức & Hướng
             dẫn</span>
           <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">Kiến thức chuyên sâu & dự án thực tế</h2>
         </div>
         <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>"
-          class="mt-4 md:mt-0 text-xs font-bold text-[#D90429] hover:text-red-700 uppercase tracking-wider flex items-center gap-1">
+          class="mt-4 md:mt-0 text-xs font-bold text-mofan-cyan hover:text-cyan-700 uppercase tracking-wider flex items-center gap-1">
           Xem tất cả bài viết <i class="ph-bold ph-caret-right"></i>
         </a>
       </div>
@@ -485,7 +477,7 @@ $latest_articles = $latest_articles ?? [];
                 <img src="<?php echo esc_url($thumbnail); ?>" alt="<?php echo esc_attr($article['title']); ?>"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                 <div
-                  class="absolute top-3 left-3 bg-[#D90429] text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-widest shadow-sm z-10">
+                  class="absolute top-3 left-3 bg-mofan-cyan text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-widest shadow-sm z-10">
                   <?php echo esc_html($badge); ?>
                 </div>
               </div>
@@ -493,7 +485,7 @@ $latest_articles = $latest_articles ?? [];
                 <span
                   class="text-[10px] text-slate-400 font-mono font-medium block mb-2 uppercase tracking-wider"><?php echo esc_html($article['date']); ?></span>
                 <h3
-                  class="text-[15px] md:text-base font-extrabold text-slate-800 line-clamp-2 leading-snug group-hover:text-[#D90429] transition-colors">
+                  class="text-[15px] md:text-base font-extrabold text-slate-800 line-clamp-2 leading-snug group-hover:text-mofan-cyan transition-colors">
                   <?php echo esc_html($article['title']); ?>
                 </h3>
               </div>
@@ -507,12 +499,12 @@ $latest_articles = $latest_articles ?? [];
 
     <!-- SECTION 6: CALL TO ACTION - CTA (Chốt Sale) -->
     <div class="mt-16 rounded-3xl relative overflow-hidden text-white border border-[#F5A623]/30 shadow-2xl"
-      style="background: linear-gradient(135deg, #4A0404 0%, #0A0000 100%);">
+      style="background: linear-gradient(135deg, #0f172a 0%, #032030 100%);">
       <div
         class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none">
       </div>
       <div
-        class="absolute -right-20 -bottom-20 w-80 h-80 bg-[#D90429]/10 rounded-full blur-[100px] pointer-events-none">
+        class="absolute -right-20 -bottom-20 w-80 h-80 bg-mofan-cyan/10 rounded-full blur-[100px] pointer-events-none">
       </div>
 
       <div class="relative z-10 px-8 py-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">

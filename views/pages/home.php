@@ -331,27 +331,22 @@ function ledmofan_render_product_slides($categories) {
           <div class="aspect-square relative overflow-hidden bg-gray-100">
     <!-- Tag badge -->
     <div class="absolute top-2.5 left-2.5 z-10">
-        <span class="bg-white/90 backdrop-blur-sm text-brand-red text-[10px] font-bold px-2 py-1 rounded shadow-sm uppercase tracking-wider"><?php echo esc_html($tag); ?></span>
+        <span class="bg-white/95 backdrop-blur-sm <?php echo ($tag === 'Sale' || $tag === 'Hot') ? 'text-mofan-red border-red-200' : 'text-mofan-cyan border-cyan-200'; ?> border text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider"><?php echo esc_html($tag); ?></span>
     </div>
 
-    <img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($title); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-600" loading="lazy" decoding="async">
+    <img src="<?php echo esc_url($img); ?>" alt="<?php echo esc_attr($title); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
 
-    <!-- Glassmorphism đỏ thắm, viền vàng, text vàng óng -->
+    <!-- Light Glassmorphism Card -->
     <div class="absolute bottom-3 left-3 right-3 z-10">
-        <div class="block w-full backdrop-blur-md border shadow-lg px-3 py-2 rounded-xl"
-   style="background: rgba(90,12,12,0.65); border-color: rgba(245,166,35,0.55);">
-  <div class="w-4 h-0.5 bg-brand-gold mb-1.5 group-hover:w-full transition-all duration-500 ease-out"></div>
-  <h4 class="font-heading font-bold text-sm leading-snug line-clamp-2
-   bg-gradient-to-r from-yellow-200 via-brand-gold to-yellow-300
-   bg-clip-text text-transparent"><?php echo esc_html($title); ?></h4>
+        <div class="block w-full backdrop-blur-md border border-slate-200/80 shadow-md px-3.5 py-2.5 rounded-xl bg-white/90 group-hover:bg-white transition-all duration-300">
+  <div class="w-6 h-0.5 bg-gradient-to-r from-mofan-cyan to-mofan-green mb-1.5 group-hover:w-full transition-all duration-500 ease-out rounded-full"></div>
+  <h4 class="font-heading font-bold text-sm leading-snug line-clamp-2 text-slate-800 group-hover:text-mofan-cyan transition-colors"><?php echo esc_html($title); ?></h4>
         </div>
     </div>
 
     <!-- Nút CTA — góc trên phải, hiện khi hover -->
-    <div class="absolute top-2.5 right-2.5 z-10
-      opacity-0 group-hover:opacity-100
-      transition-opacity duration-300">
-        <span class="inline-flex items-center gap-1 bg-brand-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 rounded-full shadow-lg backdrop-blur-sm">
+    <div class="absolute top-2.5 right-2.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <span class="inline-flex items-center gap-1 bg-mofan-cyan hover:bg-mofan-cyanDark text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 rounded-full shadow-md backdrop-blur-sm transition-colors">
   Xem <i class="ph-bold ph-arrow-up-right"></i>
         </span>
     </div>
@@ -361,7 +356,7 @@ function ledmofan_render_product_slides($categories) {
         }
     } else {
         // Render 6 mock products for testing loop functionality
-        $mock_titles = array("Sản phẩm Demo Thiết Bị Mẫu 1 Thiết Bị Mẫu 1", "Sản phẩm Demo Hình Ảnh 2", "Sản phẩm Demo Chuyên Dụng 3", "Giải pháp hiển thị Demo 4", "Hệ thống cao cấp Demo 5", "Module sự kiện Demo 6");
+        $mock_titles = array("Sản phẩm Demo Thiết Bị Mẫu 1", "Sản phẩm Demo Hình Ảnh 2", "Sản phẩm Demo Chuyên Dụng 3", "Giải pháp hiển thị Demo 4", "Hệ thống cao cấp Demo 5", "Module sự kiện Demo 6");
         $mock_imgs = array(
   get_template_directory_uri() . "/assets/images/product-led-module.webp",
   get_template_directory_uri() . "/assets/images/product-videowall.webp",
@@ -376,27 +371,22 @@ function ledmofan_render_product_slides($categories) {
       <div class="aspect-square relative overflow-hidden bg-gray-100">
           <!-- Tag badge -->
           <div class="absolute top-2.5 left-2.5 z-10">
-    <span class="bg-white/90 backdrop-blur-sm text-brand-red text-[10px] font-bold px-2 py-1 rounded shadow-sm uppercase tracking-wider">Demo</span>
+    <span class="bg-white/95 backdrop-blur-sm text-mofan-cyan border border-cyan-200 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider">Demo</span>
           </div>
 
-          <img src="<?php echo esc_url($mock_imgs[$i]); ?>" alt="<?php echo esc_attr($mock_titles[$i]); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-600">
+          <img src="<?php echo esc_url($mock_imgs[$i]); ?>" alt="<?php echo esc_attr($mock_titles[$i]); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
 
-          <!-- Glassmorphism đỏ thắm, viền vàng, text vàng óng -->
+          <!-- Light Glassmorphism Card -->
           <div class="absolute bottom-3 left-3 right-3 z-10">
-    <div class="block w-full backdrop-blur-md border shadow-lg px-3 py-2 rounded-xl"
-         style="background: rgba(90,12,12,0.65); border-color: rgba(245,166,35,0.55);">
-        <div class="w-4 h-0.5 bg-brand-gold mb-1.5 group-hover:w-full transition-all duration-500 ease-out"></div>
-        <h4 class="font-heading font-bold text-sm leading-snug line-clamp-2
-         bg-gradient-to-r from-yellow-200 via-brand-gold to-yellow-300
-         bg-clip-text text-transparent"><?php echo esc_html($mock_titles[$i]); ?></h4>
+    <div class="block w-full backdrop-blur-md border border-slate-200/80 shadow-md px-3.5 py-2.5 rounded-xl bg-white/90 group-hover:bg-white transition-all duration-300">
+        <div class="w-6 h-0.5 bg-gradient-to-r from-mofan-cyan to-mofan-green mb-1.5 group-hover:w-full transition-all duration-500 ease-out rounded-full"></div>
+        <h4 class="font-heading font-bold text-sm leading-snug line-clamp-2 text-slate-800 group-hover:text-mofan-cyan transition-colors"><?php echo esc_html($mock_titles[$i]); ?></h4>
     </div>
           </div>
 
           <!-- Nút CTA — góc trên phải, hiện khi hover -->
-          <div class="absolute top-2.5 right-2.5 z-10
-  opacity-0 group-hover:opacity-100
-  transition-opacity duration-300">
-    <span class="inline-flex items-center gap-1 bg-brand-red text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 rounded-full shadow-lg backdrop-blur-sm">
+          <div class="absolute top-2.5 right-2.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+    <span class="inline-flex items-center gap-1 bg-mofan-cyan hover:bg-mofan-cyanDark text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 rounded-full shadow-md backdrop-blur-sm transition-colors">
         Xem <i class="ph-bold ph-arrow-up-right"></i>
     </span>
           </div>
@@ -468,333 +458,163 @@ function ledmofan_render_product_slides($categories) {
   /* Chỉ clip overflow trên các wrapper nội dung, KHÔNG đặt trên html/body
      vì sẽ tạo stacking context mới làm vỡ z-index của mobile menu Flatsome */
   #wrapper, #main, .page-wrapper { overflow-x: clip; }
-
-  .animate-fade-in-up { animation: none; opacity: 1; transform: none; }
-  .delay-100, .delay-200, .delay-300, .delay-400 { animation-delay: 0ms; }
-  @keyframes heroFadeInUp { to { opacity: 1; transform: translateY(0); } }
-
-  .animate-spin-slow { animation: spinSlow 60s linear infinite; }
-  @keyframes spinSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
-
-  .animate-led-pulse { animation: ledPulse 3s infinite alternate; }
-  @keyframes ledPulse {
-      0%   { box-shadow: 0 0 10px rgba(220,38,38,0.2), inset 0 0 10px rgba(220,38,38,0.1); }
-      100% { box-shadow: 0 0 30px rgba(220,38,38,0.6), inset 0 0 20px rgba(220,38,38,0.3); }
-  }
-  .perspective-1000 { perspective: 1000px; }
-
-  .hero-float-1, .hero-float-2, .hero-float-3 { animation: none; }
-  @keyframes heroFloat1 {
-      0%,100% { transform: rotateY(-10deg) rotateX(4deg) translateY(0); }
-      50%     { transform: rotateY(-10deg) rotateX(4deg) translateY(-12px); }
-  }
-  @keyframes heroFloat2 {
-      0%,100% { transform: rotateY(-15deg) rotateX(6deg) translateY(0) scale(1.05); }
-      50%     { transform: rotateY(-15deg) rotateX(6deg) translateY(-15px) scale(1.05); }
-  }
-  @keyframes heroFloat3 {
-      0%,100% { transform: rotateY(-5deg) rotateX(-4deg) translateY(0); }
-      50%     { transform: rotateY(-5deg) rotateX(-4deg) translateY(-8px); }
-  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         </style>
 
-        <section id="hero-section" class="relative w-full min-h-[75vh] flex items-center overflow-hidden bg-[#0A0000]" data-tech-bg="particle">
-
-  <!-- Lớp 0: Dynamic Gradient Background -->
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,#4A0404_0%,#0A0000_70%)]"></div>
-
-  <!-- Lớp 1: Ảnh nền mờ -->
-  <div class="absolute inset-0 z-0 opacity-[0.08] sm:opacity-[0.12] lg:opacity-[0.15] mix-blend-luminosity">
-      <img src="<?php echo esc_url(get_theme_mod('ledmofan_hero_bg') ?: get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>"
-           alt="Đội ngũ LED Mofan" class="w-full h-full object-cover" style="object-position: center 30%;"
-           fetchpriority="high" decoding="async"
-           data-fallback-src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0A0000] via-[#0A0000]/80 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0000] via-transparent to-[#0A0000]/80"></div>
-  </div>
-
-  <!-- Lớp 2: Tech Grid -->
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:40px_40px] z-0 pointer-events-none"></div>
-
-  <!-- Ambient Light glows -->
-  <div class="absolute top-0 -left-20 w-[600px] h-[600px] bg-brand-red/15 rounded-full blur-[140px] pointer-events-none z-0"></div>
-  <div class="absolute -bottom-20 -right-10 w-[700px] h-[700px] bg-brand-gold/10 rounded-full blur-[160px] pointer-events-none z-0"></div>
-
-  <!-- CONTENT -->
-  <div class="max-w-[1440px] mx-auto px-4 lg:px-8 relative z-10 w-full pt-10 md:pt-28 lg:pt-56 pb-12 md:pb-20">
-      <div class="flex flex-col lg:flex-row items-center w-full gap-4 lg:gap-10">
-
-          <!-- CỘT TRÁI: TEXT -->
-          <div class="w-full lg:w-[48%] flex flex-col items-start shrink-0">
-
-    <!-- Tagline badge -->
-    <div class="animate-fade-in-up inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-[#fbbf24]/30 mb-5 md:mb-7">
-        <i class="ph-fill ph-sparkle text-[#fbbf24] text-xs md:text-lg"></i>
-        <span class="text-white text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">TIÊN PHONG GIẢI PHÁP HIỂN THỊ</span>
-    </div>
-
-    <!-- H1 -->
-    <h1 id="ledmofan-giai-phap-hien-thi" class="animate-fade-in-up delay-100 text-[32px] md:text-5xl lg:text-[3.5rem] font-bold text-white leading-[1.15] mb-5 md:mb-6 tracking-tight">
-        LED Mofan – Đối tác tin cậy cho các <br class="hidden lg:block" />
-        <span class="relative inline-block mt-2">
-            <span class="relative" style="color:#fbbf24">công trình lớn</span>
-        </span>
-    </h1>
-
-    <!-- Description -->
-    <p class="block animate-fade-in-up delay-200 text-gray-300 text-[13px] sm:text-[14px] md:text-lg font-light mb-6 md:mb-10 leading-relaxed max-w-xl">
-        Với hàng ngàn dự án toàn quốc, LED Mofan cam kết kiến tạo không gian hiển thị đỉnh cao, kết hợp chất lượng tốt nhất với chi phí tối ưu.
-    </p>
-
-    <!-- CTA Buttons -->
-    <div class="animate-fade-in-up delay-300 flex flex-row items-center gap-3 md:gap-5 w-full sm:w-auto mt-2 md:mt-0 flex-nowrap">
-        <a href="#projects" class="relative group flex items-center justify-center gap-1.5 bg-gradient-to-r from-brand-red to-[#990000] text-white px-4 py-2 md:px-6 md:py-3.5 text-[13px] md:text-sm font-bold uppercase tracking-wider rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_40px_rgba(204,0,0,0.4)] border border-red-500/30 shrink-0">
-  <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700"></span>
-  <i class="ph ph-squares-four text-lg md:text-xl"></i>
-  <span class="whitespace-nowrap">Xem Công Trình</span>
-        </a>
-        <a href="#solutions" class="group flex items-center justify-start gap-2 md:gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors w-auto shrink-0">
-  <div class="relative w-8 h-8 md:w-11 md:h-11 flex items-center justify-center rounded-full border border-white/20 bg-white/5 backdrop-blur-md group-hover:border-brand-gold group-hover:bg-brand-gold/10 transition-all duration-300 shadow-lg shrink-0">
-      <i class="ph-fill ph-play text-xs md:text-sm group-hover:text-brand-gold transition-colors"></i>
-      <div class="absolute inset-0 rounded-full border border-brand-gold/0 group-hover:border-brand-gold/40 group-hover:animate-ping"></div>
-  </div>
-  <span class="font-medium text-[12px] md:text-xs tracking-wider uppercase whitespace-nowrap">Khám phá giải pháp</span>
-        </a>
-    </div>
-
-    <!-- Value Pillars: Friendly, Fast, Full -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 animate-fade-in-up delay-400 items-start sm:items-center gap-3 md:gap-8 mt-7 md:mt-12 pt-6 md:pt-10 border-t border-white/10 w-full max-w-2xl shrink-0">
-        <!-- Friendly -->
-        <div class="flex items-center gap-3 shrink-0">
-            <div class="w-10 h-10 rounded-xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold shrink-0">
-                <i class="ph-fill ph-hand-heart text-lg"></i>
+        <section id="hero-section" class="relative w-full overflow-hidden bg-gradient-to-b from-[#F3F7FA] via-[#F8FAFD] to-white pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-16 md:pb-24">
+            <!-- Ambient Light Background Effects -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-[1200px] h-[550px] bg-[radial-gradient(ellipse_at_center,_rgba(45,175,201,0.09),_transparent_70%)] blur-3xl"></div>
+                <div class="absolute top-1/4 -left-32 w-[500px] h-[500px] bg-[#2DAFC9]/6 rounded-full blur-3xl"></div>
+                <div class="absolute top-1/3 -right-32 w-[500px] h-[500px] bg-[#8CCA40]/5 rounded-full blur-3xl"></div>
+                <!-- Subtle tech grid pattern -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a03_1px,transparent_1px),linear-gradient(to_bottom,#0f172a03_1px,transparent_1px)] bg-[size:48px_48px]"></div>
             </div>
-            <div>
-                <p class="text-sm font-bold text-white uppercase tracking-wider leading-none">Friendly</p>
-                <p class="text-[10px] text-gray-400 mt-1">Thân thiện, Tận tâm</p>
-            </div>
-        </div>
-        <!-- Fast -->
-        <div class="flex items-center gap-3 shrink-0">
-            <div class="w-10 h-10 rounded-xl bg-brand-red/10 border border-brand-red/20 flex items-center justify-center text-brand-red shrink-0">
-                <i class="ph-fill ph-lightning text-lg"></i>
-            </div>
-            <div>
-                <p class="text-sm font-bold text-white uppercase tracking-wider leading-none">Fast</p>
-                <p class="text-[10px] text-gray-400 mt-1">Nhanh chóng, 24/7</p>
-            </div>
-        </div>
-        <!-- Full -->
-        <div class="flex items-center gap-3 shrink-0">
-            <div class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 shrink-0">
-                <i class="ph-fill ph-circle-wavy-check text-lg"></i>
-            </div>
-            <div>
-                <p class="text-sm font-bold text-white uppercase tracking-wider leading-none">Full</p>
-                <p class="text-[10px] text-gray-400 mt-1">Trọn vẹn, Đầy đủ pháp lý</p>
-            </div>
-        </div>
-    </div>
-          </div>
 
-          <!-- CỘT PHẢI: GALLERY 3D COVERFLOW (Giống chi tiết sản phẩm) -->
-          <div class="flex w-full lg:w-[52%] flex-col justify-center relative select-none animate-fade-in-up delay-400">
-              <?php
-              $hero_slides = array();
-              $default_slides = array(
-                  get_template_directory_uri() . '/assets/images/home-solution-led.webp',
-                  get_template_directory_uri() . '/assets/images/home-solution-videowall.webp',
-                  get_template_directory_uri() . '/assets/images/home-solution-audio.webp'
-              );
+            <div class="relative z-10 w-full" x-data="{ activeTab: 'led' }">
+                <!-- TOP INTRO / HEADER CONTENT -->
+                <div class="text-center max-w-4xl mx-auto px-4 sm:px-6 mb-10 sm:mb-14">
+                    <!-- Eyebrow Tag -->
+                    <p class="text-xs sm:text-sm font-bold tracking-[0.18em] text-[#2DAFC9] uppercase mb-3 sm:mb-4">
+                        CÔNG NGHỆ HIỂN THỊ &amp; TRÌNH DIỄN CHUYÊN NGHIỆP
+                    </p>
 
-              $slides_string = get_theme_mod('ledmofan_hero_slides');
-              if (!empty($slides_string)) {
-                  $hero_slides = array_filter(explode(',', $slides_string));
-              }
-              if (empty($hero_slides)) {
-                  for ($i = 1; $i <= 6; $i++) {
-                      $img_url = get_theme_mod("ledmofan_hero_slide_{$i}");
-                      if (!empty($img_url)) {
-                          $hero_slides[] = $img_url;
-                      }
-                  }
-              }
-              if (empty($hero_slides)) {
-                  $hero_slides = $default_slides;
-              }
-              $total_slides = count($hero_slides);
-              $initial_slide = 0;
-              ?>
-              
-              <style>
-                  /* Ghi đè CSS Swiper của Hero: tỉ lệ 4:3, sát lề phải trên desktop, tự động căn giữa và bám lề 2 bên trên mobile */
-                  .hero-main-swiper {
-                      margin-right: auto !important;
-                      margin-left: auto !important;
-                      overflow: visible !important;
-                      -webkit-mask-image: none !important;
-                      mask-image: none !important;
-                      width: 100% !important;
-                      max-width: 100% !important;
-                      height: auto !important;
-                  }
-                  .hero-main-swiper.sp-3d-container {
-                      padding-top: 0 !important;
-                      padding-bottom: 24px !important; /* Giảm khoảng trống phía dưới trên mobile */
-                  }
-                  .hero-main-swiper .sp-3d-slide {
-                      border: 1px solid rgba(255, 255, 255, 0.15) !important;
-                      box-shadow: none !important;
-                      border-radius: 16px !important;
-                      width: 100% !important;
-                      height: auto !important;
-                      aspect-ratio: 4/3 !important; /* Tỉ lệ 4:3 bám sát lề 2 bên */
-                  }
-                  @media (min-width: 640px) {
-                      .hero-main-swiper {
-                          max-width: 480px !important;
-                      }
-                  }
-                  @media (min-width: 1024px) {
-                      .hero-main-swiper {
-                          margin-right: 0 !important;
-                          margin-left: auto !important;
-                          width: 480px !important;
-                          max-width: 480px !important;
-                          height: 360px !important;
-                      }
-                      .hero-main-swiper.sp-3d-container {
-                          padding-top: 16px !important;
-                          padding-bottom: 56px !important; /* Phục hồi padding trên desktop cho nút và dots */
-                      }
-                      .hero-main-swiper .sp-3d-slide {
-                          width: 480px !important;
-                          height: 360px !important;
-                          aspect-ratio: auto !important;
-                      }
-                  }
-                  @media (min-width: 1280px) {
-                      .hero-main-swiper {
-                          width: 600px !important;
-                          max-width: 600px !important;
-                          height: 450px !important;
-                      }
-                      .hero-main-swiper .sp-3d-slide {
-                          width: 600px !important;
-                          height: 450px !important;
-                          aspect-ratio: auto !important;
-                      }
-                  }
-                  @media (min-width: 1440px) {
-                      .hero-main-swiper {
-                          width: 720px !important;
-                          max-width: 720px !important;
-                          height: 540px !important;
-                      }
-                      .hero-main-swiper .sp-3d-slide {
-                          width: 720px !important;
-                          height: 540px !important;
-                          aspect-ratio: auto !important;
-                      }
-                  }
-                  .hero-main-swiper,
-                  .hero-main-swiper .swiper-wrapper,
-                  .hero-main-swiper .swiper-slide,
-                  .hero-main-swiper .swiper-slide * {
-                      transition: none !important;
-                      animation: none !important;
-                  }
-                  .hero-main-swiper:not(.swiper-initialized) .swiper-wrapper {
-                      display: block !important;
-                      transform: none !important;
-                      width: 100% !important;
-                      height: 100% !important;
-                  }
-                  .hero-main-swiper:not(.swiper-initialized) .sp-3d-slide {
-                      display: none !important;
-                      opacity: 1 !important;
-                      transform: none !important;
-                      filter: none !important;
-                      backdrop-filter: none !important;
-                  }
-                  .hero-main-swiper:not(.swiper-initialized) .sp-3d-slide.is-hero-primary {
-                      display: block !important;
-                      filter: none !important;
-                      backdrop-filter: none !important;
-                  }
-                  .hero-main-swiper .swiper-slide-active {
-                      border: 1px solid rgba(251, 191, 36, 0.5) !important; /* Golden subtle border for active slide */
-                      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
-                  }
-                  /* Nút mũi tên ẩn trên mobile/tablet và chỉ hiển thị trên desktop */
-                  .hero-main-swiper .sp-3d-prev,
-                  .hero-main-swiper .sp-3d-next {
-                      display: none !important;
-                      opacity: 1 !important;
-                      visibility: visible !important;
-                      transform: translateY(-50%) !important;
-                      transition: none !important;
-                  }
-                  @media (min-width: 1024px) {
-                      .hero-main-swiper .sp-3d-prev,
-                      .hero-main-swiper .sp-3d-next {
-                          display: flex !important;
-                      }
-                  }
-                  .hero-main-swiper .sp-3d-prev {
-                      left: -60px !important;
-                  }
-                  .hero-main-swiper .sp-3d-next {
-                      right: -60px !important;
-                  }
-                  .hero-main-swiper .sp-3d-prev,
-                  .hero-main-swiper .sp-3d-next,
-                  .hero-main-swiper .sp-3d-pagination {
-                      display: none !important;
-                  }
-                  /* Không cần hover hiệu ứng transform/nổi lên */
-                  .hero-main-swiper .sp-3d-prev:hover,
-                  .hero-main-swiper .sp-3d-next:hover {
-                      transform: translateY(-50%) !important;
-                      background-color: rgba(255, 255, 255, 0.95) !important;
-                      color: #1a1a1a !important;
-                  }
-              </style>
+                    <!-- H1 Main Heading -->
+                    <h1 id="ledmofan-giai-phap-hien-thi" class="text-3xl sm:text-5xl lg:text-[3.5rem] font-black text-slate-900 tracking-tight leading-[1.18] sm:leading-[1.15] mb-4 sm:mb-6">
+                        Giải pháp <span class="text-[#2DAFC9]">màn hình LED</span><br class="hidden sm:inline"> &amp; hệ thống trình diễn
+                    </h1>
 
-              <!-- Main 3D Coverflow Slider -->
-              <div class="swiper hero-main-swiper sp-3d-gallery sp-3d-container !pt-4 !pb-14">
-                  <div class="swiper-wrapper">
-                      <?php 
-                      $slide_idx = 0;
-                      foreach ($hero_slides as $slide_img): 
-                          $is_initial = ($slide_idx === $initial_slide);
-                          $priority = $is_initial ? 'fetchpriority="high" decoding="sync"' : '';
-                          $loading = $is_initial ? '' : 'loading="lazy" fetchpriority="low"';
-                          $slide_idx++;
-                      ?>
-                      <div class="swiper-slide sp-3d-slide group relative <?php echo $is_initial ? 'is-hero-primary' : ''; ?>">
-                          <img src="<?php echo esc_url($slide_img); ?>" 
-                               data-fallback-src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>"
-                               class="w-full h-full object-cover" 
-                               alt="<?php echo esc_attr('Không gian trình chiếu LED Mofan ' . $slide_idx); ?>" 
-                               <?php echo $priority; ?>
-                               <?php echo $loading; ?>
-                               sizes="(max-width: 767px) 100vw, 50vw"
-                               <?php echo $is_initial ? '' : 'decoding="async"'; ?>>
-                          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                      </div>
-                      <?php endforeach; ?>
-                  </div>
-                  <!-- Controls -->
-                  <div class="swiper-button-prev sp-3d-prev"></div>
-                  <div class="swiper-button-next sp-3d-next"></div>
-                  <!-- Pagination -->
-                  <div class="swiper-pagination sp-3d-pagination mt-4 relative bottom-0"></div>
-              </div>
-          </div>
+                    <!-- Subtitle -->
+                    <p class="text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10">
+                        Kiến tạo không gian hiển thị sống động cho sự kiện, doanh nghiệp và công trình kiến trúc với công nghệ LED tiên tiến.
+                    </p>
 
-      </div>
-  </div>
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-4">
+                        <!-- Primary CTA (Mofan Cyan Gradient) -->
+                        <a href="<?php echo esc_url(home_url('/lien-he/')); ?>" class="inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#2DAFC9] to-[#2094ab] hover:from-[#2094ab] hover:to-[#177a8e] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#2DAFC9]/30 hover:shadow-[#2DAFC9]/45 transition-all duration-300 hover:-translate-y-0.5 group">
+                            <span>Nhận tư vấn giải pháp</span>
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+
+                        <!-- Secondary CTA -->
+                        <a href="<?php echo esc_url(home_url('/du-an/')); ?>" class="inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm sm:text-base border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 group hover:-translate-y-0.5">
+                            <svg class="w-3.5 h-3.5 text-slate-700 fill-current ml-0.5" viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <span>Xem dự án thực tế</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SHOWROOM PANORAMIC STAGE CARD WITH STRADDLED TABS & DISSOLVED BORDER -->
+                <div class="w-full max-w-[1650px] mx-auto px-3 sm:px-6 lg:px-8 mt-12 sm:mt-16">
+                    <div class="relative w-full rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3rem] border border-slate-200/80 bg-white shadow-[0_25px_70px_-15px_rgba(15,23,42,0.08)] transition-all duration-500 hover:shadow-[0_30px_80px_-15px_rgba(15,23,42,0.12)]">
+                        
+                        <!-- TABS STRADDLING THE TOP BORDER WITH INTEGRATED LIGHTSHADOW MASK -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-full max-w-4xl px-2">
+                            <!-- Pure seamless lightshadow mask that fully erases the border line & merges background into image -->
+                            <div class="absolute -inset-x-8 -inset-y-4 bg-gradient-to-b from-[#F3F7FA] via-white to-white rounded-full pointer-events-none blur-sm shadow-[0_0_25px_15px_rgba(243,247,250,1)]"></div>
+                            <div class="absolute -inset-x-14 -inset-y-6 bg-white/80 rounded-full blur-md pointer-events-none"></div>
+                            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-4/5 h-10 bg-[#2DAFC9]/15 rounded-full blur-xl pointer-events-none"></div>
+
+                            <!-- The 5 Category Tabs -->
+                            <div class="relative z-10 flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar px-3 py-1.5 max-w-[92vw]">
+                                <!-- Tab 1: Màn hình LED -->
+                                <button type="button" 
+                                        @click="activeTab = 'led'" 
+                                        :class="activeTab === 'led' 
+                                            ? 'bg-white text-[#2DAFC9] border-[#2DAFC9] shadow-[0_4px_16px_rgba(45,175,201,0.22)] font-bold ring-2 ring-[#2DAFC9]/25' 
+                                            : 'bg-white/95 hover:bg-white text-slate-700 hover:text-slate-900 border-slate-200/90 hover:border-slate-300 font-medium shadow-sm'"
+                                        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-xs sm:text-sm whitespace-nowrap transition-all duration-200 shrink-0 backdrop-blur-md">
+                                    <svg class="w-4 h-4" :class="activeTab === 'led' ? 'text-[#2DAFC9]' : 'text-slate-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="2"/>
+                                        <line x1="8" y1="21" x2="16" y2="21" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="12" y1="17" x2="12" y2="21" stroke-width="2"/>
+                                    </svg>
+                                    <span>Màn hình LED</span>
+                                </button>
+
+                                <!-- Tab 2: Âm thanh -->
+                                <button type="button" 
+                                        @click="activeTab = 'sound'" 
+                                        :class="activeTab === 'sound' 
+                                            ? 'bg-white text-[#2DAFC9] border-[#2DAFC9] shadow-[0_4px_16px_rgba(45,175,201,0.22)] font-bold ring-2 ring-[#2DAFC9]/25' 
+                                            : 'bg-white/95 hover:bg-white text-slate-700 hover:text-slate-900 border-slate-200/90 hover:border-slate-300 font-medium shadow-sm'"
+                                        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-xs sm:text-sm whitespace-nowrap transition-all duration-200 shrink-0 backdrop-blur-md">
+                                    <svg class="w-4 h-4" :class="activeTab === 'sound' ? 'text-[#2DAFC9]' : 'text-slate-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-width="2" stroke-linejoin="round"/>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>Âm thanh</span>
+                                </button>
+
+                                <!-- Tab 3: Ánh sáng -->
+                                <button type="button" 
+                                        @click="activeTab = 'light'" 
+                                        :class="activeTab === 'light' 
+                                            ? 'bg-white text-[#2DAFC9] border-[#2DAFC9] shadow-[0_4px_16px_rgba(45,175,201,0.22)] font-bold ring-2 ring-[#2DAFC9]/25' 
+                                            : 'bg-white/95 hover:bg-white text-slate-700 hover:text-slate-900 border-slate-200/90 hover:border-slate-300 font-medium shadow-sm'"
+                                        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-xs sm:text-sm whitespace-nowrap transition-all duration-200 shrink-0 backdrop-blur-md">
+                                    <svg class="w-4 h-4" :class="activeTab === 'light' ? 'text-[#2DAFC9]' : 'text-slate-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    </svg>
+                                    <span>Ánh sáng</span>
+                                </button>
+
+                                <!-- Tab 4: LED kiến trúc -->
+                                <button type="button" 
+                                        @click="activeTab = 'arch'" 
+                                        :class="activeTab === 'arch' 
+                                            ? 'bg-white text-[#2DAFC9] border-[#2DAFC9] shadow-[0_4px_16px_rgba(45,175,201,0.22)] font-bold ring-2 ring-[#2DAFC9]/25' 
+                                            : 'bg-white/95 hover:bg-white text-slate-700 hover:text-slate-900 border-slate-200/90 hover:border-slate-300 font-medium shadow-sm'"
+                                        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-xs sm:text-sm whitespace-nowrap transition-all duration-200 shrink-0 backdrop-blur-md">
+                                    <svg class="w-4 h-4" :class="activeTab === 'arch' ? 'text-[#2DAFC9]' : 'text-slate-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                    </svg>
+                                    <span>LED kiến trúc</span>
+                                </button>
+
+                                <!-- Tab 5: Màn hình tương tác -->
+                                <button type="button" 
+                                        @click="activeTab = 'interactive'" 
+                                        :class="activeTab === 'interactive' 
+                                            ? 'bg-white text-[#2DAFC9] border-[#2DAFC9] shadow-[0_4px_16px_rgba(45,175,201,0.22)] font-bold ring-2 ring-[#2DAFC9]/25' 
+                                            : 'bg-white/95 hover:bg-white text-slate-700 hover:text-slate-900 border-slate-200/90 hover:border-slate-300 font-medium shadow-sm'"
+                                        class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-xs sm:text-sm whitespace-nowrap transition-all duration-200 shrink-0 backdrop-blur-md">
+                                    <svg class="w-4 h-4" :class="activeTab === 'interactive' ? 'text-[#2DAFC9]' : 'text-slate-500'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <rect x="3" y="3" width="18" height="13" rx="2" stroke-width="2"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 21h8m-4-5v5m-5-9l3 3 5-5"/>
+                                    </svg>
+                                    <span>Màn hình tương tác</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SHOWROOM IMAGE CONTAINER (CLIPPED BY INNER WRAPPER) -->
+                        <div class="relative w-full rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3rem] overflow-hidden">
+                            <!-- Upper lightshadow gradient washing softly into the image ceiling -->
+                            <div class="absolute top-0 inset-x-0 h-36 sm:h-48 md:h-64 bg-gradient-to-b from-white via-white/40 to-transparent pointer-events-none z-10"></div>
+
+                            <!-- Panoramic Showroom Image -->
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero-showroom.png'); ?>"
+                                 alt="Giải pháp màn hình LED và hệ thống trình diễn chuyên nghiệp LED Mofan"
+                                 class="w-full h-auto object-cover block select-none transform transition-transform duration-700 ease-out group-hover:scale-[1.008]"
+                                 fetchpriority="high"
+                                 decoding="sync"
+                                 width="1920"
+                                 height="820">
+
+                            <!-- Inner Ambient Ring Highlight -->
+                            <div class="absolute inset-0 rounded-2xl sm:rounded-[2.5rem] lg:rounded-[3rem] ring-1 ring-inset ring-slate-900/5 pointer-events-none z-20"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <?php $this->renderComponent('home/solutions'); ?>
@@ -868,9 +688,9 @@ function ledmofan_render_product_slides($categories) {
             </style>
             <div class="max-w-[1440px] mx-auto px-4 lg:px-8 relative z-10">
                 <div class="text-center mb-6 md:mb-10 fade-up">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 mb-3">
-                        <i class="ph-fill ph-handshake text-brand-red text-xs md:text-lg"></i>
-                        <span class="text-brand-red text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">ĐỐI TÁC CHIẾN LƯỢC</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 mb-3">
+                        <i class="ph-fill ph-handshake text-mofan-cyan text-xs md:text-lg"></i>
+                        <span class="text-mofan-cyan text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">ĐỐI TÁC CHIẾN LƯỢC</span>
                     </div>
                     <h2 id="doi-tac-ledmofan" class="text-xl md:text-4xl lg:text-5xl font-extrabold text-slate-800 uppercase tracking-tight mb-3">Đồng Hành Thương Hiệu</h2>
                 </div>
@@ -882,7 +702,7 @@ function ledmofan_render_product_slides($categories) {
                             $partner_logos = array_filter(explode(',', $partner_logos_raw));
                             foreach ($partner_logos as $logo_url): ?>
                             <div class="swiper-slide px-2">
-                                <div class="aspect-square w-24 md:w-36 lg:w-44 mx-auto bg-white border border-gray-100 rounded-xl md:rounded-2xl flex items-center justify-center transition-all duration-300 hover:border-brand-red/30 hover:shadow-[0_8px_30px_rgba(204,0,0,0.1)] hover:-translate-y-1 overflow-hidden">
+                                <div class="aspect-square w-24 md:w-36 lg:w-44 mx-auto bg-white border border-gray-100 rounded-xl md:rounded-2xl flex items-center justify-center transition-all duration-300 hover:border-mofan-cyan/40 hover:shadow-[0_8px_30px_rgba(45,175,201,0.1)] hover:-translate-y-1 overflow-hidden">
                                     <img src="<?php echo esc_url($logo_url); ?>" alt="Partner Logo" class="w-full h-full object-contain" loading="lazy">
                                 </div>
                             </div>
@@ -891,7 +711,7 @@ function ledmofan_render_product_slides($categories) {
                             $partners = ['Samsung', 'LG', 'Panasonic', 'Sony', 'BOE', 'Novastar', 'Kystar', 'Absen'];
                             foreach($partners as $partner): ?>
                             <div class="swiper-slide px-2">
-                                <div class="aspect-square w-24 md:w-36 lg:w-44 mx-auto bg-white border border-gray-100 rounded-xl md:rounded-2xl flex items-center justify-center transition-all duration-300 hover:border-brand-red/30 hover:shadow-[0_8px_30px_rgba(204,0,0,0.1)] hover:-translate-y-1 overflow-hidden">
+                                <div class="aspect-square w-24 md:w-36 lg:w-44 mx-auto bg-white border border-gray-100 rounded-xl md:rounded-2xl flex items-center justify-center transition-all duration-300 hover:border-mofan-cyan/40 hover:shadow-[0_8px_30px_rgba(45,175,201,0.1)] hover:-translate-y-1 overflow-hidden">
                                     <span class="text-gray-400 font-black text-xs md:text-sm tracking-widest uppercase text-center p-2"><?php echo $partner; ?></span>
                                 </div>
                             </div>
@@ -947,7 +767,7 @@ function ledmofan_render_product_slides($categories) {
                 <div class="flex items-center md:items-end justify-between mb-6 md:mb-14 fade-up">
                     <div class="text-left max-w-[80%] md:max-w-3xl">
                         <div class="flex items-center gap-3 mb-0 md:mb-3">
-                            <div class="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-brand-red/10 rounded-xl text-brand-red shadow-sm border border-brand-red/20 shrink-0">
+                            <div class="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-cyan-50 rounded-xl text-mofan-cyan shadow-sm border border-cyan-200/80 shrink-0">
                                 <i class="<?php echo esc_attr($section['icon']); ?> text-lg md:text-xl"></i>
                             </div>
                             <h2 id="<?php echo esc_attr('san-pham-' . sanitize_title($section['label'])); ?>" class="text-xl md:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight text-brand-text mb-0"><?php echo esc_html($section['label']); ?></h2>
@@ -956,7 +776,7 @@ function ledmofan_render_product_slides($categories) {
                     </div>
                     <div>
                         <!-- View All: Icon only on mobile, text + icon on desktop -->
-                        <a href="<?php echo esc_url($section['link']); ?>" class="inline-flex items-center justify-center min-h-10 px-3 md:px-5 md:py-2.5 border-2 border-brand-red text-brand-red hover:bg-brand-red hover:text-white rounded-full transition-all text-[10px] md:text-sm font-bold uppercase tracking-wider group shrink-0" aria-label="<?php echo esc_attr('Xem tất cả ' . $section['label']); ?>">
+                        <a href="<?php echo esc_url($section['link']); ?>" class="inline-flex items-center justify-center min-h-10 px-3 md:px-5 md:py-2.5 border-2 border-mofan-cyan text-mofan-cyan hover:bg-mofan-cyan hover:text-white rounded-full transition-all text-[10px] md:text-sm font-bold uppercase tracking-wider group shrink-0 shadow-sm" aria-label="<?php echo esc_attr('Xem tất cả ' . $section['label']); ?>">
                             <span class="mr-1.5">Xem tất cả <span class="hidden sm:inline"><?php echo esc_html($section['label']); ?></span></span>
                             <i class="ph-bold ph-arrow-right text-sm md:text-base group-hover:translate-x-0.5 transition-transform"></i>
                         </a>
@@ -1000,10 +820,10 @@ function ledmofan_render_product_slides($categories) {
                         </div>
                     </div>
                     <!-- Navigation Buttons -->
-                    <button class="custom-swiper-prev absolute top-1/2 -translate-y-1/2 -left-2 md:-left-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-brand-red hover:text-white hover:border-brand-red hover:scale-110 hover:shadow-[0_8px_25px_rgba(204,0,0,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 -translate-x-1 md:-translate-x-4 group-hover/slider:translate-x-0 disabled:opacity-20 disabled:hover:bg-white disabled:hover:text-gray-800 disabled:hover:scale-100 disabled:cursor-not-allowed" aria-label="Previous slide">
+                    <button class="custom-swiper-prev absolute top-1/2 -translate-y-1/2 -left-2 md:-left-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-mofan-cyan hover:text-white hover:border-mofan-cyan hover:scale-110 hover:shadow-[0_8px_25px_rgba(45,175,201,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 -translate-x-1 md:-translate-x-4 group-hover/slider:translate-x-0 disabled:opacity-20 disabled:hover:bg-white disabled:hover:text-gray-800 disabled:hover:scale-100 disabled:cursor-not-allowed" aria-label="Previous slide">
                         <i class="ph-bold ph-caret-left text-lg md:text-xl"></i>
                     </button>
-                    <button class="custom-swiper-next absolute top-1/2 -translate-y-1/2 -right-2 md:-right-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-brand-red hover:text-white hover:border-brand-red hover:scale-110 hover:shadow-[0_8px_25px_rgba(204,0,0,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 translate-x-1 md:translate-x-4 group-hover/slider:translate-x-0 disabled:opacity-20 disabled:hover:bg-white disabled:hover:text-gray-800 disabled:hover:scale-100 disabled:cursor-not-allowed" aria-label="Next slide">
+                    <button class="custom-swiper-next absolute top-1/2 -translate-y-1/2 -right-2 md:-right-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-mofan-cyan hover:text-white hover:border-mofan-cyan hover:scale-110 hover:shadow-[0_8px_25px_rgba(45,175,201,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 translate-x-1 md:translate-x-4 group-hover/slider:translate-x-0 disabled:opacity-20 disabled:hover:bg-white disabled:hover:text-gray-800 disabled:hover:scale-100 disabled:cursor-not-allowed" aria-label="Next slide">
                         <i class="ph-bold ph-caret-right text-lg md:text-xl"></i>
                     </button>
                 </div>
@@ -1050,12 +870,12 @@ function ledmofan_render_product_slides($categories) {
                 <!-- Section heading -->
                 <div class="grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end gap-6 mb-8 md:mb-10">
                     <div class="max-w-4xl">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 mb-4">
-                            <i class="ph-fill ph-medal text-brand-red text-sm"></i>
-                            <span class="text-brand-red text-[11px] md:text-xs font-black uppercase tracking-[0.16em]">Năng lực & Uy tín</span>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 mb-4">
+                            <i class="ph-fill ph-medal text-mofan-cyan text-sm"></i>
+                            <span class="text-mofan-cyan text-[11px] md:text-xs font-black uppercase tracking-[0.16em]">Năng lực & Uy tín</span>
                         </div>
-                        <h2 id="uy-tin-ledmofan" class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-[-0.035em] text-brand-text leading-[1.04] mb-4">
-                            Uy tín <span class="text-brand-red">tạo nên thương hiệu</span>
+                        <h2 id="uy-tin-ledmofan" class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-[-0.035em] text-slate-900 leading-[1.04] mb-4">
+                            Uy tín <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">tạo nên thương hiệu</span>
                         </h2>
                         <p class="max-w-3xl text-sm md:text-base text-brand-muted leading-relaxed">
                             Đối tác của <strong class="text-brand-text"><?php echo esc_html($strategic_partners_raw); ?></strong> và hàng trăm tập đoàn hàng đầu Việt Nam.
@@ -1084,37 +904,37 @@ function ledmofan_render_product_slides($categories) {
                         <!-- ─────────────────────────────── -->
                         <!--  LEFT: Content, Partner Chips & 3F -->
                         <!-- ─────────────────────────────── -->
-                        <div class="lg:order-2 relative overflow-hidden rounded-[24px] lg:rounded-[28px] px-6 py-7 sm:px-8 sm:py-8 lg:px-8 lg:py-7 xl:px-9 xl:py-8 flex flex-col justify-between bg-mofan-dark shadow-[0_22px_55px_-28px_rgba(17,27,36,0.8)] border border-white/10">
+                        <div class="lg:order-2 relative overflow-hidden rounded-[24px] lg:rounded-[28px] px-6 py-7 sm:px-8 sm:py-8 lg:px-8 lg:py-7 xl:px-9 xl:py-8 flex flex-col justify-between bg-white shadow-xl border border-slate-200">
 
                             <!-- Technical Grid & Ambient Glow Accents -->
-                            <div class="absolute inset-0 mofan-tech-grid opacity-25 pointer-events-none z-0"></div>
-                            <div class="absolute -top-24 -left-24 w-72 h-72 bg-mofan-cyan/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+                            <div class="absolute inset-0 mofan-tech-grid opacity-15 pointer-events-none z-0"></div>
+                            <div class="absolute -top-24 -left-24 w-72 h-72 bg-mofan-cyan/10 rounded-full blur-3xl pointer-events-none z-0"></div>
                             <div class="absolute -bottom-24 right-0 w-72 h-72 bg-mofan-green/10 rounded-full blur-3xl pointer-events-none z-0"></div>
 
                             <!-- Top Content Block -->
                             <div class="relative z-10">
 
                                 <!-- Eyebrow Badge -->
-                                <div class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/50 backdrop-blur-md mb-3">
-                                    <i class="ph-fill ph-medal text-amber-300 text-xs sm:text-sm"></i>
-                                    <span class="text-amber-300 text-[11px] sm:text-xs font-black uppercase tracking-widest whitespace-nowrap">Năng Lực & Uy Tín</span>
+                                <div class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200 backdrop-blur-md mb-3">
+                                    <i class="ph-fill ph-medal text-mofan-cyan text-xs sm:text-sm"></i>
+                                    <span class="text-mofan-cyan text-[11px] sm:text-xs font-black uppercase tracking-widest whitespace-nowrap">Năng Lực & Uy Tín</span>
                                 </div>
 
                                 <!-- Main Heading -->
-                                <h3 class="hidden text-[30px] sm:text-4xl lg:text-[36px] xl:text-[40px] font-black uppercase tracking-[-0.03em] text-white mb-3 leading-[1.02]">
+                                <h3 class="hidden text-[30px] sm:text-4xl lg:text-[36px] xl:text-[40px] font-black uppercase tracking-[-0.03em] text-slate-900 mb-3 leading-[1.02]">
                                     Uy Tín<br class="hidden sm:block">
-                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ffe57f] via-[#fbbf24] to-[#fff8e1] drop-shadow-sm">Tạo Nên Thương Hiệu</span>
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan via-cyan-600 to-mofan-green drop-shadow-sm">Tạo Nên Thương Hiệu</span>
                                 </h3>
 
                                 <!-- Partner Chips Row -->
-                                <div class="hidden mb-4 pl-3 border-l-2 border-amber-300/70">
-                                    <p class="text-xs sm:text-[13px] text-white/80 leading-relaxed mb-2">Đối tác của <strong class="text-white"><?php echo esc_html($strategic_partners_raw); ?></strong> và hàng trăm tập đoàn hàng đầu Việt Nam.</p>
+                                <div class="hidden mb-4 pl-3 border-l-2 border-mofan-cyan">
+                                    <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-2">Đối tác của <strong class="text-slate-900"><?php echo esc_html($strategic_partners_raw); ?></strong> và hàng trăm tập đoàn hàng đầu Việt Nam.</p>
                                     <div class="flex flex-wrap gap-1.5" aria-label="Đối tác tiêu biểu">
                                         <?php
                                         // $partners đã được định nghĩa ở phía trên
                                         foreach ($partners as $partner):
                                         ?>
-                                            <span class="px-2.5 py-1 rounded-full bg-black/20 border border-white/15 text-[10px] sm:text-[11px] font-bold text-white/75 backdrop-blur-md">
+                                            <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10px] sm:text-[11px] font-bold text-slate-700">
                                                 <?php echo esc_html($partner); ?>
                                             </span>
                                         <?php endforeach; ?>
@@ -1122,50 +942,50 @@ function ledmofan_render_product_slides($categories) {
                                 </div>
 
                                 <div class="mb-5">
-                                    <p class="text-amber-300 text-[11px] font-black uppercase tracking-[0.18em] mb-2">Chuẩn dịch vụ LED Mofan</p>
-                                    <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Cam kết phục vụ 3F</h3>
-                                    <p class="text-xs sm:text-sm text-white/70 mt-1.5 leading-relaxed">Đồng hành xuyên suốt từ tư vấn, triển khai đến bảo hành vận hành.</p>
+                                    <p class="text-mofan-cyan text-[11px] font-black uppercase tracking-[0.18em] mb-2">Chuẩn dịch vụ LED Mofan</p>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Cam kết phục vụ 3F</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">Đồng hành xuyên suốt từ tư vấn, triển khai đến bảo hành vận hành.</p>
                                 </div>
 
                                 <!-- 3F Feature Glass Cards -->
                                 <div class="space-y-2">
 
-                                    <div class="group flex items-center gap-3.5 p-3 rounded-xl bg-white/[0.07] backdrop-blur-xl border border-white/15 hover:border-amber-300/55 hover:bg-white/[0.11] transition-all duration-300">
-                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-amber-300 text-[#6c080d] flex items-center justify-center shadow-[0_6px_18px_rgba(251,191,36,0.2)] group-hover:-translate-y-0.5 transition-transform duration-300">
+                                    <div class="group flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/80 backdrop-blur-xl border border-slate-200/90 hover:border-mofan-cyan/50 hover:bg-white hover:shadow-md transition-all duration-300">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-gradient-to-br from-mofan-cyan to-cyan-600 text-white flex items-center justify-center shadow-sm group-hover:-translate-y-0.5 transition-transform duration-300">
                                             <i class="ph-fill ph-users text-lg sm:text-xl"></i>
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <div class="flex items-center justify-between">
-                                            <p class="text-sm sm:text-base font-bold text-white tracking-wide group-hover:text-[#fbbf24] transition-colors">Friendly</p>
-                                                <i class="ph-bold ph-check-circle text-xs text-amber-400/60 group-hover:text-amber-400 transition-colors"></i>
+                                            <p class="text-sm sm:text-base font-bold text-slate-900 tracking-wide group-hover:text-mofan-cyan transition-colors">Friendly</p>
+                                                <i class="ph-bold ph-check-circle text-xs text-mofan-green group-hover:scale-110 transition-transform"></i>
                                             </div>
-                                            <p class="text-xs sm:text-[13px] text-white/75 leading-snug mt-0.5">Đội ngũ tận tâm, nhiệt tình, hỗ trợ kỹ thuật 24/7.</p>
+                                            <p class="text-xs sm:text-[13px] text-slate-600 leading-snug mt-0.5">Đội ngũ tận tâm, nhiệt tình, hỗ trợ kỹ thuật 24/7.</p>
                                         </div>
                                     </div>
 
-                                    <div class="group flex items-center gap-3.5 p-3 rounded-xl bg-white/[0.07] backdrop-blur-xl border border-white/15 hover:border-amber-300/55 hover:bg-white/[0.11] transition-all duration-300">
-                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-amber-300 text-[#6c080d] flex items-center justify-center shadow-[0_6px_18px_rgba(251,191,36,0.2)] group-hover:-translate-y-0.5 transition-transform duration-300">
+                                    <div class="group flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/80 backdrop-blur-xl border border-slate-200/90 hover:border-mofan-cyan/50 hover:bg-white hover:shadow-md transition-all duration-300">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-gradient-to-br from-mofan-cyan to-cyan-600 text-white flex items-center justify-center shadow-sm group-hover:-translate-y-0.5 transition-transform duration-300">
                                             <i class="ph-fill ph-lightning text-lg sm:text-xl"></i>
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <div class="flex items-center justify-between">
-                                            <p class="text-sm sm:text-base font-bold text-white tracking-wide group-hover:text-[#fbbf24] transition-colors">Fast</p>
-                                                <i class="ph-bold ph-check-circle text-xs text-amber-400/60 group-hover:text-amber-400 transition-colors"></i>
+                                            <p class="text-sm sm:text-base font-bold text-slate-900 tracking-wide group-hover:text-mofan-cyan transition-colors">Fast</p>
+                                                <i class="ph-bold ph-check-circle text-xs text-mofan-green group-hover:scale-110 transition-transform"></i>
                                             </div>
-                                            <p class="text-xs sm:text-[13px] text-white/75 leading-snug mt-0.5">Phản hồi tức thì, xử lý & khắc phục sự cố tốc độ.</p>
+                                            <p class="text-xs sm:text-[13px] text-slate-600 leading-snug mt-0.5">Phản hồi tức thì, xử lý & khắc phục sự cố tốc độ.</p>
                                         </div>
                                     </div>
 
-                                    <div class="group flex items-center gap-3.5 p-3 rounded-xl bg-white/[0.07] backdrop-blur-xl border border-white/15 hover:border-amber-300/55 hover:bg-white/[0.11] transition-all duration-300">
-                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-amber-300 text-[#6c080d] flex items-center justify-center shadow-[0_6px_18px_rgba(251,191,36,0.2)] group-hover:-translate-y-0.5 transition-transform duration-300">
+                                    <div class="group flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/80 backdrop-blur-xl border border-slate-200/90 hover:border-mofan-green/50 hover:bg-white hover:shadow-md transition-all duration-300">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-gradient-to-br from-mofan-green to-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:-translate-y-0.5 transition-transform duration-300">
                                             <i class="ph-fill ph-shield-check text-lg sm:text-xl"></i>
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <div class="flex items-center justify-between">
-                                            <p class="text-sm sm:text-base font-bold text-white tracking-wide group-hover:text-[#fbbf24] transition-colors">Full</p>
-                                                <i class="ph-bold ph-check-circle text-xs text-amber-400/60 group-hover:text-amber-400 transition-colors"></i>
+                                            <p class="text-sm sm:text-base font-bold text-slate-900 tracking-wide group-hover:text-mofan-green transition-colors">Full</p>
+                                                <i class="ph-bold ph-check-circle text-xs text-mofan-green group-hover:scale-110 transition-transform"></i>
                                             </div>
-                                            <p class="text-xs sm:text-[13px] text-white/75 leading-snug mt-0.5">Dịch vụ trọn gói, pháp lý chuẩn mực, bảo hành lâu dài.</p>
+                                            <p class="text-xs sm:text-[13px] text-slate-600 leading-snug mt-0.5">Dịch vụ trọn gói, pháp lý chuẩn mực, bảo hành lâu dài.</p>
                                         </div>
                                     </div>
 
@@ -1173,19 +993,19 @@ function ledmofan_render_product_slides($categories) {
                             </div>
 
                             <!-- Bottom Metrics Counter Bar -->
-                            <div class="relative z-10 mt-4 pt-3 border-t border-white/15">
+                            <div class="relative z-10 mt-4 pt-3 border-t border-slate-200">
                                 <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div class="py-2 px-1 rounded-xl bg-black/15 border border-white/10">
-                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">10+</p>
-                                        <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Năm Uy Tín</p>
+                                    <div class="py-2 px-1 rounded-xl bg-slate-50 border border-slate-200">
+                                        <p class="text-base sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green leading-none">10+</p>
+                                        <p class="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1">Năm Uy Tín</p>
                                     </div>
-                                    <div class="py-2 px-1 rounded-xl bg-black/15 border border-white/10">
-                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">1,500+</p>
-                                        <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Dự Án LED</p>
+                                    <div class="py-2 px-1 rounded-xl bg-slate-50 border border-slate-200">
+                                        <p class="text-base sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green leading-none">1,500+</p>
+                                        <p class="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1">Dự Án LED</p>
                                     </div>
-                                    <div class="py-2 px-1 rounded-xl bg-black/15 border border-white/10">
-                                        <p class="text-base sm:text-xl font-extrabold text-amber-300 leading-none">24 T.</p>
-                                        <p class="text-[9px] sm:text-[10px] font-bold text-white/70 uppercase tracking-wider mt-1">Bảo Hành Vàng</p>
+                                    <div class="py-2 px-1 rounded-xl bg-slate-50 border border-slate-200">
+                                        <p class="text-base sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green leading-none">24 T.</p>
+                                        <p class="text-[9px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1">Bảo Hành Vàng</p>
                                     </div>
                                 </div>
                             </div>
@@ -1195,7 +1015,7 @@ function ledmofan_render_product_slides($categories) {
                         <!-- ─────────────────────────────────── -->
                         <!--  RIGHT: Rounded Bento Media Gallery -->
                         <!-- ─────────────────────────────────── -->
-                        <div class="lg:order-1 w-full h-[360px] sm:h-[440px] lg:h-full relative overflow-hidden rounded-[24px] lg:rounded-[28px] bg-[#160607] p-2 sm:p-2.5 shadow-[0_22px_55px_-28px_rgba(15,23,42,0.7)] border border-slate-900/20">
+                        <div class="lg:order-1 w-full h-[360px] sm:h-[440px] lg:h-full relative overflow-hidden rounded-[24px] lg:rounded-[28px] bg-slate-100 p-2 sm:p-2.5 shadow-lg border border-slate-200">
                             <?php
                             $prestige_images = [
                                 0 => [
@@ -1314,7 +1134,7 @@ function ledmofan_render_product_slides($categories) {
             <!-- Close Button -->
             <button type="button"
                     onclick="closePrestigeLightbox()"
-                    class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-[#b31217] text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md border border-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 z-30 shadow-lg cursor-pointer"
+                    class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-mofan-cyan text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md border border-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan z-30 shadow-lg cursor-pointer"
                     aria-label="Đóng hình ảnh">
                 <i class="ph-bold ph-x text-xl"></i>
             </button>
@@ -1322,7 +1142,7 @@ function ledmofan_render_product_slides($categories) {
             <!-- Navigation Prev -->
             <button type="button"
                     onclick="event.stopPropagation(); prevPrestigeImage();"
-                    class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white/10 hover:bg-[#b31217] text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md border border-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 z-30 shadow-lg cursor-pointer group"
+                    class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white/10 hover:bg-mofan-cyan text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md border border-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan z-30 shadow-lg cursor-pointer group"
                     aria-label="Hình trước">
                 <i class="ph-bold ph-caret-left text-2xl group-hover:-translate-x-0.5 transition-transform"></i>
             </button>
@@ -1330,7 +1150,7 @@ function ledmofan_render_product_slides($categories) {
             <!-- Navigation Next -->
             <button type="button"
                     onclick="event.stopPropagation(); nextPrestigeImage();"
-                    class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white/10 hover:bg-[#b31217] text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md border border-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 z-30 shadow-lg cursor-pointer group"
+                    class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-white/10 hover:bg-mofan-cyan text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md border border-white/20 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan z-30 shadow-lg cursor-pointer group"
                     aria-label="Hình kế tiếp">
                 <i class="ph-bold ph-caret-right text-2xl group-hover:translate-x-0.5 transition-transform"></i>
             </button>
@@ -1499,9 +1319,9 @@ function ledmofan_render_product_slides($categories) {
 
                 <!-- Header -->
                 <div class="text-center max-w-3xl mx-auto mb-6 md:mb-10 fade-up">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 mb-3">
-                        <i class="ph-fill ph-folder-open text-brand-red text-xs md:text-lg"></i>
-                        <span class="text-brand-red text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">DỰ ÁN TIÊU BIỂU</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 mb-3">
+                        <i class="ph-fill ph-folder-open text-mofan-cyan text-xs md:text-lg"></i>
+                        <span class="text-mofan-cyan text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">DỰ ÁN TIÊU BIỂU</span>
                     </div>
                     <h2 id="cong-trinh-tieu-bieu" class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-brand-text mb-3">Công Trình Tiêu Biểu</h2>
                     <p class="text-brand-muted text-xs md:text-base leading-relaxed max-w-xl mx-auto px-2">Hàng ngàn công trình LED đã được LED Mofan triển khai thành công trên toàn quốc.</p>
@@ -1535,7 +1355,7 @@ function ledmofan_render_product_slides($categories) {
                     $projects_cat = get_category_by_slug($projects_cat_slug);
                     $projects_url = $projects_cat ? get_category_link($projects_cat->term_id) : ledmofan_managed_page_url('projects');
                     ?>
-                    <a href="<?php echo esc_url($projects_url); ?>" class="inline-flex items-center gap-2 border-2 border-brand-red text-brand-red hover:bg-brand-red hover:text-white px-5 py-2.5 md:px-8 md:py-3 font-bold uppercase tracking-wider rounded-full transition-all text-xs md:text-sm group">
+                    <a href="<?php echo esc_url($projects_url); ?>" class="inline-flex items-center gap-2 border-2 border-mofan-cyan text-mofan-cyan hover:bg-mofan-cyan hover:text-white px-5 py-2.5 md:px-8 md:py-3 font-bold uppercase tracking-wider rounded-full transition-all text-xs md:text-sm group shadow-sm">
                         Xem tất cả dự án <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                     </a>
                 </div>
@@ -1549,29 +1369,29 @@ function ledmofan_render_product_slides($categories) {
         <!-- ========================================== -->
         <section id="press" class="py-0 md:py-20 relative overflow-hidden bg-transparent">
   <div class="max-w-[1440px] mx-auto px-0 md:px-4 lg:px-8 relative z-10">
-      <div class="relative overflow-hidden rounded-none md:rounded-3xl text-white pt-6 pb-5 px-4 md:p-12 lg:p-14 shadow-2xl border-x-0 md:border border-white/5" style="background: linear-gradient(to bottom right, #b31217, #8a0b10);" data-tech-bg="particle">
-          <!-- Lớp 0: Dynamic Gradient Background overlay -->
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(179,18,23,0.95)_0%,rgba(138,11,16,0.98)_80%)]"></div>
+      <div class="relative overflow-hidden rounded-none md:rounded-3xl text-slate-800 pt-6 pb-5 px-4 md:p-12 lg:p-14 shadow-xl border-x-0 md:border border-slate-200 bg-gradient-to-br from-slate-50/80 via-white to-cyan-50/30" data-tech-bg="particle">
+          <!-- Lớp 0: Ambient Tech Glows -->
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(45,175,201,0.06)_0%,transparent_50%),radial-gradient(circle_at_80%_80%,rgba(140,202,64,0.06)_0%,transparent_50%)]"></div>
           
           <!-- Lớp 1: Lưới điện tử Tech Grid -->
-          <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:40px_40px] z-0 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000005_1px,transparent_1px),linear-gradient(to_bottom,#00000005_1px,transparent_1px)] bg-[size:40px_40px] z-0 pointer-events-none"></div>
 
           <!-- Top Accent Line -->
           <div class="absolute top-0 left-0 w-full h-[3px] z-20 mofan-accent-line"></div>
-          <div class="glow-cyan top-1/2 -translate-y-1/2 -left-20 opacity-40 z-0"></div>
-          <div class="glow-green top-1/2 -translate-y-1/2 -right-20 opacity-30 z-0"></div>
+          <div class="glow-cyan top-1/2 -translate-y-1/2 -left-20 opacity-20 z-0"></div>
+          <div class="glow-green top-1/2 -translate-y-1/2 -right-20 opacity-15 z-0"></div>
           
           <div class="relative z-10">
               <!-- Header -->
               <div class="text-center max-w-3xl mx-auto mb-6 md:mb-10 fade-up">
-                  <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-white/10 backdrop-blur border border-mofan-cyan/30 mb-3">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 mb-3">
                       <i class="ph-fill ph-newspaper text-mofan-cyan text-xs md:text-lg"></i>
-                      <span class="text-white text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">BÁO CHÍ & TRUYỀN THÔNG</span>
+                      <span class="text-mofan-cyan text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">BÁO CHÍ & TRUYỀN THÔNG</span>
                   </div>
-                  <h2 id="bao-chi-noi-ve-ledmofan" class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mb-3">
+                  <h2 id="bao-chi-noi-ve-ledmofan" class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-slate-900 mb-3">
                       Báo Chí Nói Về <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">LED Mofan</span>
                   </h2>
-                  <p class="text-gray-300 text-xs md:text-base leading-relaxed max-w-xl mx-auto px-2">Uy tín được kiểm chứng qua hàng loạt bài viết từ các tạp chí, báo điện tử và kênh truyền thông hàng đầu Việt Nam.</p>
+                  <p class="text-slate-600 text-xs md:text-base leading-relaxed max-w-xl mx-auto px-2">Uy tín được kiểm chứng qua hàng loạt bài viết từ các tạp chí, báo điện tử và kênh truyền thông hàng đầu Việt Nam.</p>
               </div>
 
               <!-- Press Cards Grid: 3 cột × 2 hàng = 6 bài -->
@@ -1580,8 +1400,8 @@ function ledmofan_render_product_slides($categories) {
               </div>
 
               <!-- Logo strip: tất cả tờ báo đưới grid -->
-              <div class="mt-6 pt-5 border-t border-white/10 fade-up">
-                  <p class="text-center text-white/40 text-xs font-bold uppercase tracking-widest mb-4">Đã được đăng tải bởi</p>
+              <div class="mt-6 pt-5 border-t border-slate-200 fade-up">
+                  <p class="text-center text-slate-400 text-xs font-bold uppercase tracking-widest mb-4">Đã được đăng tải bởi</p>
                   <div class="flex flex-wrap items-center justify-center gap-2" id="press-logo-strip">
             <!-- JS Injected -->
                   </div>
@@ -1599,9 +1419,9 @@ function ledmofan_render_product_slides($categories) {
             <div class="max-w-[1440px] mx-auto px-4 lg:px-8">
 
                 <div class="text-center max-w-3xl mx-auto mb-6 md:mb-10 fade-up">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 mb-3">
-                        <i class="ph-fill ph-calendar text-brand-red text-xs md:text-lg"></i>
-                        <span class="text-brand-red text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">Hoạt Động Thực Tế</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 mb-3">
+                        <i class="ph-fill ph-calendar text-mofan-cyan text-xs md:text-lg"></i>
+                        <span class="text-mofan-cyan text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">Hoạt Động Thực Tế</span>
                     </div>
                     <h2 id="su-kien-noi-bat" class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-brand-text mb-3">Sự Kiện Nổi Bật</h2>
                     <p class="text-brand-muted text-xs md:text-base leading-relaxed max-w-xl mx-auto px-2">Những dấu ấn nổi bật ghi lại hành trình LED Mofan đồng hành cùng các sự kiện và đối tác trên khắp cả nước.</p>
@@ -1658,18 +1478,18 @@ function ledmofan_render_product_slides($categories) {
                             <img src="<?php echo esc_url($evt_featured['thumbnail']); ?>" alt="<?php echo esc_attr($evt_featured['title']); ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
                             <div class="absolute top-4 left-4 z-10">
-                                <span class="inline-flex items-center gap-1 text-white text-[9px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow" style="background: linear-gradient(to right, #b31217, #8a0b10);">
+                                <span class="inline-flex items-center gap-1 text-white text-[9px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow bg-gradient-to-r from-mofan-cyan to-mofan-blue">
                                     <i class="ph-fill ph-fire text-[#fbbf24]"></i> <?php echo esc_html($evt_featured['category']); ?>
                                 </span>
                             </div>
                             <div class="absolute bottom-0 left-0 right-0 z-10 p-6 md:p-8">
                                 <div class="flex items-center gap-2 mb-3">
-                                    <i class="ph-fill ph-calendar text-[#fbbf24] text-xs"></i>
+                                    <i class="ph-fill ph-calendar text-mofan-cyan text-xs"></i>
                                     <span class="text-white/60 text-xs font-medium"><?php echo esc_html($evt_featured['date']); ?></span>
                                 </div>
-                                <h3 class="text-xl md:text-2xl lg:text-3xl font-extrabold text-white leading-tight mb-2 group-hover:text-[#fbbf24] transition-colors duration-300"><?php echo esc_html($evt_featured['title']); ?></h3>
+                                <h3 class="text-xl md:text-2xl lg:text-3xl font-extrabold text-white leading-tight mb-2 group-hover:text-mofan-cyan transition-colors duration-300"><?php echo esc_html($evt_featured['title']); ?></h3>
                                 <p class="text-white/50 text-xs md:text-sm leading-relaxed line-clamp-2"><?php echo esc_html($evt_featured['excerpt']); ?></p>
-                                <div class="mt-4 inline-flex items-center gap-1.5 text-[#fbbf24] text-xs font-bold uppercase tracking-wider group-hover:gap-3 transition-all duration-300">
+                                <div class="mt-4 inline-flex items-center gap-1.5 text-mofan-cyan text-xs font-bold uppercase tracking-wider group-hover:gap-3 transition-all duration-300">
                                     Chi tiết sự kiện <i class="ph-bold ph-arrow-right"></i>
                                 </div>
                             </div>
@@ -1680,24 +1500,24 @@ function ledmofan_render_product_slides($categories) {
                     <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
                         <div class="flex flex-col gap-4">
                             <?php for ($i = 1; $i < count($evt_items); $i++) : $item = $evt_items[$i]; ?>
-                            <a href="<?php echo esc_url($item['permalink']); ?>" class="group flex gap-4 p-3 rounded-xl bg-white/70 backdrop-blur border border-gray-100 hover:bg-white hover:shadow-lg hover:border-[#b31217]/25 transition-all duration-300">
+                            <a href="<?php echo esc_url($item['permalink']); ?>" class="group flex gap-4 p-3 rounded-xl bg-white/70 backdrop-blur border border-gray-100 hover:bg-white hover:shadow-lg hover:border-mofan-cyan/30 transition-all duration-300">
                                 <div class="flex-shrink-0 w-24 md:w-28 rounded-lg overflow-hidden" style="aspect-ratio: 4/3;">
                                     <img src="<?php echo esc_url($item['thumbnail']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
                                 </div>
                                 <div class="flex-1 flex flex-col justify-center min-w-0">
                                     <div class="flex items-center gap-2 mb-1">
-                                        <span class="text-[#b31217] text-[9px] font-extrabold uppercase tracking-wider"><?php echo esc_html($item['category']); ?></span>
+                                        <span class="text-mofan-cyan text-[9px] font-extrabold uppercase tracking-wider"><?php echo esc_html($item['category']); ?></span>
                                         <span class="text-gray-300">·</span>
                                         <span class="text-gray-400 text-[10px] font-medium"><?php echo esc_html($item['date']); ?></span>
                                     </div>
-                                    <h3 class="text-sm font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-[#b31217] transition-colors duration-200"><?php echo esc_html($item['title']); ?></h3>
+                                    <h3 class="text-sm font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-mofan-cyan transition-colors duration-200"><?php echo esc_html($item['title']); ?></h3>
                                     <p class="text-xs text-gray-500 leading-relaxed line-clamp-2 md:line-clamp-1 mt-1"><?php echo esc_html($item['excerpt']); ?></p>
                                 </div>
                             </a>
                             <?php endfor; ?>
                         </div>
 
-                        <a href="/category/su-kien/" class="inline-flex items-center justify-center gap-2 border-2 border-[#b31217] text-[#b31217] hover:bg-[#b31217] hover:text-white px-6 py-2.5 font-bold uppercase tracking-wider rounded-full transition-all text-sm self-start mt-2">
+                        <a href="/category/su-kien/" class="inline-flex items-center justify-center gap-2 border-2 border-mofan-cyan text-mofan-cyan hover:bg-mofan-cyan hover:text-white px-6 py-2.5 font-bold uppercase tracking-wider rounded-full transition-all text-sm self-start mt-2 shadow-sm">
                             Xem tất cả sự kiện <i class="ph-bold ph-arrow-right"></i>
                         </a>
                     </div>
@@ -1717,60 +1537,60 @@ function ledmofan_render_product_slides($categories) {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
                     
                     <div class="lg:col-span-5 flex flex-col">
-                        <div class="relative overflow-hidden rounded-3xl text-white p-8 md:p-10 shadow-2xl border border-white/10 h-full flex flex-col justify-between bg-mofan-dark" data-tech-bg="particle">
+                        <div class="relative overflow-hidden rounded-3xl p-8 md:p-10 shadow-xl border border-slate-200 h-full flex flex-col justify-between bg-gradient-to-br from-cyan-50/70 via-white to-slate-50 text-slate-800" data-tech-bg="particle">
                             <!-- Technical Grid overlay -->
-                            <div class="absolute inset-0 mofan-tech-grid opacity-25 z-0 pointer-events-none"></div>
+                            <div class="absolute inset-0 mofan-tech-grid opacity-15 z-0 pointer-events-none"></div>
                             
                             <!-- Glowing ambient orbs -->
-                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-mofan-cyan/15 blur-[120px] z-0 pointer-events-none"></div>
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-mofan-cyan/10 blur-[120px] z-0 pointer-events-none"></div>
                             <div class="absolute bottom-0 right-0 w-[250px] h-[250px] rounded-full bg-mofan-green/10 blur-[100px] z-0 pointer-events-none"></div>
 
                             <div class="relative z-10 flex flex-col items-start text-left">
                                 <!-- Accent micro-badge -->
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-mofan-cyan/30 mb-3">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 shadow-sm border border-cyan-200 mb-3">
                                     <span class="relative flex h-2 w-2">
                                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mofan-cyan opacity-75"></span>
                                         <span class="relative inline-flex rounded-full h-2 w-2 bg-mofan-cyan"></span>
                                     </span>
-                                    <span class="text-white text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">TƯ VẤN & BÁO GIÁ</span>
+                                    <span class="text-mofan-cyan text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">TƯ VẤN & BÁO GIÁ</span>
                                 </div>
 
                                 <!-- Title -->
-                                <h2 id="tu-van-giai-phap" class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mb-3 leading-tight">
+                                <h2 id="tu-van-giai-phap" class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-slate-900 mb-3 leading-tight">
                                     Sẵn Sàng Nâng Tầm <br>
                                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">Trình Chiếu?</span>
                                 </h2>
 
                                 <!-- Subtitle -->
-                                <p class="text-gray-300 mb-6 text-xs md:text-base leading-relaxed font-light">
+                                <p class="text-slate-600 mb-6 text-xs md:text-base leading-relaxed font-normal">
                                     Liên hệ ngay với chuyên gia của LED Mofan để nhận giải pháp thi công màn hình LED toàn diện và tối ưu chi phí nhất.
                                 </p>
 
                                 <!-- Actions -->
                                 <div class="flex flex-row items-center gap-3 w-full mb-8">
-                                    <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="flex-1 group relative inline-flex items-center justify-center gap-2 px-4 py-3 font-extrabold text-mofan-dark transition-all duration-300 bg-mofan-cyan rounded-full hover:bg-[#259bb3] hover:shadow-[0_0_20px_rgba(45,175,201,0.5)] hover:scale-[1.02] active:scale-[0.98] overflow-hidden text-[11px] uppercase tracking-wider text-center">
+                                    <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="flex-1 group relative inline-flex items-center justify-center gap-2 px-4 py-3 font-extrabold text-white transition-all duration-300 bg-mofan-cyan rounded-full hover:bg-mofan-cyanDark hover:shadow-[0_8px_20px_rgba(45,175,201,0.35)] hover:scale-[1.02] active:scale-[0.98] overflow-hidden text-[11px] uppercase tracking-wider text-center">
                                         <i class="ph-fill ph-chat-centered-text text-sm"></i>
                                         <span>Tư Vấn Ngay</span>
                                     </a>
-                                    <a href="tel:0931056111" class="flex-1 group inline-flex items-center justify-center gap-2 px-4 py-3 font-bold text-white transition-all duration-300 bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 rounded-full hover:scale-[1.02] active:scale-[0.98] text-[11px] text-center">
-                                        <i class="ph-fill ph-phone-call text-brand-gold text-sm group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300"></i>
+                                    <a href="tel:0931056111" class="flex-1 group inline-flex items-center justify-center gap-2 px-4 py-3 font-bold text-slate-700 transition-all duration-300 bg-white border border-slate-300 hover:border-mofan-cyan hover:text-mofan-cyan hover:bg-slate-50 rounded-full hover:scale-[1.02] active:scale-[0.98] text-[11px] text-center shadow-xs">
+                                        <i class="ph-fill ph-phone-call text-mofan-cyan text-sm group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300"></i>
                                         <span>Gọi Hotline</span>
                                     </a>
                                 </div>
                             </div>
 
                             <!-- Trust Indicators (at the bottom of the left card) -->
-                            <div class="relative z-10 grid grid-cols-1 gap-3 pt-6 border-t border-white/10 text-slate-200 text-xs font-medium">
+                            <div class="relative z-10 grid grid-cols-1 gap-3 pt-6 border-t border-slate-200 text-slate-600 text-xs font-medium">
                                 <div class="flex items-center gap-2">
-                                    <i class="ph-bold ph-clock-countdown text-brand-gold text-base"></i>
+                                    <i class="ph-bold ph-clock-countdown text-mofan-cyan text-base"></i>
                                     <span>Khảo sát nhanh trong vòng 2 giờ</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <i class="ph-bold ph-chats-teardrop text-brand-gold text-base"></i>
+                                    <i class="ph-bold ph-chats-teardrop text-mofan-cyan text-base"></i>
                                     <span>Tư vấn và hỗ trợ kỹ thuật 24/7</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <i class="ph-bold ph-shield-check text-brand-gold text-base"></i>
+                                    <i class="ph-bold ph-shield-check text-mofan-green text-base"></i>
                                     <span>Cam kết thiết bị chính hãng 100%</span>
                                 </div>
                             </div>
@@ -1780,18 +1600,18 @@ function ledmofan_render_product_slides($categories) {
                     <!-- Right: Câu hỏi thường gặp FAQ (7 columns) -->
                     <div class="lg:col-span-7 flex flex-col justify-center">
                         <div class="text-left mb-6">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 mb-3">
-                                <i class="ph-fill ph-question text-brand-red text-xs md:text-lg"></i>
-                                <span class="text-brand-red text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">HỖ TRỢ KHÁCH HÀNG</span>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 mb-3">
+                                <i class="ph-fill ph-question text-mofan-cyan text-xs md:text-lg"></i>
+                                <span class="text-mofan-cyan text-[10px] md:text-xs font-bold uppercase tracking-widest whitespace-nowrap">HỖ TRỢ KHÁCH HÀNG</span>
                             </div>
                             <h3 id="cau-hoi-thuong-gap" class="text-2xl md:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-brand-text mb-3">Câu Hỏi Thường Gặp</h3>
                         </div>
                         
                         <div class="space-y-3" id="faq-accordion">
-                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-brand-red/30 transition-all duration-300" open>
-                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-brand-red transition-colors outline-none">
+                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-mofan-cyan/50 open:shadow-md transition-all duration-300" open>
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-mofan-cyan transition-colors outline-none">
                                     <span class="pr-4">1. Quy trình khảo sát và thi công màn hình LED diễn ra như thế nào?</span>
-                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-brand-red/10 group-hover:text-brand-red group-open:bg-brand-red group-open:text-white group-open:rotate-180 transition-all duration-300">
+                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-cyan-50 group-hover:text-mofan-cyan group-open:bg-mofan-cyan group-open:text-white group-open:rotate-180 transition-all duration-300">
                                         <i class="ph-bold ph-caret-down text-base"></i>
                                     </span>
                                 </summary>
@@ -1800,10 +1620,10 @@ function ledmofan_render_product_slides($categories) {
                                 </div>
                             </details>
                             
-                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-brand-red/30 transition-all duration-300">
-                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-brand-red transition-colors outline-none">
+                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-mofan-cyan/50 open:shadow-md transition-all duration-300">
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-mofan-cyan transition-colors outline-none">
                                     <span class="pr-4">2. Nguồn gốc xuất xứ linh kiện màn hình LED của LED Mofan từ đâu?</span>
-                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-brand-red/10 group-hover:text-brand-red group-open:bg-brand-red group-open:text-white group-open:rotate-180 transition-all duration-300">
+                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-cyan-50 group-hover:text-mofan-cyan group-open:bg-mofan-cyan group-open:text-white group-open:rotate-180 transition-all duration-300">
                                         <i class="ph-bold ph-caret-down text-base"></i>
                                     </span>
                                 </summary>
@@ -1812,10 +1632,10 @@ function ledmofan_render_product_slides($categories) {
                                 </div>
                             </details>
 
-                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-brand-red/30 transition-all duration-300">
-                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-brand-red transition-colors outline-none">
+                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-mofan-cyan/50 open:shadow-md transition-all duration-300">
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-mofan-cyan transition-colors outline-none">
                                     <span class="pr-4">3. Chính sách bảo hành và bảo trì hệ thống của doanh nghiệp ra sao?</span>
-                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-brand-red/10 group-hover:text-brand-red group-open:bg-brand-red group-open:text-white group-open:rotate-180 transition-all duration-300">
+                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-cyan-50 group-hover:text-mofan-cyan group-open:bg-mofan-cyan group-open:text-white group-open:rotate-180 transition-all duration-300">
                                         <i class="ph-bold ph-caret-down text-base"></i>
                                     </span>
                                 </summary>
@@ -1824,10 +1644,10 @@ function ledmofan_render_product_slides($categories) {
                                 </div>
                             </details>
 
-                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-brand-red/30 transition-all duration-300">
-                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-brand-red transition-colors outline-none">
+                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-mofan-cyan/50 open:shadow-md transition-all duration-300">
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-mofan-cyan transition-colors outline-none">
                                     <span class="pr-4">4. Tuổi thọ trung bình của hệ thống màn hình LED là bao lâu?</span>
-                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-brand-red/10 group-hover:text-brand-red group-open:bg-brand-red group-open:text-white group-open:rotate-180 transition-all duration-300">
+                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-cyan-50 group-hover:text-mofan-cyan group-open:bg-mofan-cyan group-open:text-white group-open:rotate-180 transition-all duration-300">
                                         <i class="ph-bold ph-caret-down text-base"></i>
                                     </span>
                                 </summary>
@@ -1836,10 +1656,10 @@ function ledmofan_render_product_slides($categories) {
                                 </div>
                             </details>
 
-                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-brand-red/30 transition-all duration-300">
-                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-brand-red transition-colors outline-none">
+                            <details name="faq" class="group bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 [&_summary::-webkit-details-marker]:hidden open:border-mofan-cyan/50 open:shadow-md transition-all duration-300">
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-4 font-bold text-sm text-brand-text hover:text-mofan-cyan transition-colors outline-none">
                                     <span class="pr-4">5. LED Mofan có hỗ trợ thiết kế 3D trước khi thi công không?</span>
-                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-brand-red/10 group-hover:text-brand-red group-open:bg-brand-red group-open:text-white group-open:rotate-180 transition-all duration-300">
+                                    <span class="shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gray-50 text-gray-400 group-hover:bg-cyan-50 group-hover:text-mofan-cyan group-open:bg-mofan-cyan group-open:text-white group-open:rotate-180 transition-all duration-300">
                                         <i class="ph-bold ph-caret-down text-base"></i>
                                     </span>
                                 </summary>
@@ -2085,7 +1905,7 @@ function ledmofan_render_product_slides($categories) {
                              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
                         <div class="absolute top-3 left-3 z-10">
-                            <span class="bg-brand-red/90 backdrop-blur-sm text-white text-[9px] font-extrabold px-2.5 py-1 rounded-full shadow uppercase tracking-widest">${cat}</span>
+                            <span class="bg-mofan-cyan/95 backdrop-blur-sm text-white text-[9px] font-extrabold px-2.5 py-1 rounded-full shadow uppercase tracking-widest">${cat}</span>
                         </div>
                         ${isHero ? `<div class="absolute top-3 right-3 z-10">
                             <span class="bg-brand-gold text-[#1C0505] text-[9px] font-extrabold px-2.5 py-1 rounded-full shadow-lg uppercase tracking-widest flex items-center gap-1">
@@ -2093,11 +1913,11 @@ function ledmofan_render_product_slides($categories) {
                             </span>
                         </div>` : ''}
                         <div class="absolute bottom-0 left-0 right-0 z-10 p-3 ${isHero ? 'md:p-5' : 'md:p-3'}">
-                            <h3 class="font-heading ${titleSize} font-bold text-white leading-snug line-clamp-2 group-hover:text-brand-gold transition-colors duration-300">${p.title}</h3>
-                            ${isHero ? `<p class="text-white/50 text-xs mt-1 line-clamp-2 md:line-clamp-1">${p.desc}</p>` : ''}
+                            <h3 class="font-heading ${titleSize} font-bold text-white leading-snug line-clamp-2 group-hover:text-mofan-cyan transition-colors duration-300">${p.title}</h3>
+                            ${isHero ? `<p class="text-white/70 text-xs mt-1 line-clamp-2 md:line-clamp-1">${p.desc}</p>` : ''}
                         </div>
                         <div class="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="inline-flex items-center gap-1.5 bg-white/95 text-brand-red text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full shadow-xl backdrop-blur">
+                            <span class="inline-flex items-center gap-1.5 bg-white/95 text-mofan-cyan text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 rounded-full shadow-xl backdrop-blur">
                                 Xem dự án ${p.client} <i class="ph-bold ph-arrow-up-right"></i>
                             </span>
                         </div>
@@ -2112,7 +1932,7 @@ function ledmofan_render_product_slides($categories) {
             // 4. RENDER HTML BÁO CHÍ
             document.getElementById('press-container').innerHTML = press.map((p, idx) => `
                 <a href="${p.url}" target="_blank" rel="noopener"
-                   class="group flex flex-col h-full rounded-2xl overflow-hidden border border-white/10 bg-black/40 hover:bg-black/60 transition-all duration-300 shadow-md hover:shadow-xl fade-up"
+                   class="group flex flex-col h-full rounded-2xl overflow-hidden border border-slate-200 bg-white hover:border-mofan-cyan/50 hover:shadow-xl transition-all duration-300 shadow-sm fade-up"
                    style="transition-delay: ${idx * 80}ms">
                     <!-- Image: Strict 16:9 -->
                     <div class="relative w-full overflow-hidden flex-shrink-0" style="aspect-ratio: 16/9;">
@@ -2121,31 +1941,30 @@ function ledmofan_render_product_slides($categories) {
                         
                         <!-- Source Tag -->
                         <div class="absolute top-2.5 left-2.5 z-10">
-                            <span class="bg-[#b31217] text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm">
+                            <span class="bg-mofan-cyan text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shadow-sm">
                                 ${p.source}
                             </span>
                         </div>
 
                         <!-- Brand Logo -->
                         <div class="absolute top-2.5 right-2.5 z-10">
-                            <div class="rounded px-1.5 py-0.5 flex items-center shadow-md border border-white/10"
-                                 style="background: ${p.logoDark ? 'rgba(20,2,2,0.9)' : 'rgba(255,255,255,0.95)'}; backdrop-filter: blur(4px);">
+                            <div class="rounded px-1.5 py-0.5 flex items-center shadow-sm border border-slate-200/80 bg-white/95 backdrop-blur">
                                 <img src="${p.logo}" alt="Logo ${p.source}" width="160" height="60" loading="lazy" decoding="async" class="h-3 max-w-[55px] object-contain" data-error-action="hide-show-next">
-                                <span class="text-[7px] font-extrabold uppercase tracking-widest" style="display:none;color:${p.logoDark ? '#fbbf24' : '#1C0505'}">${p.source}</span>
+                                <span class="text-[7px] font-extrabold uppercase tracking-widest text-slate-800" style="display:none">${p.source}</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Content Area: Low profile height -->
-                    <div class="p-3 flex-1 flex flex-col justify-between bg-black/20 border-t border-white/5">
-                        <h3 class="font-heading text-xs md:text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-[#fbbf24] transition-colors duration-300">
+                    <div class="p-3 flex-1 flex flex-col justify-between bg-white border-t border-slate-100">
+                        <h3 class="font-heading text-xs md:text-sm font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-mofan-cyan transition-colors duration-300">
                             ${p.title}
                         </h3>
-                        <div class="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between">
-                            <span class="inline-flex items-center gap-1 text-white/40 text-[9px] font-bold uppercase tracking-wider group-hover:text-[#fbbf24] transition-colors duration-300">
+                        <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1 text-slate-500 text-[9px] font-bold uppercase tracking-wider group-hover:text-mofan-cyan transition-colors duration-300">
                                 Chi tiết <i class="ph-bold ph-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
                             </span>
-                            <div class="h-[1.5px] bg-[#fbbf24]/50 w-6 group-hover:w-10 transition-all duration-500 ease-out"></div>
+                            <div class="h-[1.5px] bg-mofan-cyan/50 w-6 group-hover:w-10 transition-all duration-500 ease-out"></div>
                         </div>
                     </div>
                 </a>
@@ -2156,13 +1975,11 @@ function ledmofan_render_product_slides($categories) {
             if (logoStrip) {
                 logoStrip.innerHTML = press.map(p => `
                     <a href="${p.url}" target="_blank" rel="noopener"
-                       class="flex items-center justify-center px-2.5 py-1.5 md:px-3 md:py-2 rounded-lg border border-white/10 hover:border-brand-gold/50 transition-all duration-300 group"
-                       style="background: rgba(255,255,255,0.03); backdrop-filter: blur(4px);">
+                       class="flex items-center justify-center px-2.5 py-1.5 md:px-3 md:py-2 rounded-lg border border-slate-200 bg-white hover:border-mofan-cyan/60 hover:shadow-sm transition-all duration-300 group">
                         <img src="${p.logo}" alt="Logo đối tác báo chí ${p.source}" width="160" height="60" loading="lazy" decoding="async"
-                             class="h-3.5 md:h-4.5 max-w-[65px] md:max-w-[80px] object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-300"
-                             style="${p.logoDark ? 'filter: brightness(10)' : ''}"
+                             class="h-3.5 md:h-4.5 max-w-[65px] md:max-w-[80px] object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300"
                              data-error-action="hide-show-next">
-                        <span class="text-[9px] font-bold text-white/45 group-hover:text-white uppercase tracking-wider" style="display:none">${p.source}</span>
+                        <span class="text-[9px] font-bold text-slate-600 group-hover:text-mofan-cyan uppercase tracking-wider" style="display:none">${p.source}</span>
                     </a>
                 `).join('');
             }

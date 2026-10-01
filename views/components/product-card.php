@@ -23,10 +23,10 @@ $in_stock     = true; // placeholder
 <div class="relative group w-full max-w-[400px] h-[310px] sm:h-[400px] md:h-[520px] rounded-[1.5rem] md:rounded-[2rem] transition-all duration-700 perspective-1000 mx-auto transform-gpu">
   
   <!-- Background chính của thẻ -->
-  <div class="absolute inset-0 rounded-[1.5rem] md:rounded-[2rem] bg-white/60 backdrop-blur-2xl border border-white/80 overflow-hidden shadow-[0_10px_30px_rgba(227,0,15,0.06)] transition-all duration-700 group-hover:border-white group-hover:bg-white/95 group-hover:shadow-[0_16px_36px_rgba(227,0,15,0.22)] transform-gpu">
+  <div class="absolute inset-0 rounded-[1.5rem] md:rounded-[2rem] bg-white/80 backdrop-blur-2xl border border-slate-200/80 overflow-hidden shadow-[0_10px_30px_rgba(15,23,42,0.04)] transition-all duration-700 group-hover:border-mofan-cyan/40 group-hover:bg-white group-hover:shadow-[0_18px_40px_rgba(45,175,201,0.16)] transform-gpu">
     
-    <!-- Lớp điểm nhấn ánh sáng đỏ mượt phía sau thẻ khi hover -->
-    <div class="absolute top-0 left-0 w-72 h-72 bg-gradient-to-br from-[#E3000F]/22 via-[#D4AF37]/15 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+    <!-- Lớp điểm nhấn ánh sáng cyan mượt phía sau thẻ khi hover -->
+    <div class="absolute top-0 left-0 w-72 h-72 bg-gradient-to-br from-mofan-cyan/20 via-mofan-green/15 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
     
     <!-- Link ẩn bao trọn card -->
     <a href="<?php echo esc_url($permalink); ?>" class="absolute inset-0 z-30" aria-label="<?php echo esc_attr($image_alt); ?>">

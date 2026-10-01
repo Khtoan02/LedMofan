@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Building Decorative LED Page View Template - Ultra-Premium Light Aceternity UI Edition
  *
@@ -227,7 +227,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
 ?>
 
 <!-- ACETERNITY UI STYLE LANDING PAGE FOR LED MOFAN FACADE (FULL SCREEN HERO + ULTRA-PREMIUM SECTIONS) -->
-<main class="relative bg-[#FAFAFA] text-slate-900 min-h-screen overflow-hidden selection:bg-[#B31217] selection:text-white font-sans">
+<main class="relative bg-[#FAFAFA] text-slate-900 min-h-screen overflow-hidden selection:bg-mofan-cyan selection:text-white font-sans">
   
   <!-- SECTION 1: HERO SECTION (Full 100vh Viewport Screen + Raw 4K Background Image + Ultra-Transparent Glassmorphism) -->
   <section class="relative min-h-screen pt-36 lg:pt-44 pb-16 lg:pb-24 px-4 lg:px-8 border-b border-slate-200/60 overflow-hidden flex flex-col justify-center">
@@ -291,12 +291,12 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
       <!-- Section Header (Unified Giant Watermark Style) -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-[#B31217] font-mono text-xs font-bold uppercase tracking-widest">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 text-mofan-cyan font-mono text-xs font-bold uppercase tracking-widest">
             <i class="ph-bold ph-sparkle text-sm"></i>
             <span>TẠI SAO CHỌN LED MOFAN FACADE</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black tracking-tight uppercase text-slate-900 leading-tight">
-            Giải Pháp Chiếu Sáng Mỹ Thuật <span class="text-[#B31217]">Trọn Gói & Đẳng Cấp.</span>
+            Giải Pháp Chiếu Sáng Mỹ Thuật <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">Trọn Gói & Đẳng Cấp.</span>
           </h2>
         </div>
         <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
@@ -309,11 +309,11 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
         
         <!-- Card 1: 3D Facade Studio Featured Hero Card (col-span-5) -->
         <div class="md:col-span-5 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 text-white p-8 lg:p-10 rounded-3xl border border-slate-800 flex flex-col justify-between space-y-8 shadow-2xl relative overflow-hidden group">
-          <div class="absolute top-0 right-0 w-64 h-64 bg-[#B31217]/10 rounded-full filter blur-3xl pointer-events-none"></div>
+          <div class="absolute top-0 right-0 w-64 h-64 bg-mofan-cyan/10 rounded-full filter blur-3xl pointer-events-none"></div>
           
           <div class="space-y-4 relative z-10">
             <div class="flex items-center justify-between">
-              <span class="px-3.5 py-1.5 rounded-full bg-[#B31217]/30 border border-[#B31217]/50 text-red-400 font-mono text-[11px] font-bold uppercase tracking-wider">3D Facade Studio</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-[11px] font-bold uppercase tracking-wider">3D Facade Studio</span>
               <span class="text-slate-500 font-mono text-xs">01 / FEATURE</span>
             </div>
             <h3 class="text-2xl lg:text-3xl font-extrabold text-white leading-snug">
@@ -344,7 +344,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
         <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
           
           <!-- Card 2: Tracking & Progress -->
-          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-[#B31217]/40 transition-all duration-300 space-y-6 flex flex-col justify-between">
+          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-mofan-cyan/50 transition-all duration-300 space-y-6 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold shadow-sm border border-amber-200/60">
                 <i class="ph-bold ph-clock-afternoon text-2xl"></i>
@@ -356,14 +356,14 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
             </div>
             <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 flex items-center justify-between text-xs font-mono">
               <span class="text-slate-500">Tiến độ thi công:</span>
-              <span class="text-[#B31217] font-bold">● Đúng cam kết</span>
+              <span class="text-mofan-cyan font-bold">● Đúng cam kết</span>
             </div>
           </div>
 
           <!-- Card 3: Cloud & IoT Control Map -->
-          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-[#B31217]/40 transition-all duration-300 space-y-6 flex flex-col justify-between">
+          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-mofan-cyan/50 transition-all duration-300 space-y-6 flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#B31217] flex items-center justify-center font-bold shadow-sm border border-red-200/60">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-mofan-cyan flex items-center justify-center font-bold shadow-sm border border-cyan-200/60">
                 <i class="ph-bold ph-cloud-arrow-up text-2xl"></i>
               </div>
               <h4 class="text-lg font-extrabold text-slate-900">Quản Lý Đám Mây IoT</h4>
@@ -378,9 +378,9 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
           </div>
 
           <!-- Card 4: Certified Hardware IP68 -->
-          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-[#B31217]/40 transition-all duration-300 space-y-6 flex flex-col justify-between">
+          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-mofan-cyan/50 transition-all duration-300 space-y-6 flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#B31217] flex items-center justify-center font-bold shadow-sm border border-red-200/60">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-mofan-cyan flex items-center justify-center font-bold shadow-sm border border-cyan-200/60">
                 <i class="ph-bold ph-shield-check text-2xl"></i>
               </div>
               <h4 class="text-xl font-extrabold text-slate-900">Vật Tư Chuẩn IP68 & CO/CQ</h4>
@@ -389,13 +389,13 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
               </p>
             </div>
             <div class="flex gap-2 text-[11px] font-mono font-bold">
-              <span class="px-3 py-1 bg-red-50 text-[#B31217] rounded-lg border border-red-200/80">ISO 9001</span>
-              <span class="px-3 py-1 bg-red-50 text-[#B31217] rounded-lg border border-red-200/80">CE Certified</span>
+              <span class="px-3 py-1 bg-cyan-50 text-mofan-cyan rounded-lg border border-cyan-200/80">ISO 9001</span>
+              <span class="px-3 py-1 bg-cyan-50 text-mofan-cyan rounded-lg border border-cyan-200/80">CE Certified</span>
             </div>
           </div>
 
           <!-- Card 5: Warranty & Life Support -->
-          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-[#B31217]/40 transition-all duration-300 space-y-6 flex flex-col justify-between">
+          <div class="bg-white p-7 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl hover:border-mofan-cyan/50 transition-all duration-300 space-y-6 flex flex-col justify-between">
             <div class="space-y-3">
               <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold shadow-sm border border-amber-200/60">
                 <i class="ph-bold ph-wrench text-2xl"></i>
@@ -405,7 +405,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
                 Cam kết khắc phục sự cố tại công trình trong vòng 2 giờ tại Hà Nội và TP.HCM. Bảo trì định kỳ trọn đời.
               </p>
             </div>
-            <div class="text-xs font-mono text-[#B31217] font-bold flex items-center gap-1">
+            <div class="text-xs font-mono text-mofan-cyan font-bold flex items-center gap-1">
               <i class="ph-fill ph-star text-amber-500"></i>
               <span>Hỗ trợ kỹ thuật 24/7/365</span>
             </div>
@@ -433,12 +433,12 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
       <!-- Section Header (Unified Giant Watermark Style) -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#B31217] font-mono text-xs font-bold uppercase tracking-widest border border-red-200/80">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 text-mofan-cyan font-mono text-xs font-bold uppercase tracking-widest border border-cyan-200/80">
             <i class="ph-bold ph-lightning text-sm"></i>
             <span>DANH MỤC: LED-TRANG-TRI-TOA-NHA</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">
-            Sản Phẩm LED Facade <span class="text-[#B31217]">Chính Hãng.</span>
+            Sản Phẩm LED Facade <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">Chính Hãng.</span>
           </h2>
         </div>
         <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
@@ -526,10 +526,10 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
         </div>
 
         <!-- Navigation Buttons -->
-        <button class="custom-swiper-prev absolute top-1/2 -translate-y-1/2 -left-2 md:-left-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-[#B31217] hover:text-white hover:border-[#B31217] hover:scale-110 hover:shadow-[0_8px_25px_rgba(204,0,0,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 -translate-x-1 md:-translate-x-4 group-hover/slider:translate-x-0" aria-label="Previous slide">
+        <button class="custom-swiper-prev absolute top-1/2 -translate-y-1/2 -left-2 md:-left-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-mofan-cyan hover:text-white hover:border-mofan-cyan hover:scale-110 hover:shadow-[0_8px_25px_rgba(45,175,201,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 -translate-x-1 md:-translate-x-4 group-hover/slider:translate-x-0" aria-label="Previous slide">
             <i class="ph-bold ph-caret-left text-lg md:text-xl"></i>
         </button>
-        <button class="custom-swiper-next absolute top-1/2 -translate-y-1/2 -right-2 md:-right-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-[#B31217] hover:text-white hover:border-[#B31217] hover:scale-110 hover:shadow-[0_8px_25px_rgba(204,0,0,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 translate-x-1 md:translate-x-4 group-hover/slider:translate-x-0" aria-label="Next slide">
+        <button class="custom-swiper-next absolute top-1/2 -translate-y-1/2 -right-2 md:-right-6 w-10 h-10 md:w-12 md:h-12 bg-white text-gray-800 rounded-full shadow-lg border border-gray-100 flex items-center justify-center hover:bg-mofan-cyan hover:text-white hover:border-mofan-cyan hover:scale-110 hover:shadow-[0_8px_25px_rgba(45,175,201,0.3)] transition-all duration-300 z-20 opacity-80 md:opacity-0 group-hover/slider:opacity-100 translate-x-1 md:translate-x-4 group-hover/slider:translate-x-0" aria-label="Next slide">
             <i class="ph-bold ph-caret-right text-lg md:text-xl"></i>
         </button>
       </div>
@@ -552,12 +552,12 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
       <!-- Section Title & Intro (Unified Giant Watermark Style) -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-3 max-w-xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#B31217] font-mono text-xs font-bold uppercase tracking-widest border border-red-200/80">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 text-mofan-cyan font-mono text-xs font-bold uppercase tracking-widest border border-cyan-200/80">
             <i class="ph-bold ph-buildings text-sm"></i>
             <span>HỒ SƠ NĂNG LỰC DỰ ÁN</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black tracking-tight uppercase text-slate-900 leading-tight">
-            Công Trình Thực Tế <span class="text-[#B31217]">Đã Thi Công.</span>
+            Công Trình Thực Tế <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">Đã Thi Công.</span>
           </h2>
         </div>
         <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
@@ -575,7 +575,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
           // Show first 6 images, hide the rest for performance
           $hide_class = ($index >= 6) ? 'hidden project-item-hidden' : '';
         ?>
-          <div class="project-card-item <?php echo esc_attr($hide_class); ?> break-inside-avoid group relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-md hover:shadow-2xl hover:border-[#B31217] transition-all duration-500 cursor-pointer" data-project-index="<?php echo $index; ?>">
+          <div class="project-card-item <?php echo esc_attr($hide_class); ?> break-inside-avoid group relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-md hover:shadow-2xl hover:border-mofan-cyan transition-all duration-500 cursor-pointer" data-project-index="<?php echo $index; ?>">
             <div class="relative overflow-hidden w-full <?php echo esc_attr($aspect_class); ?>">
               
               <!-- Clean Raw Image by Default -->
@@ -611,7 +611,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
       <!-- Load More Trigger Button -->
       <?php if (count($display_projects) > 6): ?>
         <div class="text-center pt-8">
-          <button id="load-more-projects-btn" class="inline-flex items-center gap-2.5 bg-slate-900 hover:bg-[#B31217] text-white font-extrabold text-xs uppercase px-9 py-4 rounded-xl transition-all duration-300 cursor-pointer shadow-xl border border-slate-800">
+          <button id="load-more-projects-btn" class="inline-flex items-center gap-2.5 bg-slate-900 hover:bg-mofan-cyan text-white font-extrabold text-xs uppercase px-9 py-4 rounded-xl transition-all duration-300 cursor-pointer shadow-xl border border-slate-800">
             <i class="ph-bold ph-plus text-[#FBBF24]"></i>
             <span><?php echo sprintf(__('Xem thêm %d công trình khác', 'ledmofan'), count($display_projects) - 6); ?></span>
           </button>
@@ -636,12 +636,12 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
       <!-- Section Header (Unified Giant Watermark Style) -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-3 max-w-xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#B31217] font-mono text-xs font-bold uppercase tracking-widest border border-red-200/80">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 text-mofan-cyan font-mono text-xs font-bold uppercase tracking-widest border border-cyan-200/80">
             <i class="ph-bold ph-cubes text-sm"></i>
             <span>GÓI TƯ VẤN THI CÔNG B2B</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">
-            Các Gói Giải Pháp <span class="text-[#B31217]">LED Facade.</span>
+            Các Gói Giải Pháp <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">LED Facade.</span>
           </h2>
         </div>
         <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
@@ -659,44 +659,44 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
             <p class="text-xs text-slate-600 font-normal leading-relaxed">Dành cho các tòa nhà văn phòng, trụ sở ngân hàng cần chạy viền sắc nét theo cấu trúc đứng.</p>
             <div class="border-t border-slate-200/60 pt-5 space-y-3 text-xs text-slate-700 font-mono">
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>LED Thanh Linear IP68 Chống Rỉ</span>
               </div>
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>Điều khiển DMX512 Chuyển Mượt</span>
               </div>
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>Thân Nhôm Anode Hợp Kim</span>
               </div>
             </div>
           </div>
-          <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full inline-flex items-center justify-center bg-white hover:bg-[#B31217] hover:text-white text-slate-900 font-bold text-xs uppercase py-4 rounded-xl transition-colors border border-slate-200">
+          <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full inline-flex items-center justify-center bg-white hover:bg-mofan-cyan hover:text-white text-slate-900 font-bold text-xs uppercase py-4 rounded-xl transition-colors border border-slate-200">
             Nhận báo giá chi tiết
           </a>
         </div>
 
         <!-- Package 2: Featured Highlighted Card -->
-        <div class="bg-white p-8 lg:p-9 rounded-3xl border-2 border-[#B31217] flex flex-col justify-between space-y-8 relative shadow-2xl scale-[1.03] z-10">
-          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-[#B31217] text-white text-[10px] font-mono font-bold uppercase rounded-full shadow-lg">
+        <div class="bg-white p-8 lg:p-9 rounded-3xl border-2 border-mofan-cyan flex flex-col justify-between space-y-8 relative shadow-2xl scale-[1.03] z-10">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-mofan-cyan text-white text-[10px] font-mono font-bold uppercase rounded-full shadow-lg">
             ★ KHUYÊN DÙNG CHO TÒA KÍNH
           </div>
           <div class="space-y-5 pt-2">
-            <span class="text-[11px] font-mono text-[#B31217] font-bold uppercase tracking-wider">GÓI TRUYỀN THÔNG TRONG SUỐT</span>
+            <span class="text-[11px] font-mono text-mofan-cyan font-bold uppercase tracking-wider">GÓI TRUYỀN THÔNG TRONG SUỐT</span>
             <h3 class="text-2xl font-extrabold text-slate-900">LED Lưới Facade Mesh</h3>
             <p class="text-xs text-slate-600 font-normal leading-relaxed">Biến mặt vách kính tòa nhà thành màn hình video sống động nhưng vẫn giữ độ truyền sáng 80%.</p>
             <div class="border-t border-slate-100 pt-5 space-y-3 text-xs text-slate-700 font-mono">
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>Màn Hình LED Lưới Trong Suốt</span>
               </div>
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>Độ Sáng 8000 nits Hiển Thị Nắng</span>
               </div>
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>Quản Lý Đám Mây IoT Từ Xa</span>
               </div>
             </div>
@@ -714,20 +714,20 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
             <p class="text-xs text-slate-600 font-normal leading-relaxed">Dành cho các khách sạn sang trọng, tòa nhà di sản cần hiệu ứng chiếu rọi quét mảng màu lớn.</p>
             <div class="border-t border-slate-200/60 pt-5 space-y-3 text-xs text-slate-700 font-mono">
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>Đèn Pha Wall Washer Công Suất Cao</span>
               </div>
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>LED Điểm Pixel Chuỗi Linh Hoạt</span>
               </div>
               <div class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-[#B31217] text-base"></i>
+                <i class="ph-bold ph-check-circle text-mofan-cyan text-base"></i>
                 <span>Lập Trình Kịch Bản Lễ Tết</span>
               </div>
             </div>
           </div>
-          <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full inline-flex items-center justify-center bg-white hover:bg-[#B31217] hover:text-white text-slate-900 font-bold text-xs uppercase py-4 rounded-xl transition-colors border border-slate-200">
+          <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full inline-flex items-center justify-center bg-white hover:bg-mofan-cyan hover:text-white text-slate-900 font-bold text-xs uppercase py-4 rounded-xl transition-colors border border-slate-200">
             Nhận báo giá chi tiết
           </a>
         </div>
@@ -752,7 +752,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
 
         <!-- Right Quote text -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B31217]/30 border border-[#B31217]/50 text-red-400 font-mono text-xs font-bold uppercase">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold uppercase">
             <i class="ph-bold ph-quotes text-sm"></i>
             <span>CAM KẾT TỪ GIÁM ĐỐC KỸ THUẬT LED MOFAN</span>
           </div>
@@ -787,12 +787,12 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
       <!-- Section Header (Unified Giant Watermark Style) -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-3 max-w-xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#B31217] font-mono text-xs font-bold uppercase tracking-widest border border-red-200/80">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 text-mofan-cyan font-mono text-xs font-bold uppercase tracking-widest border border-cyan-200/80">
             <i class="ph-bold ph-star text-sm"></i>
             <span>ĐÁNH GIÁ TỪ CHỦ ĐẦU TƯ</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-slate-900 leading-tight">
-            Khách Hàng Nói Gì <span class="text-[#B31217]">Về LED Mofan.</span>
+            Khách Hàng Nói Gì <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">Về LED Mofan.</span>
           </h2>
         </div>
         <p class="text-slate-500 text-xs sm:text-sm max-w-md font-normal leading-relaxed">
@@ -813,7 +813,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
+            <div class="w-9 h-9 rounded-full bg-mofan-cyan text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
             <div>
               <h5 class="text-xs font-bold text-slate-900">Đại diện Ban Dự án</h5>
               <span class="text-[10px] text-slate-500 font-mono">Vietcombank Tower</span>
@@ -832,7 +832,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">G</div>
+            <div class="w-9 h-9 rounded-full bg-mofan-cyan text-white font-bold flex items-center justify-center text-xs shadow-md">G</div>
             <div>
               <h5 class="text-xs font-bold text-slate-900">Giám đốc Quản lý Tòa nhà</h5>
               <span class="text-[10px] text-slate-500 font-mono">Geleximco Building</span>
@@ -851,7 +851,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
             </p>
           </div>
           <div class="pt-4 border-t border-slate-200/60 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-[#B31217] text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
+            <div class="w-9 h-9 rounded-full bg-mofan-cyan text-white font-bold flex items-center justify-center text-xs shadow-md">V</div>
             <div>
               <h5 class="text-xs font-bold text-slate-900">Đội ngũ Vận hành Cơ điện</h5>
               <span class="text-[10px] text-slate-500 font-mono">VPBank Tower</span>
@@ -880,7 +880,7 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
         
         <!-- Left Callout Box -->
         <div class="lg:col-span-5 bg-white p-8 lg:p-9 rounded-3xl border border-slate-200/90 shadow-lg space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#B31217] font-mono text-xs font-bold uppercase border border-red-200/80">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 text-mofan-cyan font-mono text-xs font-bold uppercase border border-cyan-200/80">
             <i class="ph-bold ph-headset text-sm"></i>
             <span>TƯ VẤN TRỰC TIẾP</span>
           </div>
@@ -900,9 +900,9 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
 
           <!-- FAQ Item 1 -->
           <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
+            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-mofan-cyan flex justify-between items-center cursor-pointer transition-colors">
               <span>LED Mofan có hỗ trợ dựng bản vẽ 3D hiệu ứng miễn phí không?</span>
-              <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
+              <i class="ph-bold ph-caret-down text-mofan-cyan faq-icon transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
               Có. 100% các dự án chiếu sáng mặt dựng tòa nhà khi liên hệ LED Mofan đều được đội ngũ kiến trúc sư dựng phương án 3D miễn phí để chủ đầu tư duyệt trước khi ký hợp đồng.
@@ -911,9 +911,9 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
 
           <!-- FAQ Item 2 -->
           <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
+            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-mofan-cyan flex justify-between items-center cursor-pointer transition-colors">
               <span>Hệ thống LED ngoài trời có chịu được bão và chống nước tốt không?</span>
-              <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
+              <i class="ph-bold ph-caret-down text-mofan-cyan faq-icon transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
               Toàn bộ thiết bị LED Facade của LED Mofan đều đạt chuẩn bảo vệ IP68 chống nước tuyệt đối. Hệ giàn khung giá đỡ được tính toán kết cấu chịu lực gió bão lên đến cấp 12.
@@ -922,9 +922,9 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
 
           <!-- FAQ Item 3 -->
           <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
+            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-mofan-cyan flex justify-between items-center cursor-pointer transition-colors">
               <span>Thời gian thi công hoàn thiện một tòa nhà mất bao lâu?</span>
-              <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
+              <i class="ph-bold ph-caret-down text-mofan-cyan faq-icon transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
               Tùy thuộc vào quy mô vách dựng. Thông thường các tòa nhà từ 15-30 tầng được LED Mofan thi công hoàn thiện và nghiệm thu chạy thử trong vòng 15 đến 25 ngày làm việc.
@@ -933,9 +933,9 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
 
           <!-- FAQ Item 4 -->
           <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm">
-            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-[#B31217] flex justify-between items-center cursor-pointer transition-colors">
+            <button class="faq-toggle w-full p-5 text-left font-bold text-sm text-slate-900 hover:text-mofan-cyan flex justify-between items-center cursor-pointer transition-colors">
               <span>Chính sách bảo hành và sửa chữa sự cố như thế nào?</span>
-              <i class="ph-bold ph-caret-down text-[#B31217] faq-icon transition-transform"></i>
+              <i class="ph-bold ph-caret-down text-mofan-cyan faq-icon transition-transform"></i>
             </button>
             <div class="faq-content hidden px-5 pb-5 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-200/60 pt-3">
               LED Mofan bảo hành vàng 36 tháng cho toàn bộ vật tư. Khi xảy ra sự cố, kỹ sư trực tại Hà Nội và TP.HCM có mặt tại công trình trong vòng 2 giờ để xử lý.
@@ -958,13 +958,13 @@ $hero_bg_url = get_template_directory_uri() . '/assets/images/Building_with_LED_
   </button>
   
   <div class="relative max-w-5xl max-h-[75vh] w-full flex items-center justify-center">
-    <button id="lightbox-prev" class="absolute left-4 z-20 w-12 h-12 rounded-full bg-black/40 hover:bg-[#B31217] text-white flex items-center justify-center transition-all cursor-pointer border border-white/10 hover:scale-105">
+    <button id="lightbox-prev" class="absolute left-4 z-20 w-12 h-12 rounded-full bg-black/40 hover:bg-mofan-cyan text-white flex items-center justify-center transition-all cursor-pointer border border-white/10 hover:scale-105">
       <i class="ph-bold ph-caret-left text-xl"></i>
     </button>
     
     <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl transition-all duration-300 transform scale-95 opacity-0">
     
-    <button id="lightbox-next" class="absolute right-4 z-20 w-12 h-12 rounded-full bg-black/40 hover:bg-[#B31217] text-white flex items-center justify-center transition-all cursor-pointer border border-white/10 hover:scale-105">
+    <button id="lightbox-next" class="absolute right-4 z-20 w-12 h-12 rounded-full bg-black/40 hover:bg-mofan-cyan text-white flex items-center justify-center transition-all cursor-pointer border border-white/10 hover:scale-105">
       <i class="ph-bold ph-caret-right text-xl"></i>
     </button>
   </div>

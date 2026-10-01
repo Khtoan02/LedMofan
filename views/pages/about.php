@@ -170,12 +170,12 @@ $this->renderHeader($header_type ?? 'default');
 
         <!-- Right: Modern Visual Grid (span-5) -->
         <div class="lg:col-span-5 flex justify-center gsap-reveal" data-direction="right" data-delay="0.3">
-          <div class="w-full max-w-sm rounded-2xl bg-mofan-dark p-6 text-white border border-white/10 shadow-xl space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-              <span class="text-xs font-mono text-mofan-green uppercase tracking-wider">TIÊU CHUẨN THI CÔNG</span>
-              <span class="text-xs font-mono text-mofan-cyan">ISO 9001</span>
+          <div class="w-full max-w-sm rounded-2xl bg-white p-6 text-slate-800 border border-slate-200 shadow-md space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <span class="text-xs font-mono text-mofan-green uppercase tracking-wider font-bold">TIÊU CHUẨN THI CÔNG</span>
+              <span class="text-xs font-mono text-mofan-cyan font-bold">ISO 9001</span>
             </div>
-            <ul class="space-y-3 text-xs text-slate-300">
+            <ul class="space-y-3 text-xs text-slate-600">
               <li class="flex items-center gap-2">
                 <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0"></i>
                 <span>Module nhập khẩu chính ngạch 100% kèm CO, CQ</span>
@@ -264,23 +264,23 @@ $this->renderHeader($header_type ?? 'default');
 
     <!-- SECTION 5: CALL TO ACTION (CTA) -->
     <div class="gsap-reveal" data-direction="up" data-delay="0.2">
-      <div class="relative rounded-3xl overflow-hidden bg-mofan-dark border border-white/10 p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-2xl">
-        <div class="absolute inset-0 mofan-module-grid opacity-10"></div>
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-cyan-50/70 via-white to-slate-50 border border-slate-200 p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-lg">
+        <div class="absolute inset-0 mofan-module-grid opacity-10 pointer-events-none"></div>
         <div class="relative z-10 space-y-6">
-          <span class="text-xs font-bold text-mofan-green uppercase tracking-widest font-mono"><?php _e('KHẢO SÁT & BÁO GIÁ DỰ ÁN', 'ledmofan'); ?></span>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight uppercase">
+          <span class="text-xs font-bold text-mofan-cyan uppercase tracking-widest font-mono"><?php _e('KHẢO SÁT & BÁO GIÁ DỰ ÁN', 'ledmofan'); ?></span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight uppercase">
             <?php _e('Bạn đang tìm kiếm giải pháp màn hình LED chuẩn kỹ thuật?', 'ledmofan'); ?>
           </h3>
-          <p class="text-slate-300 text-xs max-w-xl mx-auto leading-relaxed font-normal">
+          <p class="text-slate-600 text-xs max-w-xl mx-auto leading-relaxed font-normal">
             <?php _e('LED Mofan hỗ trợ khảo sát thực địa tận nơi và lên thiết kế bản vẽ kỹ thuật chi tiết hoàn toàn miễn phí. Đội ngũ kỹ sư sẽ tư vấn cấu hình tối ưu nhất cho không gian và ngân sách của bạn.', 'ledmofan'); ?>
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-mofan-cyan to-mofan-green hover:opacity-90 text-white font-extrabold text-xs uppercase px-8 py-4 rounded-full tracking-wider shadow-lg transition-all duration-300">
+            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-mofan-cyan to-mofan-green hover:opacity-90 text-white font-extrabold text-xs uppercase px-8 py-4 rounded-full tracking-wider shadow-md transition-all duration-300">
               <?php _e('Yêu cầu báo giá nhanh', 'ledmofan'); ?>
               <i class="ph-bold ph-arrow-right text-[11px]"></i>
             </a>
-            <a href="tel:0931056111" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/50 text-white font-bold text-xs uppercase px-8 py-4 rounded-full tracking-wider transition-all duration-300">
-              <i class="ph-fill ph-phone-call text-[13px] text-mofan-green"></i>
+            <a href="tel:0931056111" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase px-8 py-4 rounded-full tracking-wider transition-all duration-300 shadow-xs">
+              <i class="ph-fill ph-phone-call text-[13px] text-mofan-cyan"></i>
               <span>Hotline: 0931.056.111</span>
             </a>
           </div>

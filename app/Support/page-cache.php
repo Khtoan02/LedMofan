@@ -9,7 +9,7 @@
 defined('ABSPATH') || exit;
 
 const LEDMOFAN_PAGE_CACHE_TTL = 15 * MINUTE_IN_SECONDS;
-const LEDMOFAN_PAGE_CACHE_GROUP = 'ledmofan-page-cache-v68';
+const LEDMOFAN_PAGE_CACHE_GROUP = 'ledmofan-page-cache-v70';
 const LEDMOFAN_PAGE_CACHE_DIR = 'cache/ledmofan-page-cache';
 
 function ledmofan_page_cache_can_run() {

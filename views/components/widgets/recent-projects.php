@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Reusable Sidebar Widget: Recent Featured Projects
  */
@@ -17,7 +17,7 @@ if ( !$projects_query->have_posts() ) {
 ?>
 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
     <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-        <i class="ph-bold ph-monitor text-[#D90429]"></i>
+        <i class="ph-bold ph-monitor text-mofan-cyan"></i>
         Dự án mới thi công
     </h3>
     <div class="space-y-4">
@@ -36,7 +36,7 @@ if ( !$projects_query->have_posts() ) {
                         ?>
                     </a>
                     <div class="min-w-0 flex-1">
-                        <a href="<?php the_permalink(); ?>" class="text-[11px] font-bold text-gray-800 hover:text-[#D90429] transition-colors line-clamp-2 leading-tight">
+                        <a href="<?php the_permalink(); ?>" class="text-[11px] font-bold text-gray-800 hover:text-mofan-cyan transition-colors line-clamp-2 leading-tight">
                             <?php the_title(); ?>
                         </a>
                     </div>

@@ -32,32 +32,32 @@ $package_desc  = $args['package_desc'] ?? __('Module LED nhập khẩu chính h�
 $class         = $args['class'] ?? '';
 ?>
 
-<!-- PRIVILEGES CARD — LED Mofan Executive Dark & Cyan Grid -->
-<div class="mofan-privileges-card relative rounded-2xl p-5 md:p-6 lg:p-7 mb-6 overflow-hidden bg-mofan-dark border border-white/10 text-white shadow-xl <?php echo esc_attr($class); ?>">
+<!-- PRIVILEGES CARD — LED Mofan Executive Light & Cyan Grid -->
+<div class="mofan-privileges-card relative rounded-2xl p-5 md:p-6 lg:p-7 mb-6 overflow-hidden bg-white border border-slate-200 text-slate-800 shadow-md <?php echo esc_attr($class); ?>">
     <!-- Technical Grid Pattern -->
-    <div class="absolute inset-0 mofan-tech-grid opacity-25 pointer-events-none"></div>
+    <div class="absolute inset-0 mofan-tech-grid opacity-15 pointer-events-none"></div>
 
     <!-- Cyan/Green Ambient Glow -->
-    <div class="absolute -top-16 -right-10 w-56 h-56 bg-mofan-cyan rounded-full opacity-[0.10] blur-[60px] pointer-events-none"></div>
-    <div class="absolute -bottom-16 -left-10 w-44 h-44 bg-mofan-green rounded-full opacity-[0.08] blur-[50px] pointer-events-none"></div>
+    <div class="absolute -top-16 -right-10 w-56 h-56 bg-mofan-cyan rounded-full opacity-[0.06] blur-[60px] pointer-events-none"></div>
+    <div class="absolute -bottom-16 -left-10 w-44 h-44 bg-mofan-green rounded-full opacity-[0.05] blur-[50px] pointer-events-none"></div>
 
     <!-- Top specular hairline -->
     <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-mofan-cyan to-transparent"></div>
 
     <!-- Header -->
     <div class="flex items-center gap-3.5 mb-4 relative z-10">
-        <div class="w-11 h-11 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-mofan-cyan/15 border border-mofan-cyan/30 text-mofan-cyan shadow-sm shrink-0">
+        <div class="w-11 h-11 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-cyan-50 border border-cyan-200 text-mofan-cyan shadow-sm shrink-0">
             <i class="ph-bold ph-certificate text-2xl text-mofan-cyan"></i>
         </div>
         <div>
-            <h3 class="font-heading font-black text-lg md:text-xl tracking-wider uppercase text-white"><?php echo esc_html($title); ?></h3>
+            <h3 class="font-heading font-black text-lg md:text-xl tracking-wider uppercase text-slate-900"><?php echo esc_html($title); ?></h3>
             <?php if (!empty($subtitle)): ?>
                 <p class="text-xs text-mofan-cyan font-medium mt-0.5 tracking-wide"><?php echo esc_html($subtitle); ?></p>
             <?php endif; ?>
         </div>
     </div>
 
-    <div class="w-full h-px bg-white/10 mb-5 relative z-10"></div>
+    <div class="w-full h-px bg-slate-200 mb-5 relative z-10"></div>
 
     <!-- 2 Columns -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 relative z-10">
@@ -70,7 +70,7 @@ $class         = $args['class'] ?? '';
             </h4>
             <ul class="space-y-2.5">
                 <?php foreach ($commitments as $item): ?>
-                    <li class="flex items-start gap-2.5 text-slate-200 hover:text-white transition-colors">
+                    <li class="flex items-start gap-2.5 text-slate-700 hover:text-slate-900 transition-colors">
                         <i class="ph-bold ph-check-circle text-mofan-green text-base mt-0.5 flex-shrink-0"></i>
                         <span class="text-sm leading-snug font-medium"><?php echo esc_html($item); ?></span>
                     </li>
@@ -81,14 +81,14 @@ $class         = $args['class'] ?? '';
 
         <!-- Chính sách & Đặc quyền -->
         <?php if (!empty($perks)): ?>
-        <div class="md:pl-6 md:border-l md:border-white/10">
+        <div class="md:pl-6 md:border-l md:border-slate-200">
             <h4 class="text-xs lg:text-sm font-bold text-mofan-cyan uppercase tracking-wider mb-3 flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-mofan-green"></span>
                 <span><?php _e('Đặc quyền khách hàng', 'ledmofan'); ?></span>
             </h4>
             <ul class="space-y-2.5">
                 <?php foreach ($perks as $item): ?>
-                    <li class="flex items-start gap-2.5 text-slate-200 hover:text-white transition-colors">
+                    <li class="flex items-start gap-2.5 text-slate-700 hover:text-slate-900 transition-colors">
                         <i class="ph-bold ph-shield-check text-mofan-cyan text-base mt-0.5 flex-shrink-0"></i>
                         <span class="text-sm leading-snug font-medium"><?php echo esc_html($item); ?></span>
                     </li>
@@ -100,16 +100,16 @@ $class         = $args['class'] ?? '';
 
     <!-- Trọn bộ thiết bị -->
     <?php if (!empty($package_title) || !empty($package_desc)): ?>
-    <div class="mt-5 pt-4 border-t border-white/10 relative z-10">
+    <div class="mt-5 pt-4 border-t border-slate-200 relative z-10">
         <?php if (!empty($package_title)): ?>
-        <h4 class="text-xs lg:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-2">
+        <h4 class="text-xs lg:text-sm font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-2">
             <i class="ph-bold ph-package text-mofan-cyan text-base"></i>
             <span><?php echo esc_html($package_title); ?></span>
         </h4>
         <?php endif; ?>
         <?php if (!empty($package_desc)): ?>
-        <div class="rounded-xl p-3 lg:p-3.5 border border-white/10 bg-white/5">
-            <p class="text-xs lg:text-sm text-slate-300 leading-relaxed font-normal">
+        <div class="rounded-xl p-3 lg:p-3.5 border border-slate-200 bg-slate-50">
+            <p class="text-xs lg:text-sm text-slate-600 leading-relaxed font-normal">
                 <?php echo esc_html($package_desc); ?>
             </p>
         </div>

@@ -61,7 +61,7 @@
     }
     
     .sol-expanding-card.is-expanded .content-overlay {
-        background: linear-gradient(to top, rgba(179, 18, 23, 0.95) 0%, rgba(16, 19, 24, 0.75) 55%, transparent 100%);
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 55%, transparent 100%);
     }
 
     .sol-expanding-card .card-inner-flex {
@@ -140,7 +140,7 @@
     }
 
     .sol-expanding-card:focus-visible {
-        outline: 2px solid #b31217;
+        outline: 2px solid #2DAFC9;
         outline-offset: 3px;
     }
 
@@ -166,13 +166,13 @@
         
         <!-- ─── Synchronized Section Header ─── -->
         <div class="text-center max-w-4xl mx-auto mb-7 md:mb-9 fade-up">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 mb-3 shadow-sm">
-                <i class="ph-fill ph-sparkle text-[#b31217] text-sm"></i>
-                <span class="text-[#b31217] text-[11px] md:text-xs font-black uppercase tracking-[0.16em] whitespace-nowrap">Giải pháp màn hình LED</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200/80 mb-3 shadow-sm">
+                <i class="ph-fill ph-sparkle text-mofan-cyan text-sm"></i>
+                <span class="text-mofan-cyan text-[11px] md:text-xs font-black uppercase tracking-[0.16em] whitespace-nowrap">Giải pháp màn hình LED</span>
             </div>
 
             <h2 id="giai-phap-toan-dien" class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-[-0.035em] text-slate-800 leading-[1.04] mb-4">
-                Giải pháp hiển thị <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#b31217] to-[#e11d48]">cho mọi không gian</span>
+                Giải pháp hiển thị <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">cho mọi không gian</span>
             </h2>
 
             <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-3xl mx-auto">
@@ -180,7 +180,7 @@
             </p>
 
             <div class="flex items-center justify-center mt-5">
-                <button type="button" onclick="openMofanledCalcModal()" class="inline-flex items-center justify-center gap-2.5 min-h-10 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#b31217] text-white text-xs md:text-sm font-bold transition-all duration-300 shadow-lg shadow-slate-900/10 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b31217] focus-visible:ring-offset-2">
+                <button type="button" onclick="openMofanledCalcModal()" class="inline-flex items-center justify-center gap-2.5 min-h-10 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-mofan-cyan text-white text-xs md:text-sm font-bold transition-all duration-300 shadow-lg shadow-slate-900/10 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
                     <i class="ph-bold ph-calculator text-[#fbbf24] text-base"></i>
                     <span>Công cụ Tính Pixel & Size</span>
                 </button>
@@ -272,7 +272,7 @@
                         <p class="flex items-center gap-1.5"><i class="ph-bold ph-check text-[#fbbf24]"></i>Khoảng cách xem: <span id="solCalcResultDist" class="font-bold text-white">2.5m - 12m</span></p>
                     </div>
                 </div>
-                <a href="tel:0986086714" class="mt-4 w-full py-2 bg-[#b31217] hover:bg-white text-white hover:text-black font-extrabold text-xs rounded-xl shadow-md transition text-center inline-block">
+                <a href="tel:0986086714" class="mt-4 w-full py-2.5 bg-gradient-to-r from-mofan-cyan to-mofan-blue hover:opacity-90 text-white font-extrabold text-xs rounded-xl shadow-md transition text-center inline-block">
                     Nhận tư vấn giải pháp này
                 </a>
             </div>
@@ -567,17 +567,17 @@
         iconItems.forEach(item => {
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = 'bg-white border border-slate-200/90 hover:border-[#b31217]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2';
+            card.className = 'bg-white border border-slate-200/90 hover:border-mofan-cyan/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2';
             card.setAttribute('aria-label', `Xem chi tiết ${item.title}`);
             
             card.innerHTML = `
-                <div class="w-11 h-11 rounded-xl bg-rose-50 text-[#b31217] border border-rose-100 flex items-center justify-center text-lg shrink-0 group-hover:bg-[#b31217] group-hover:text-white transition-colors shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-cyan-50 text-mofan-cyan border border-cyan-100 flex items-center justify-center text-lg shrink-0 group-hover:bg-mofan-cyan group-hover:text-white transition-colors shadow-sm">
                     <i class="ph-fill ${item.badgeIcon}"></i>
                 </div>
                 <div class="flex flex-col flex-1 min-w-0">
                     <div class="flex items-start justify-between gap-2">
-                        <h3 class="font-black text-sm text-slate-900 leading-snug line-clamp-2 group-hover:text-[#b31217] transition-colors">${item.title}</h3>
-                        <i class="ph-bold ph-arrow-up-right text-slate-300 group-hover:text-[#b31217] transition-colors mt-0.5"></i>
+                        <h3 class="font-black text-sm text-slate-900 leading-snug line-clamp-2 group-hover:text-mofan-cyan transition-colors">${item.title}</h3>
+                        <i class="ph-bold ph-arrow-up-right text-slate-300 group-hover:text-mofan-cyan transition-colors mt-0.5"></i>
                     </div>
                     <p class="text-xs text-slate-500 leading-relaxed line-clamp-2 mt-1">${item.description}</p>
                 </div>
@@ -645,7 +645,7 @@
             </div>
 
             <div class="flex items-center justify-end">
-                <a href="${item.url}" class="w-full sm:w-auto px-6 py-3 bg-[#b31217] hover:bg-white text-white hover:text-black text-center rounded-xl font-extrabold text-xs shadow-lg transition">
+                <a href="${item.url}" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-mofan-cyan to-mofan-blue hover:opacity-95 text-white text-center rounded-xl font-extrabold text-xs shadow-lg transition">
                     <i class="ph-bold ph-arrow-right mr-1"></i>Xem trang chi tiết giải pháp
                 </a>
             </div>

@@ -14,20 +14,23 @@ $category_url = static function ($slug) {
 return [
     'home' => [
         'label' => 'Trang Chủ',
-        'enabled' => true,
+        'enabled' => false,
         'kind' => 'link',
         'url' => home_url('/'),
     ],
     'about' => [
-        'label' => 'Về LED Mofan',
+        'label' => 'Về Mofan LED',
         'enabled' => true,
         'kind' => 'dropdown',
         'url' => home_url('/gioi-thieu/'),
         'items' => [
-            ['label' => 'Giới thiệu chung', 'url' => ledmofan_managed_page_url('about'), 'icon' => 'info', 'tone' => 'red'],
-            ['label' => 'Cam kết chất lượng', 'url' => ledmofan_managed_page_url('commitment'), 'icon' => 'shield', 'tone' => 'gold'],
+            ['label' => 'Giới thiệu chung', 'url' => ledmofan_managed_page_url('about'), 'icon' => 'info', 'tone' => 'cyan'],
+            ['label' => 'Dịch vụ chuyên nghiệp', 'url' => ledmofan_managed_page_url('services'), 'icon' => 'tool', 'tone' => 'cyan'],
+            ['label' => 'Dự án đã thi công', 'url' => ledmofan_managed_page_url('projects'), 'icon' => 'document', 'tone' => 'green'],
+            ['label' => 'Tin tức & Blog', 'url' => home_url('/tin-tuc-su-kien/'), 'icon' => 'newspaper', 'tone' => 'cyan'],
+            ['label' => 'Cam kết chất lượng', 'url' => ledmofan_managed_page_url('commitment'), 'icon' => 'shield', 'tone' => 'green'],
             ['label' => 'Tuyển dụng', 'url' => ledmofan_managed_page_url('careers'), 'icon' => 'user', 'tone' => 'slate'],
-            ['label' => 'Sự kiện', 'url' => home_url('/su-kien/'), 'icon' => 'calendar', 'tone' => 'red'],
+            ['label' => 'Liên hệ tư vấn', 'url' => ledmofan_managed_page_url('contact'), 'icon' => 'phone', 'tone' => 'cyan'],
         ],
     ],
     'led' => [
@@ -39,7 +42,7 @@ return [
             [
                 'title' => 'LED Trong Nhà',
                 'icon' => 'monitor',
-                'tone' => 'red',
+                'tone' => 'cyan',
                 'item_columns' => 1,
                 'items' => [
                     ['label' => 'Màn hình LED P0.9', 'url' => home_url('/man-hinh-led-p0-9-trong-nha/')],
@@ -55,12 +58,12 @@ return [
             [
                 'title' => 'LED Ngoài Trời',
                 'icon' => 'sun',
-                'tone' => 'gold',
+                'tone' => 'green',
                 'item_columns' => 1,
                 'items' => [
                     ['label' => 'Màn hình LED P2.5', 'url' => home_url('/man-hinh-led-p2-5-ngoai-troi/')],
                     ['label' => 'Màn hình LED P3', 'url' => home_url('/man-hinh-led-p3-ngoai-troi/')],
-                    ['label' => 'Màn hình LED P4', 'url' => home_url('/man-hinh-led-p4-ngoai-troi/'), 'badge' => ['label' => 'PRO', 'tone' => 'gold']],
+                    ['label' => 'Màn hình LED P4', 'url' => home_url('/man-hinh-led-p4-ngoai-troi/'), 'badge' => ['label' => 'PRO', 'tone' => 'cyan']],
                     ['label' => 'Màn hình LED P5', 'url' => home_url('/man-hinh-led-p5-ngoai-troi/')],
                     ['label' => 'Màn hình LED P10', 'url' => home_url('/man-hinh-led-p10-ngoai-troi/')],
                 ]
@@ -77,7 +80,7 @@ return [
             [
                 'title' => 'Màn Hình Ghép Videowall',
                 'icon' => 'grid',
-                'tone' => 'red',
+                'tone' => 'cyan',
                 'item_columns' => 1,
                 'items' => [
                     ['label' => 'Màn hình ghép BOE', 'url' => home_url('/man-hinh-ghep-boe/')],
@@ -103,7 +106,7 @@ return [
             [
                 'title' => 'Giải Pháp Màn Hình LED',
                 'icon' => 'sparkles',
-                'tone' => 'red',
+                'tone' => 'cyan',
                 'item_columns' => 2,
                 'items' => [
                     ['label' => 'Màn hình LED Hội trường', 'url' => home_url('/man-hinh-led-hoi-truong/')],
@@ -129,7 +132,7 @@ return [
             [
                 'title' => 'DBAcoustic',
                 'icon' => 'speaker',
-                'tone' => 'red',
+                'tone' => 'cyan',
                 'item_columns' => 1,
                 'items' => [
                     ['label' => 'Loa DBAcoustic', 'url' => home_url('/dbacoustic-loa/')],
@@ -157,7 +160,7 @@ return [
             [
                 'title' => 'CF Audio & Peavey',
                 'icon' => 'speaker',
-                'tone' => 'gold',
+                'tone' => 'green',
                 'item_columns' => 1,
                 'items' => [
                     ['label' => 'Loa CF Audio', 'url' => home_url('/cfaudio-loa/')],
@@ -169,14 +172,14 @@ return [
     ],
     'projects' => [
         'label' => 'Dự án đã thực hiện',
-        'enabled' => true,
+        'enabled' => false,
         'kind' => 'mega',
         'url' => ledmofan_managed_page_url('projects'),
         'columns' => [
             [
                 'title' => 'Hồ Sơ Năng Lực',
                 'icon' => 'document',
-                'tone' => 'red',
+                'tone' => 'green',
                 'item_columns' => 2,
                 'items' => [
                     ['label' => 'Dự án trong nhà', 'url' => $category_url('du-an-trong-nha')],
@@ -191,25 +194,25 @@ return [
     ],
     'services' => [
         'label' => 'Dịch Vụ',
-        'enabled' => true,
+        'enabled' => false,
         'kind' => 'link',
         'url' => ledmofan_managed_page_url('services'),
     ],
     'news' => [
         'label' => 'Tin Tức & Blog',
-        'enabled' => true,
+        'enabled' => false,
         'kind' => 'dropdown',
         'url' => home_url('/tin-tuc-su-kien/'),
         'items' => [
-            ['label' => 'Blog về màn hình LED', 'url' => $category_url('blog-man-hinh-led'), 'icon' => 'monitor', 'tone' => 'red'],
-            ['label' => 'Blog về âm thanh', 'url' => $category_url('blog-am-thanh'), 'icon' => 'speaker', 'tone' => 'gold'],
+            ['label' => 'Blog về màn hình LED', 'url' => $category_url('blog-man-hinh-led'), 'icon' => 'monitor', 'tone' => 'cyan'],
+            ['label' => 'Blog về âm thanh', 'url' => $category_url('blog-am-thanh'), 'icon' => 'speaker', 'tone' => 'green'],
             ['label' => 'Hướng dẫn kỹ thuật', 'url' => $category_url('huong-dan-ky-thuat'), 'icon' => 'book', 'tone' => 'slate'],
-            ['label' => 'Tin Tức', 'url' => $category_url('tin-tuc'), 'icon' => 'newspaper', 'tone' => 'red'],
+            ['label' => 'Tin Tức', 'url' => $category_url('tin-tuc'), 'icon' => 'newspaper', 'tone' => 'cyan'],
         ],
     ],
     'contact' => [
         'label' => 'Liên Hệ',
-        'enabled' => true,
+        'enabled' => false,
         'kind' => 'link',
         'url' => ledmofan_managed_page_url('contact'),
     ],

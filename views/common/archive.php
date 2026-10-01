@@ -67,13 +67,13 @@ if ($popular_posts_query->have_posts()) {
     </nav>
 
     <!-- ============================================== -->
-    <div class="mofan-brand-panel relative rounded-3xl p-6 md:p-10 lg:p-12 mb-8 overflow-hidden shadow-2xl bg-mofan-dark border border-white/10 text-white">
+    <div class="mofan-brand-panel relative rounded-3xl p-6 md:p-10 lg:p-12 mb-8 overflow-hidden shadow-lg bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 border border-slate-200 text-slate-800">
       <!-- Technical Grid Overlay -->
-      <div class="absolute inset-0 mofan-tech-grid opacity-25 pointer-events-none"></div>
+      <div class="absolute inset-0 mofan-tech-grid opacity-15 pointer-events-none"></div>
 
       <!-- Cyan and Green Ambient Glows -->
-      <div class="absolute -top-20 -right-10 w-80 h-80 bg-mofan-cyan rounded-full opacity-[0.12] blur-[80px] pointer-events-none"></div>
-      <div class="absolute -bottom-20 -left-10 w-64 h-64 bg-mofan-green rounded-full opacity-[0.10] blur-[70px] pointer-events-none"></div>
+      <div class="absolute -top-20 -right-10 w-80 h-80 bg-mofan-cyan rounded-full opacity-[0.08] blur-[80px] pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-10 w-64 h-64 bg-mofan-green rounded-full opacity-[0.06] blur-[70px] pointer-events-none"></div>
 
       <!-- Top specular hairline -->
       <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-mofan-cyan to-transparent"></div>
@@ -81,27 +81,27 @@ if ($popular_posts_query->have_posts()) {
       <div class="relative z-10 max-w-4xl space-y-4">
         <!-- Top Badge Bar -->
         <div class="flex flex-wrap items-center gap-3">
-          <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center bg-mofan-cyan/15 border border-mofan-cyan/30 text-mofan-cyan shadow-sm shrink-0">
+          <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center bg-cyan-50 border border-cyan-200 text-mofan-cyan shadow-xs shrink-0">
             <i class="ph-bold ph-archive text-lg text-mofan-cyan"></i>
           </div>
-          <div class="flex items-center gap-2 border border-mofan-cyan/30 bg-mofan-cyan/10 rounded-lg px-3 py-1 shadow-sm">
+          <div class="flex items-center gap-2 border border-cyan-200 bg-cyan-50/80 rounded-lg px-3 py-1 shadow-xs">
             <span class="h-2 w-2 rounded-full bg-mofan-cyan animate-pulse"></span>
             <span class="text-[11px] font-black text-mofan-cyan uppercase tracking-widest"><?php _e('Lưu trữ bài viết', 'ledmofan'); ?></span>
           </div>
-          <span class="text-white/20 hidden sm:inline">|</span>
-          <div class="border border-white/20 bg-white/10 px-3 py-1 rounded-lg backdrop-blur text-[11px] font-bold text-white/95 font-mono shadow-sm">
+          <span class="text-slate-300 hidden sm:inline">|</span>
+          <div class="border border-slate-200 bg-white px-3 py-1 rounded-lg text-[11px] font-bold text-slate-700 font-mono shadow-xs">
             <i class="ph-bold ph-article text-mofan-green mr-1"></i>
             <?php echo sprintf(__('%d bài viết lưu trữ', 'ledmofan'), $GLOBALS['wp_query']->found_posts); ?>
           </div>
         </div>
 
-        <div class="w-full h-px bg-white/10 my-2"></div>
+        <div class="w-full h-px bg-slate-200 my-2"></div>
         
-        <h1 class="font-heading font-black text-3xl md:text-5xl lg:text-6xl uppercase tracking-wider text-white drop-shadow-md">
+        <h1 class="font-heading font-black text-3xl md:text-5xl lg:text-6xl uppercase tracking-wider text-slate-900">
           <?php echo esc_html($title); ?>
         </h1>
         
-        <p class="text-slate-300 text-xs md:text-sm lg:text-base leading-relaxed font-normal max-w-3xl pt-1"><?php _e('Tổng hợp các tin tức, bài viết, chuyên đề và dự án đã triển khai bởi LED Mofan.', 'ledmofan'); ?></p>
+        <p class="text-slate-600 text-xs md:text-sm lg:text-base leading-relaxed font-normal max-w-3xl pt-1"><?php _e('Tổng hợp các tin tức, bài viết, chuyên đề và dự án đã triển khai bởi LED Mofan.', 'ledmofan'); ?></p>
       </div>
     </div>
 
@@ -303,19 +303,19 @@ if ($popular_posts_query->have_posts()) {
         </div>
 
         <!-- Premium Solution Consultation Widget Banner -->
-        <div class="relative rounded-3xl overflow-hidden border border-red-950 bg-gradient-to-br from-[#8a0b10] to-[#2b0202] text-white p-6 shadow-md group/banner flex flex-col justify-between min-h-[220px]">
+        <div class="relative rounded-3xl overflow-hidden border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950 text-white p-6 shadow-md group/banner flex flex-col justify-between min-h-[220px]">
           <!-- Pattern overlay -->
-          <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_var(--tw-gradient-stops))] from-accent-green/20 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_var(--tw-gradient-stops))] from-mofan-cyan/20 via-transparent to-transparent pointer-events-none"></div>
           
           <div class="space-y-2.5 relative z-10">
-            <span class="inline-block text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-accent-green text-slate-950 w-max mb-1">Hỗ trợ kỹ thuật</span>
+            <span class="inline-block text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-mofan-green text-slate-950 w-max mb-1">Hỗ trợ kỹ thuật</span>
             <h4 class="text-sm font-bold text-white leading-snug"><?php _e('Tư vấn giải pháp hiển thị và âm thanh chuyên nghiệp', 'ledmofan'); ?></h4>
             <p class="text-white/70 text-[10px] leading-relaxed font-light"><?php _e('Nhận khảo sát dự án và thiết kế bản vẽ kỹ thuật 2D/3D miễn phí từ đội ngũ chuyên gia LED Mofan.', 'ledmofan'); ?></p>
           </div>
           
           <div class="pt-4 relative z-10">
             <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>"
-               class="inline-flex items-center justify-center gap-2 bg-white hover:bg-accent-green hover:text-slate-950 text-slate-900 font-black text-[10px] uppercase tracking-wider px-5 py-2.5 rounded-xl transition-all duration-300 w-full text-center">
+               class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-mofan-cyan to-mofan-blue hover:opacity-95 text-white font-black text-[10px] uppercase tracking-wider px-5 py-2.5 rounded-xl transition-all duration-300 w-full text-center shadow-lg shadow-cyan-500/20">
               <?php _e('Yêu cầu báo giá ngay', 'ledmofan'); ?>
               <i class="ph-bold ph-arrow-right"></i>
             </a>

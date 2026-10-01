@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build:css:app": "tailwindcss -c tailwind.config.js -i ./src/css/tailwind.css -o ./assets/css/app.css --minify",
-    "build:css:home": "tailwindcss -c tailwind.home.config.js -i ./src/css/tailwind.css -o ./assets/css/home.css --minify",
+    "build:css:home": "tailwindcss -c tailwind.home.config.js -i ./src/css/tailwind.css -o ./assets/css/home.css --minify && node -e \"const fs = require('fs'); fs.copyFileSync('./assets/css/home.css', './assets/css/home-critical.css'); console.log('Copied home.css to home-critical.css');\"",
     "build:css": "npm run build:css:app && npm run build:css:home",
     "build:js:app": "esbuild ./src/js/app.js --bundle --minify --outfile=./assets/js/app.js",
     "build:js:home": "esbuild ./src/js/home.js --bundle --minify --outfile=./assets/js/home.js",
@@ -33,6 +33,8 @@
   },
   "dependencies": {
     "alpinejs": "^3.13.10",
-    "gsap": "^3.12.5"
+    "gsap": "^3.12.5",
+    "lucide": "^1.49.0",
+    "morphicons": "^1.7.1"
   }
 }

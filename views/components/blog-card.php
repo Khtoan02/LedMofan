@@ -31,9 +31,9 @@ $excerpt = $excerpt ?: __('Góc nhìn biên tập từ LED Mofan Journal.', 'led
 $insight_chips = [__('Phân tích', 'ledmofan'), __('Ứng dụng', 'ledmofan'), __('Checklist', 'ledmofan')];
 ?>
 
-<article class="group relative mx-auto flex w-full max-w-[430px] min-h-[390px] md:min-h-[420px] flex-col overflow-hidden rounded-[1.35rem] md:rounded-[1.75rem] border border-white/80 bg-white/85 shadow-[0_18px_55px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-white hover:bg-white hover:shadow-[0_28px_70px_rgba(15,23,42,0.13)]">
-  <div class="pointer-events-none absolute -inset-px rounded-[1.35rem] md:rounded-[1.75rem] bg-gradient-to-br from-[#E3000F]/18 via-transparent to-[#D4AF37]/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
-  <div class="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-[#E3000F]/8 blur-3xl"></div>
+<article class="group relative mx-auto flex w-full max-w-[430px] min-h-[390px] md:min-h-[420px] flex-col overflow-hidden rounded-[1.35rem] md:rounded-[1.75rem] border border-white/80 bg-white/85 shadow-[0_18px_55px_rgba(15,23,42,0.08)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-mofan-cyan/30 hover:bg-white hover:shadow-[0_28px_70px_rgba(45,175,201,0.12)]">
+  <div class="pointer-events-none absolute -inset-px rounded-[1.35rem] md:rounded-[1.75rem] bg-gradient-to-br from-mofan-cyan/15 via-transparent to-mofan-green/15 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+  <div class="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-mofan-cyan/5 blur-3xl"></div>
 
   <div class="relative">
     <div data-news-card-image class="relative aspect-[16/10] overflow-hidden bg-slate-950 shadow-inner">
@@ -47,8 +47,8 @@ $insight_chips = [__('Phân tích', 'ledmofan'), __('Ứng dụng', 'ledmofan'),
           onerror="this.onerror=null; this.src='<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-hero.webp'); ?>';"
         />
       <?php else: ?>
-        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1C0505] via-[#5a0c0c] to-[#D4AF37]/40">
-          <div class="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[#D4AF37] backdrop-blur">
+        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-950 to-cyan-950">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-mofan-cyan backdrop-blur">
             <i class="ph-bold ph-newspaper-clipping text-3xl"></i>
           </div>
         </div>

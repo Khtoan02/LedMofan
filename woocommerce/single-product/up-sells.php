@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * Single Product Up-Sells Template Override for LED Mofan Theme
  *
@@ -17,12 +17,12 @@ if ( $upsells ) : ?>
 
 	<section class="up-sells upsells products mt-16 pt-10 border-t border-gray-200/80 relative">
 		<!-- Background ambient glow -->
-		<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[500px] h-48 bg-red-500/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+		<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[500px] h-48 bg-mofan-cyan/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
 		<!-- Section Header -->
 		<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 lg:mb-10">
 			<div>
-				<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200/80 text-[#D90429] text-[11px] font-extrabold uppercase tracking-widest mb-2.5 shadow-xs">
+				<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200/80 text-mofan-cyan text-[11px] font-extrabold uppercase tracking-widest mb-2.5 shadow-xs">
 					<i class="ph-bold ph-heart text-xs"></i> Đề xuất cho bạn
 				</div>
 				<h2 class="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">Có Thể Bạn Cũng Thích</h2>
@@ -30,9 +30,9 @@ if ( $upsells ) : ?>
 			</div>
 			
 			<div class="hidden sm:flex items-center gap-2 pb-1">
-				<span class="w-10 h-1 bg-[#D90429] rounded-full"></span>
-				<span class="w-2.5 h-1 bg-red-200 rounded-full"></span>
-				<span class="w-1.5 h-1 bg-red-100 rounded-full"></span>
+				<span class="w-10 h-1 bg-mofan-cyan rounded-full"></span>
+				<span class="w-2.5 h-1 bg-cyan-200 rounded-full"></span>
+				<span class="w-1.5 h-1 bg-cyan-100 rounded-full"></span>
 			</div>
 		</div>
 

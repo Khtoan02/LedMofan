@@ -38,7 +38,7 @@
         <span class="block text-[11px] font-bold text-accent-cyan uppercase tracking-widest font-mono"><?php _e('GIA NHẬP ĐỘI NGŨ LED MOFAN', 'ledmofan'); ?></span>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
           <?php _e('Kiến tạo tương lai', 'ledmofan'); ?><br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-brand-gold">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-mofan-cyan to-mofan-green">
             <?php _e('công nghệ hiển thị', 'ledmofan'); ?>
           </span>
         </h1>
@@ -46,7 +46,7 @@
           <?php _e('Trở thành một phần của đội ngũ tiên phong mang đến các giải pháp hiển thị LED và âm thanh chuyên nghiệp hàng đầu Việt Nam. Nơi tài năng của bạn được công nhận và phát huy tối đa.', 'ledmofan'); ?>
         </p>
         <div class="pt-4">
-          <a href="#open-positions" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-accent-cyan to-brand-red hover:to-accent-cyan text-white text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-lg shadow-accent-cyan/30">
+          <a href="#open-positions" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-mofan-cyan to-mofan-blue hover:opacity-95 text-white text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-lg shadow-mofan-cyan/25">
             <?php _e('Xem vị trí đang tuyển', 'ledmofan'); ?> <i class="ph-bold ph-arrow-down"></i>
           </a>
         </div>
@@ -63,7 +63,7 @@
         
         <!-- Floating Stat -->
         <div class="absolute bottom-3 left-3 sm:-bottom-6 sm:-left-6 p-3 sm:p-5 rounded-2xl glass-card border border-white/60 shadow-xl bg-white/90 backdrop-blur-md">
-          <div class="text-3xl font-black text-brand-red font-mono">100+</div>
+          <div class="text-3xl font-black text-mofan-cyan font-mono">100+</div>
           <div class="text-xs font-bold text-slate-700 uppercase tracking-widest mt-1">Thành viên ưu tú</div>
         </div>
       </div>
@@ -73,17 +73,17 @@
     <!-- SECTION 2: TẠI SAO CHỌN LED MOFAN? -->
     <div class="mb-24 border-b border-slate-200 pb-20">
       <div class="text-center max-w-2xl mx-auto mb-14 gsap-reveal" data-direction="up" data-delay="0.1">
-        <span class="block text-[10px] font-bold text-accent-cyan uppercase tracking-widest font-mono mb-1"><?php _e('VĂN HOÁ & MÔI TRƯỜNG', 'ledmofan'); ?></span>
+        <span class="block text-[10px] font-bold text-mofan-cyan uppercase tracking-widest font-mono mb-1"><?php _e('VĂN HOÁ & MÔI TRƯỜNG', 'ledmofan'); ?></span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-wide uppercase relative inline-block">
           <?php _e('Tại sao chọn LED Mofan?', 'ledmofan'); ?>
-          <div class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-2/3 h-0.5 bg-gradient-to-r from-accent-cyan to-accent-green"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-2/3 h-0.5 bg-gradient-to-r from-mofan-cyan to-mofan-green"></div>
         </h2>
       </div>
       
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Perk 1 -->
-        <div class="p-8 rounded-3xl glass-card border border-slate-200 hover:border-brand-red/30 transition-all duration-300 bg-white/60 group gsap-reveal" data-direction="up" data-delay="0.2">
-          <div class="w-14 h-14 bg-red-50 text-brand-red rounded-2xl flex items-center justify-center mb-6 border border-brand-red/10 group-hover:-translate-y-2 transition-transform duration-300 shadow-sm">
+        <div class="p-8 rounded-3xl glass-card border border-slate-200 hover:border-mofan-cyan/40 transition-all duration-300 bg-white/60 group gsap-reveal" data-direction="up" data-delay="0.2">
+          <div class="w-14 h-14 bg-cyan-50 text-mofan-cyan rounded-2xl flex items-center justify-center mb-6 border border-cyan-200/60 group-hover:-translate-y-2 transition-transform duration-300 shadow-sm">
             <i class="ph-fill ph-rocket-launch text-3xl"></i>
           </div>
           <h3 class="text-lg font-extrabold text-slate-900 mb-3"><?php _e('Phát triển thần tốc', 'ledmofan'); ?></h3>
@@ -115,7 +115,7 @@
       <div class="text-center mb-14 gsap-reveal" data-direction="up" data-delay="0.1">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-wide uppercase relative inline-block">
           <?php _e('Vị trí đang tuyển dụng', 'ledmofan'); ?>
-          <div class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-2/3 h-0.5 bg-gradient-to-r from-accent-cyan to-accent-green"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-2/3 h-0.5 bg-gradient-to-r from-mofan-cyan to-mofan-green"></div>
         </h2>
       </div>
 
@@ -150,7 +150,7 @@
       ?>
       <div class="mb-12 gsap-reveal" data-direction="up" data-delay="<?php echo $delay; ?>">
         <h3 class="text-lg font-extrabold text-slate-800 mb-6 flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-brand-red/10 border border-brand-red/20 text-brand-red flex items-center justify-center">
+          <span class="w-8 h-8 rounded-full bg-cyan-50 border border-cyan-200 text-mofan-cyan flex items-center justify-center">
             <i class="ph-fill ph-briefcase"></i>
           </span>
           <?php echo esc_html($dept_name); ?>
@@ -158,11 +158,11 @@
         
         <div class="space-y-4">
           <?php foreach ($jobs as $job) : ?>
-          <a href="<?php echo esc_url($job['link']); ?>" class="block glass-card bg-white/80 border border-slate-200 p-6 md:p-8 rounded-2xl hover:border-brand-red/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+          <a href="<?php echo esc_url($job['link']); ?>" class="block glass-card bg-white/80 border border-slate-200 p-6 md:p-8 rounded-2xl hover:border-mofan-cyan/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
               
               <div class="flex-1">
-                <h4 class="text-xl font-bold text-slate-900 group-hover:text-brand-red mb-3 transition-colors"><?php echo esc_html($job['title']); ?></h4>
+                <h4 class="text-xl font-bold text-slate-900 group-hover:text-mofan-cyan mb-3 transition-colors"><?php echo esc_html($job['title']); ?></h4>
                 <div class="flex flex-wrap items-center gap-y-3 gap-x-6 text-sm text-slate-500 font-medium">
                   <span class="flex items-center gap-1.5"><i class="ph-bold ph-map-pin text-slate-400"></i> <?php echo esc_html($job['location']); ?></span>
                   <span class="flex items-center gap-1.5"><i class="ph-bold ph-clock text-slate-400"></i> <?php echo esc_html($job['type']); ?></span>
@@ -170,7 +170,7 @@
                 </div>
               </div>
 
-              <div class="shrink-0 flex items-center justify-center bg-slate-100 text-slate-600 px-6 py-3 rounded-full text-sm font-bold group-hover:bg-brand-red group-hover:text-white transition-colors duration-300 self-start md:self-auto">
+              <div class="shrink-0 flex items-center justify-center bg-slate-100 text-slate-600 px-6 py-3 rounded-full text-sm font-bold group-hover:bg-mofan-cyan group-hover:text-white transition-colors duration-300 self-start md:self-auto">
                 <?php _e('Chi tiết', 'ledmofan'); ?> <i class="ph-bold ph-arrow-right ml-1.5"></i>
               </div>
 

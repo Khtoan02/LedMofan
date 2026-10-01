@@ -65,6 +65,38 @@ remove_filter('the_content_feed', 'wp_staticize_emoji');
 remove_filter('comment_text_rss', 'wp_staticize_emoji');
 remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
 
+/**
+ * Output official LED Mofan favicon tags and fallback filter for get_site_icon_url
+ */
+function ledmofan_output_favicons() {
+    $img_dir = get_template_directory_uri() . '/assets/images/';
+    echo '<link rel="shortcut icon" href="' . esc_url($img_dir . 'favicon.ico') . '" type="image/x-icon">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url($img_dir . 'favicon-32x32.png') . '">' . "\n";
+    echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url($img_dir . 'favicon-192x192.png') . '">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($img_dir . 'apple-touch-icon.png') . '">' . "\n";
+    echo '<meta name="msapplication-TileImage" content="' . esc_url($img_dir . 'favicon-192x192.png') . '">' . "\n";
+}
+add_action('wp_head', 'ledmofan_output_favicons', 2);
+add_action('admin_head', 'ledmofan_output_favicons', 2);
+add_action('login_head', 'ledmofan_output_favicons', 2);
+
+add_filter('get_site_icon_url', function($url, $size, $blog_id) {
+    if (empty($url)) {
+        $img_dir = get_template_directory_uri() . '/assets/images/';
+        if ($size <= 32) {
+            return $img_dir . 'favicon-32x32.png';
+        } elseif ($size <= 180) {
+            return $img_dir . 'apple-touch-icon.png';
+        } elseif ($size <= 192) {
+            return $img_dir . 'favicon-192x192.png';
+        } else {
+            return $img_dir . 'favicon-512x512.png';
+        }
+    }
+    return $url;
+}, 10, 3);
+
+
 // 3. ENQUEUE SCRIPTS AND STYLES
 function ledmofan_scripts() {
     $theme_version = wp_get_theme()->get('Version');
@@ -1446,4 +1478,30 @@ function ledmofan_save_building_led_meta($post_id) {
     }
 }
 add_action('save_post', 'ledmofan_save_building_led_meta');
+
+/**
+ * Render a Morphicon animated custom element
+ *
+ * @param string $icon Name of the icon (e.g., 'menu', 'x', 'search', 'phone', 'chevron-down') or SVG path
+ * @param array  $args Options: size, color, stroke_width, class, extra attributes
+ * @return string HTML output
+ */
+function ledmofan_morph_icon($icon, $args = []) {
+    $size         = isset($args['size']) ? intval($args['size']) : 20;
+    $color        = isset($args['color']) ? esc_attr($args['color']) : 'currentColor';
+    $stroke_width = isset($args['stroke_width']) ? esc_attr($args['stroke_width']) : '2';
+    $class        = isset($args['class']) ? esc_attr($args['class']) : '';
+    $extra        = isset($args['extra']) ? ' ' . $args['extra'] : '';
+
+    return sprintf(
+        '<morph-icon icon="%s" size="%d" color="%s" stroke-width="%s" class="%s"%s></morph-icon>',
+        esc_attr($icon),
+        $size,
+        $color,
+        $stroke_width,
+        $class,
+        $extra
+    );
+}
+
 

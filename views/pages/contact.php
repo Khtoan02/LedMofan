@@ -92,12 +92,12 @@ $this->renderHeader($header_type ?? 'default');
         </div>
 
         <!-- Online Support Box -->
-        <div class="p-6 rounded-2xl bg-mofan-dark text-white border border-white/10 shadow-md">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-cyan-50/70 via-white to-slate-50 text-slate-800 border border-slate-200 shadow-sm">
           <div class="flex items-center gap-3 mb-2">
-            <i class="ph-fill ph-clock text-mofan-green text-xl"></i>
-            <h4 class="text-sm font-bold uppercase tracking-wider"><?php _e('Thời gian làm việc & Tiếp nhận dự án', 'ledmofan'); ?></h4>
+            <i class="ph-fill ph-clock text-mofan-cyan text-xl"></i>
+            <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900"><?php _e('Thời gian làm việc & Tiếp nhận dự án', 'ledmofan'); ?></h4>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed font-light">
+          <p class="text-xs text-slate-600 leading-relaxed font-normal">
             <?php _e('Thứ Hai - Thứ Bảy: 8:00 - 18:00. Kỹ sư trực tuyến 24/7 giải quyết các sự cố gấp cho các chương trình, hội nghị và sự kiện.', 'ledmofan'); ?>
           </p>
         </div>

@@ -176,11 +176,11 @@ $this->renderHeader($header_type ?? 'default');
           <?php _e('Với đội ngũ kỹ sư giàu kinh nghiệm, LED Mofan tự hào mang đến cho khách hàng các giải pháp màn hình LED và thiết bị hiển thị chất lượng, đáp ứng trọn vẹn mọi yêu cầu kỹ thuật khắt khe.', 'ledmofan'); ?>
         </p>
       </div>
-      <div class="md:w-1/2 p-8 rounded-3xl bg-mofan-dark text-white space-y-6 relative overflow-hidden shadow-xl border border-white/10">
-        <div class="absolute inset-0 mofan-module-grid opacity-10"></div>
+      <div class="md:w-1/2 p-8 rounded-3xl bg-gradient-to-br from-cyan-50/70 via-white to-slate-50 text-slate-800 space-y-6 relative overflow-hidden shadow-lg border border-slate-200">
+        <div class="absolute inset-0 mofan-module-grid opacity-10 pointer-events-none"></div>
         <div class="relative z-10 space-y-3">
-          <span class="text-xs font-bold text-mofan-green uppercase tracking-widest font-mono"><?php _e('KẾT NỐI NGAY', 'ledmofan'); ?></span>
-          <p class="text-xs text-slate-300 font-light leading-relaxed">
+          <span class="text-xs font-bold text-mofan-cyan uppercase tracking-widest font-mono"><?php _e('KẾT NỐI NGAY', 'ledmofan'); ?></span>
+          <p class="text-xs text-slate-600 font-normal leading-relaxed">
             <?php _e('Hãy để LED Mofan trở thành đối tác tin cậy của quý khách hàng và cùng nhau xây dựng giải pháp hiển thị thành công, bền vững.', 'ledmofan'); ?>
           </p>
           <div class="flex flex-wrap items-center gap-4 pt-3">
@@ -188,8 +188,8 @@ $this->renderHeader($header_type ?? 'default');
               <?php _e('Liên hệ ngay', 'ledmofan'); ?>
               <i class="ph-bold ph-arrow-right text-[10px]"></i>
             </a>
-            <a href="tel:0931056111" class="inline-flex items-center gap-2 text-white font-bold text-xs uppercase hover:underline">
-              <i class="ph-fill ph-phone-call text-[13px] text-mofan-green"></i>
+            <a href="tel:0931056111" class="inline-flex items-center gap-2 text-slate-800 hover:text-mofan-cyan font-bold text-xs uppercase transition-colors">
+              <i class="ph-fill ph-phone-call text-[13px] text-mofan-cyan"></i>
               <span>0931.056.111</span>
             </a>
           </div>

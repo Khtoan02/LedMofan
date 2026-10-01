@@ -11,7 +11,7 @@ $this->renderHeader($header_type ?? 'default');
   <div class="max-w-xl w-full mx-auto text-center">
     
     <!-- Technical Module Shape Badge -->
-    <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 flex items-center justify-center rounded-3xl bg-mofan-dark border border-mofan-cyan/30 shadow-lg overflow-hidden group">
+    <div class="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 flex items-center justify-center rounded-3xl bg-cyan-50 border border-cyan-200 shadow-md overflow-hidden group">
       <div class="absolute inset-0 mofan-tech-grid opacity-20 pointer-events-none"></div>
       
       <!-- 404 Badge Text -->
@@ -19,7 +19,7 @@ $this->renderHeader($header_type ?? 'default');
     </div>
 
     <!-- Title & Short Description -->
-    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-mofan-dark tracking-tight mb-3">
+    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
       <?php esc_html_e('Không tìm thấy trang', 'ledmofan'); ?>
     </h1>
     <p class="text-sm sm:text-base text-slate-500 leading-relaxed max-w-md mx-auto mb-8 font-normal">
@@ -29,7 +29,7 @@ $this->renderHeader($header_type ?? 'default');
     <!-- Action Buttons -->
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm mx-auto">
       <a href="<?php echo esc_url(home_url('/')); ?>"
-         class="w-full sm:w-auto flex-1 bg-mofan-cyan hover:bg-[#259bb3] text-mofan-dark font-extrabold px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 text-xs uppercase tracking-wider shadow-md hover:-translate-y-0.5 whitespace-nowrap">
+         class="w-full sm:w-auto flex-1 bg-mofan-cyan hover:bg-mofan-cyanDark text-white font-extrabold px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 text-xs uppercase tracking-wider shadow-md hover:-translate-y-0.5 whitespace-nowrap">
         <i class="ph-bold ph-house text-base"></i>
         <span>Quay về trang chủ</span>
       </a>

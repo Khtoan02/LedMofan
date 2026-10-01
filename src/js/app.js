@@ -1,6 +1,8 @@
 import Alpine from 'alpinejs';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import './morph-icons.js';
+import { resolveIcon } from './morph-icons.js';
 
 // Register GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -8,6 +10,21 @@ gsap.registerPlugin(ScrollTrigger);
 // Set window global references for flexibility in inline scripts if needed
 window.Alpine = Alpine;
 window.gsap = gsap;
+
+// Alpine directive for dynamic icon morphing: x-morph-icon="open ? 'x' : 'menu'"
+Alpine.directive('morph-icon', (el, { expression }, { evaluateLater, effect }) => {
+  const getIcon = evaluateLater(expression);
+  effect(() => {
+    getIcon((val) => {
+      if (!val) return;
+      if (el.tagName.toLowerCase() === 'morph-icon') {
+        el.icon = resolveIcon(val);
+      } else {
+        el.setAttribute('icon', val);
+      }
+    });
+  });
+});
 
 // Handle image fallbacks without inline event attributes so CSP and audits stay clean.
 document.addEventListener('error', (event) => {

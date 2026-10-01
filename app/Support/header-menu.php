@@ -206,11 +206,11 @@ function ledmofan_render_mega_menu(array $config) {
         $href = !empty($visual['url']) ? ' href="' . esc_url($visual['url']) . '"' : '';
         $menu_role = $tag === 'a' ? ' role="menuitem"' : '';
         echo '<' . $tag . $href . $menu_role . ' class="mofan-mega-visual group/card">';
-        echo '<img src="' . esc_attr($placeholder) . '" data-menu-src="' . esc_url($visual['image']) . '"';
+        echo '<img src="' . esc_url($visual['image']) . '"';
         if (!empty($visual['fallback'])) {
-            echo ' data-fallback="' . esc_url($visual['fallback']) . '"';
+            echo ' onerror="this.onerror=null;this.src=\'' . esc_url($visual['fallback']) . '\';"';
         }
-        echo ' alt="' . esc_attr($visual['alt'] ?? $visual['title'] ?? '') . '" decoding="async" class="mofan-mega-visual-image" />';
+        echo ' alt="' . esc_attr($visual['alt'] ?? $visual['title'] ?? '') . '" loading="lazy" decoding="async" class="mofan-mega-visual-image" />';
         echo '<span class="mofan-mega-visual-overlay"></span>';
         echo '<span class="mofan-mega-visual-content">';
         if (!empty($visual['badge'])) {

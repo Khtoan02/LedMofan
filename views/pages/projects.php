@@ -34,10 +34,10 @@ $this->renderHeader($header_type ?? 'default');
     <!-- HEADER BLOCK -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 border-b border-white/5 pb-12">
       <div class="lg:col-span-8 space-y-4 gsap-reveal" data-direction="up" data-delay="0.2">
-        <div class="w-12 h-1 bg-gradient-to-r from-brand-red via-brand-gold to-yellow-300 rounded-full"></div>
-        <span class="block text-[11px] font-bold text-brand-gold uppercase tracking-widest font-mono"><?php _e('KHO CÔNG TRÌNH TIÊU BIỂU', 'ledmofan'); ?></span>
+        <div class="w-12 h-1 bg-gradient-to-r from-mofan-cyan via-cyan-400 to-mofan-green rounded-full"></div>
+        <span class="block text-[11px] font-bold text-mofan-cyan uppercase tracking-widest font-mono"><?php _e('KHO CÔNG TRÌNH TIÊU BIỂU', 'ledmofan'); ?></span>
         <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight leading-tight uppercase">
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-accent-green"><?php echo esc_html($page['title']); ?></span>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-mofan-green"><?php echo esc_html($page['title']); ?></span>
         </h1>
         <p class="text-gray-300 text-sm leading-relaxed font-light max-w-3xl">
           <?php _e('Khám phá hơn 1000+ công trình màn hình LED, màn hình ghép LCD và hệ thống âm thanh ánh sáng hội trường do LED Mofan trực tiếp thiết kế, thi công trọn gói trên toàn quốc. Đỉnh cao chất lượng kỹ thuật và mỹ thuật.', 'ledmofan'); ?>
@@ -48,22 +48,22 @@ $this->renderHeader($header_type ?? 'default');
       <div class="lg:col-span-4 flex justify-start lg:justify-end items-center gsap-reveal" data-direction="right" data-delay="0.3">
         <div class="flex flex-wrap gap-2.5 bg-white/5 border border-white/10 p-1.5 rounded-2xl backdrop-blur-xl">
           <button @click="activeTab = 'all'" 
-                  :class="activeTab === 'all' ? 'bg-brand-red text-white' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
+                  :class="activeTab === 'all' ? 'bg-mofan-cyan text-white shadow-md' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
                   class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300">
             <?php _e('Tất cả', 'ledmofan'); ?>
           </button>
           <button @click="activeTab = 'indoor'" 
-                  :class="activeTab === 'indoor' ? 'bg-brand-red text-white' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
+                  :class="activeTab === 'indoor' ? 'bg-mofan-cyan text-white shadow-md' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
                   class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300">
             <?php _e('Trong nhà', 'ledmofan'); ?>
           </button>
           <button @click="activeTab = 'outdoor'" 
-                  :class="activeTab === 'outdoor' ? 'bg-brand-red text-white' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
+                  :class="activeTab === 'outdoor' ? 'bg-mofan-cyan text-white shadow-md' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
                   class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300">
             <?php _e('Ngoài trời', 'ledmofan'); ?>
           </button>
           <button @click="activeTab = 'others'" 
-                  :class="activeTab === 'others' ? 'bg-brand-red text-white' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
+                  :class="activeTab === 'others' ? 'bg-mofan-cyan text-white shadow-md' : 'text-gray-300 hover:text-white hover:bg-white/5'" 
                   class="px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300">
             <?php _e('Khác (AV/LCD)', 'ledmofan'); ?>
           </button>
@@ -89,7 +89,7 @@ $this->renderHeader($header_type ?? 'default');
                x-transition:enter="transition ease-out duration-300"
                x-transition:enter-start="opacity-0 scale-95"
                x-transition:enter-end="opacity-100 scale-100"
-               class="group relative rounded-2xl overflow-hidden border border-white/10 bg-slate-950/40 shadow-2xl transition-all duration-500 hover:border-brand-gold/30">
+               class="group relative rounded-2xl overflow-hidden border border-white/10 bg-slate-950/40 shadow-2xl transition-all duration-500 hover:border-mofan-cyan/30">
             
             <!-- Thumbnail Cover -->
             <div class="aspect-[16/10] relative overflow-hidden bg-slate-900 border-b border-white/5">
@@ -103,12 +103,12 @@ $this->renderHeader($header_type ?? 'default');
               
               <!-- Badges -->
               <div class="absolute top-4 left-4 z-10 flex flex-col gap-2">
-                <span class="bg-brand-red/90 border border-brand-red/20 backdrop-blur-md text-white text-[9px] font-extrabold px-3 py-1 rounded-md shadow uppercase tracking-widest">
+                <span class="bg-mofan-cyan/90 border border-cyan-400/30 backdrop-blur-md text-white text-[9px] font-extrabold px-3 py-1 rounded-md shadow uppercase tracking-widest">
                   <?php echo esc_html($project['category']); ?>
                 </span>
               </div>
               <div class="absolute top-4 right-4 z-10">
-                <span class="bg-black/60 border border-white/10 backdrop-blur-md text-accent-green text-[9px] font-mono font-bold px-2.5 py-1 rounded-md">
+                <span class="bg-black/60 border border-white/10 backdrop-blur-md text-mofan-green text-[9px] font-mono font-bold px-2.5 py-1 rounded-md">
                   <?php echo esc_html($project['year']); ?>
                 </span>
               </div>
@@ -118,7 +118,7 @@ $this->renderHeader($header_type ?? 'default');
             <div class="p-6 space-y-4">
               <div class="space-y-1">
                 <span class="block text-[9px] font-bold text-gray-500 uppercase tracking-widest font-mono"><?php echo sprintf(__('Khách hàng: %s', 'ledmofan'), esc_html($project['client'])); ?></span>
-                <h3 class="text-base font-extrabold text-white leading-snug line-clamp-2 group-hover:text-brand-gold transition-colors duration-300">
+                <h3 class="text-base font-extrabold text-white leading-snug line-clamp-2 group-hover:text-mofan-cyan transition-colors duration-300">
                   <a href="<?php echo esc_url($project['permalink']); ?>">
                     <?php echo esc_html($project['title']); ?>
                   </a>
@@ -128,14 +128,14 @@ $this->renderHeader($header_type ?? 'default');
               <!-- Technical Specs Strip -->
               <div class="pt-3 border-t border-white/5 flex items-center justify-between gap-2 text-[10px] text-gray-400 font-mono uppercase tracking-wider">
                 <span><?php _e('Thông số kỹ thuật', 'ledmofan'); ?></span>
-                <span class="text-brand-gold font-bold bg-brand-gold/5 px-2 py-1 rounded border border-brand-gold/10">
+                <span class="text-mofan-cyan font-bold bg-mofan-cyan/10 px-2 py-1 rounded border border-cyan-500/20">
                   <?php echo esc_html($project['tech_specs']); ?>
                 </span>
               </div>
 
               <!-- Button CTA -->
               <div class="pt-2">
-                <a href="<?php echo esc_url($project['permalink']); ?>" class="w-full inline-flex items-center justify-center gap-1.5 bg-white/5 hover:bg-brand-red text-white border border-white/10 hover:border-brand-red font-bold text-xs uppercase tracking-wider py-3 rounded-xl transition-all duration-300">
+                <a href="<?php echo esc_url($project['permalink']); ?>" class="w-full inline-flex items-center justify-center gap-1.5 bg-white/5 hover:bg-mofan-cyan text-white border border-white/10 hover:border-mofan-cyan font-bold text-xs uppercase tracking-wider py-3 rounded-xl transition-all duration-300 shadow-sm">
                   <span><?php _e('Chi tiết công trình', 'ledmofan'); ?></span>
                   <i class="ph-bold ph-arrow-up-right text-[10px]"></i>
                 </a>
@@ -151,7 +151,7 @@ $this->renderHeader($header_type ?? 'default');
 
     <!-- STATS BRAND AUTHORITY -->
     <div class="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-gradient-to-br from-white/[0.03] to-white/[0.01] backdrop-blur-xl p-8 md:p-12 mb-24 shadow-2xl gsap-reveal" data-direction="up" data-delay="0.4">
-      <div class="absolute -left-20 -top-20 w-48 h-48 bg-brand-red/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -top-20 w-48 h-48 bg-mofan-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/5">
         <!-- Stat 1 -->
         <div class="space-y-2 pt-6 md:pt-0">
