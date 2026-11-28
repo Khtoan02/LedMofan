@@ -13,6 +13,10 @@ const LEDMOFAN_PAGE_CACHE_GROUP = 'ledmofan-page-cache-v68';
 const LEDMOFAN_PAGE_CACHE_DIR = 'cache/ledmofan-page-cache';
 
 function ledmofan_page_cache_can_run() {
+    // Never cache while developing: previews must reflect the code immediately.
+    if (in_array(wp_get_environment_type(), ['local', 'development'], true)) {
+        return false;
+    }
     if (is_admin() || wp_doing_ajax() || wp_doing_cron()) {
         return false;
     }

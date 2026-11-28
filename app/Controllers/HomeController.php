@@ -2,33 +2,35 @@
 namespace LedMofan\Theme\Controllers;
 
 use LedMofan\Theme\Core\Controller;
-use LedMofan\Theme\Models\PostModel;
-use LedMofan\Theme\Models\LedScreenModel;
+use LedMofan\Theme\Repositories\HomeRepository;
 
 /**
- * Controller handling Homepage routing and data queries
+ * Homepage: gathers data once, the view only renders it.
  */
 class HomeController extends Controller {
-    /**
-     * Index action for Homepage
-     */
     public function index() {
-        // Fetch 3 latest posts
-        $posts = PostModel::get_latest_posts(3);
-        
-        // Fetch 4 featured LED screen products
-        $products = LedScreenModel::get_products(4);
+        $repository = new HomeRepository();
+        $menus = function_exists('ledmofan_header_menu_settings') ? ledmofan_header_menu_settings() : [];
 
-        // Render homepage with custom configurations
         $this->render('pages/home', [
-            'title'             => __('Mofan LED - Màn hình LED trình chiếu thông minh', 'ledmofan'),
-            'tagline'           => __('Giải pháp hiển thị kỹ thuật số đỉnh cao, thiết kế & thi công chuyên nghiệp.', 'ledmofan'),
-            'designer'          => 'Khánh Toàn',
-            'designer_contact'  => 'https://facebook.com/khanhtoan678',
-            'products'          => $products,
-            'posts'             => $posts,
-            'header_type'       => 'default', // Can change to 'default' or custom header layout
-            'footer_type'       => 'default'       // Can change to 'minimal' or custom footer layout
+            'categories'   => $repository->categories(),
+            'products'     => $repository->featuredProducts(8),
+            'articles'     => $repository->latestArticles(3),
+            'urls'         => [
+                'led'        => $repository->categoryUrl('man-hinh-led', $menus['led']['url'] ?? ''),
+                'indoor'     => $repository->categoryUrl('man-hinh-led-trong-nha'),
+                'outdoor'    => $repository->categoryUrl('man-hinh-led-ngoai-troi'),
+                'ads'        => $repository->categoryUrl('man-hinh-led-quang-cao'),
+                'studio'     => $repository->categoryUrl('man-hinh-led-studio'),
+                'curved'     => $repository->categoryUrl('man-hinh-led-cong'),
+                'audio'      => $repository->categoryUrl('he-thong-am-thanh', $menus['audio']['url'] ?? ''),
+                'videowall'  => $menus['videowall']['url'] ?? home_url('/man-hinh-ghep/'),
+                'projects'   => ledmofan_managed_page_url('projects'),
+                'contact'    => ledmofan_managed_page_url('contact'),
+                'about'      => ledmofan_managed_page_url('about'),
+                'blog'       => ledmofan_managed_page_url('blog'),
+            ],
+            'footer_type'  => 'default',
         ]);
     }
 }

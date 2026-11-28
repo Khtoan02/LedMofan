@@ -1,4 +1,5 @@
 @import "../../assets/css/fonts.css";
+@import "./ui.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -26,15 +27,7 @@
 
 @layer base {
   :root {
-    /* Multi-Role Font System variables (Be Vietnam Pro + Barlow Condensed) */
-    --font-body: 'Be Vietnam Pro', sans-serif;
-    --font-heading: 'Barlow Condensed', 'Outfit', sans-serif;
-    --font-title: 'Barlow Condensed', 'Outfit', sans-serif;
-    --font-display: 'Barlow Condensed', 'Outfit', sans-serif;
-    --font-link: 'Be Vietnam Pro', sans-serif;
-    --font-caption: 'Be Vietnam Pro', sans-serif;
-    --font-mono: 'Barlow Condensed', monospace;
-
+    /* Font roles are defined once in assets/css/fonts.css (Be Vietnam Pro). */
     --mofan-dark: #111B24;
     --mofan-dark-deep: #0B1219;
     --mofan-cyan: #13B5EA;
@@ -54,14 +47,14 @@
     font-family: var(--font-body);
     font-weight: 400;
     @apply text-slate-800 antialiased selection:bg-mofan-cyan selection:text-white;
-    scroll-behavior: smooth;
-    background: #F6F8F7;
+    background: #F4F6F9;
+    text-rendering: optimizeLegibility;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1199px) {
     body {
-      /* Reserve room for the shared fixed mobile navigation on every page. */
-      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+      /* Reserve room for the floating mobile quick bar on every page. */
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
       overflow-x: clip;
     }
 
@@ -79,13 +72,15 @@
   /* Title (Tiêu đề chính): weight 900 */
   h1, .hero-title, .section-title, .page-title, .site-title {
     font-family: var(--font-title);
-    font-weight: 900;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   /* Heading (Tiêu đề phụ/phân đoạn): weight 600/700 */
   h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   /* Thẻ liên kết: Kế thừa font và màu sắc tự nhiên của container */
@@ -97,7 +92,6 @@
   /* SKU & Monospace: in hoa */
   code, pre, .sku-code, .sku {
     font-family: var(--font-mono);
-    text-transform: uppercase;
   }
 
   small, .caption, .badge {

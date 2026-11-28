@@ -66,108 +66,29 @@ remove_filter('comment_text_rss', 'wp_staticize_emoji');
 remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
 
 // 3. ENQUEUE SCRIPTS AND STYLES
+/**
+ * One stylesheet (fonts are embedded via @import), one icon sheet, one deferred
+ * script. The homepage gets a smaller Tailwind build and a lighter JS bundle.
+ * Nothing is swapped in after first paint, so the layout never shifts.
+ */
 function ledmofan_scripts() {
-    $theme_version = wp_get_theme()->get('Version');
+    $dir = get_template_directory();
+    $uri = get_template_directory_uri();
+    $is_home = is_front_page();
 
-    // The homepage build already embeds font faces and style.css only contains
-    // theme metadata, so avoid two extra render-blocking requests there.
-    if (!is_front_page()) {
-        wp_enqueue_style('ledmofan-core-style', get_stylesheet_uri(), [], $theme_version);
-        wp_enqueue_style(
-            'ledmofan-fonts',
-            get_template_directory_uri() . '/assets/css/fonts.css',
-            [],
-            filemtime(get_template_directory() . '/assets/css/fonts.css')
-        );
-        wp_enqueue_style(
-            'ledmofan-font-display',
-            'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap',
-            [],
-            null
-        );
+    $stylesheet = $is_home ? '/assets/css/home.css' : '/assets/css/app.css';
+    wp_enqueue_style('ledmofan-compiled-tailwind', $uri . $stylesheet, [], filemtime($dir . $stylesheet));
+
+    $icons = '/assets/css/icons.css';
+    if (file_exists($dir . $icons)) {
+        wp_enqueue_style('ledmofan-icons', $uri . $icons, [], filemtime($dir . $icons));
     }
 
-    // Use a homepage-specific Tailwind build to avoid shipping utilities that
-    // only belong to product, archive and editorial templates.
-    $tailwind_stylesheet = is_front_page()
-        ? '/assets/css/home.css'
-        : '/assets/css/app.css';
-    $tailwind_stylesheet_path = get_template_directory() . $tailwind_stylesheet;
-
-    if (is_front_page()) {
-        // Inline only the rules needed in the first viewport. The complete
-        // stylesheet is fetched with a non-matching media query and activated
-        // after first paint by home-loader.js.
-        $critical_stylesheet_path = get_template_directory() . '/assets/css/home-critical.css';
-        $homepage_css = file_get_contents($critical_stylesheet_path);
-        if (wp_is_mobile()) {
-            $homepage_css = preg_replace('/@font-face\{[^}]*\}/', '', $homepage_css);
-        }
-        // Keep mobile sections in the normal render flow so content never
-        // appears blank while the visitor is scrolling. Desktop can retain
-        // the off-screen paint optimization.
-        $homepage_css .= '@media (min-width:768px){.home main>section:not(#hero-section),.home footer{content-visibility:auto;contain-intrinsic-size:auto 900px}}';
-        $homepage_css = str_replace(
-            ['../fonts/', '../images/', 'assets/fonts/', 'assets/images/'],
-            [
-                get_template_directory_uri() . '/assets/fonts/',
-                get_template_directory_uri() . '/assets/images/',
-                get_template_directory_uri() . '/assets/fonts/',
-                get_template_directory_uri() . '/assets/images/',
-            ],
-            $homepage_css
-        );
-
-        wp_register_style('ledmofan-home-critical', false, [], filemtime($critical_stylesheet_path));
-        wp_enqueue_style('ledmofan-home-critical');
-        wp_add_inline_style('ledmofan-home-critical', $homepage_css);
-
-        wp_register_style(
-            'ledmofan-compiled-tailwind',
-            get_template_directory_uri() . $tailwind_stylesheet,
-            [],
-            filemtime($tailwind_stylesheet_path)
-        );
-        wp_enqueue_style('ledmofan-compiled-tailwind');
-    } else {
-        wp_enqueue_style(
-            'ledmofan-compiled-tailwind',
-            get_template_directory_uri() . $tailwind_stylesheet,
-            [],
-            filemtime($tailwind_stylesheet_path)
-        );
-    }
-
-    // Enqueue complete Phosphor Icons stylesheet for all pages
-    $icon_stylesheet = '/assets/css/phosphor-icons.css';
-    $icon_stylesheet_path = get_template_directory() . $icon_stylesheet;
-
-    if (file_exists($icon_stylesheet_path)) {
-        wp_enqueue_style(
-            'phosphor-icons',
-            get_template_directory_uri() . $icon_stylesheet,
-            [],
-            filemtime($icon_stylesheet_path)
-        );
-    }
-
-    // The homepage only needs Alpine and navigation behavior; GSAP and
-    // ScrollTrigger remain available to templates that actually use them.
-    $script_bundle = is_front_page()
-        ? '/assets/js/home-loader.js'
-        : '/assets/js/app.js';
-    $script_bundle_path = get_template_directory() . $script_bundle;
-
-    wp_enqueue_script(
-        'ledmofan-compiled-js',
-        get_template_directory_uri() . $script_bundle,
-        [],
-        filemtime($script_bundle_path),
-        [
-            'in_footer' => true,
-            'strategy'  => is_front_page() ? 'async' : 'defer',
-        ]
-    );
+    $script = $is_home ? '/assets/js/home.js' : '/assets/js/app.js';
+    wp_enqueue_script('ledmofan-compiled-js', $uri . $script, [], filemtime($dir . $script), [
+        'in_footer' => true,
+        'strategy'  => 'defer',
+    ]);
 }
 add_action('wp_enqueue_scripts', 'ledmofan_scripts');
 
@@ -311,38 +232,6 @@ function ledmofan_front_page_start_image_dimension_buffer() {
     }
 }
 add_action('template_redirect', 'ledmofan_front_page_start_image_dimension_buffer', 1);
-
-// Filter to load Phosphor Icons stylesheet asynchronously
-add_filter('style_loader_tag', 'ledmofan_async_styles', 10, 4);
-function ledmofan_async_styles($tag, $handle, $href, $media) {
-    if (is_front_page() && in_array($handle, ['wc-blocks-style', 'wc-blocks-vendors-style', 'wc-blocks-packages-style'], true)) {
-        return '';
-    }
-
-    if ('phosphor-icons' === $handle) {
-        $tag = '<link rel="preload" as="style" href="' . esc_url($href) . '" />' . "\n";
-        $tag .= '<link rel="stylesheet" id="' . esc_attr($handle) . '-css" href="' . esc_url($href) . '" media="all" />';
-    }
-
-    if (is_front_page() && 'ledmofan-compiled-tailwind' === $handle) {
-        $tag = '<link rel="stylesheet" id="ledmofan-compiled-tailwind-css" href="' . esc_url($href) . '" media="print" onload="this.media=\'all\'" data-ledmofan-full-style />';
-        $tag .= '<noscript><link rel="stylesheet" href="' . esc_url($href) . '" /></noscript>';
-    }
-    return $tag;
-}
-
-// Preload critical fonts on front page to shorten Critical Request Chains and prevent layout shifts (FOUT)
-function ledmofan_preload_critical_fonts() {
-    if (!is_front_page()) {
-        return;
-    }
-    $font_dir = get_template_directory_uri() . '/assets/fonts/';
-    ?>
-    <link rel="preload" href="<?php echo esc_url($font_dir . 'inter-vietnamese.woff2'); ?>" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="<?php echo esc_url($font_dir . 'inter-latin.woff2'); ?>" as="font" type="font/woff2" crossorigin>
-    <?php
-}
-add_action('wp_head', 'ledmofan_preload_critical_fonts', 2);
 
 remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
 

@@ -121,7 +121,8 @@ function ledmofan_render_header_dropdown_items(array $items) {
 }
 
 /**
- * Render the same Admin-managed structure as a compact mobile accordion.
+ * Render the same Admin-managed structure as a light mobile accordion.
+ * Expects an ancestor x-data with `activeAccordion`.
  */
 function ledmofan_render_mobile_header_menu(array $menu, $menu_key = '') {
     if (empty($menu['enabled'])) {
@@ -129,37 +130,41 @@ function ledmofan_render_mobile_header_menu(array $menu, $menu_key = '') {
     }
 
     $kind = $menu['kind'] ?? 'dropdown';
+    $label = esc_html($menu['label'] ?? '');
+
+    if ($kind === 'link') {
+        echo '<a href="' . esc_url($menu['url'] ?? '#') . '" class="flex items-center justify-between h-14 px-1 text-[17px] font-medium text-ui-ink border-b border-ui-line">';
+        echo '<span>' . $label . '</span><i class="ph ph-arrow-up-right text-[18px] text-ui-muted" aria-hidden="true"></i></a>';
+        return;
+    }
+
     $groups = $kind === 'mega'
         ? ($menu['columns'] ?? [])
         : [['title' => '', 'items' => $menu['items'] ?? []]];
+    $key = esc_attr($menu_key !== '' ? $menu_key : sanitize_key($menu['label'] ?? 'menu'));
 
-    if (!empty($menu_key)) {
-        $escaped_key = esc_attr($menu_key);
-        echo '<div>';
-        echo '<button type="button" @click="activeAccordion = (activeAccordion === \'' . $escaped_key . '\' ? null : \'' . $escaped_key . '\')" :aria-expanded="(activeAccordion === \'' . $escaped_key . '\').toString()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[14px] font-semibold hover:bg-white/10 focus:outline-none transition-colors">';
-        echo '<span>' . esc_html($menu['label'] ?? '') . '</span>';
-        echo '<svg class="w-4 h-4 text-white/70 transition-transform duration-200" :class="activeAccordion === \'' . $escaped_key . '\' ? \'rotate-180 text-[#13B5EA]\' : \'\'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>';
-        echo '</button>';
-        echo '<div x-show="activeAccordion === \'' . $escaped_key . '\'" x-cloak class="pl-6 pr-2 pb-2 mt-1 border-l border-white/20 ml-2 space-y-1 max-h-[350px] overflow-y-auto">';
-    } else {
-        echo '<div x-data="{ open: false }">';
-        echo '<button type="button" @click="open = !open" :aria-expanded="open.toString()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[14px] font-semibold hover:bg-white/10 focus:outline-none transition-colors">';
-        echo '<span>' . esc_html($menu['label'] ?? '') . '</span>';
-        echo '<svg class="w-4 h-4 text-white/70 transition-transform duration-200" :class="open ? \'rotate-180 text-[#13B5EA]\' : \'\'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>';
-        echo '</button>';
-        echo '<div x-show="open" x-cloak class="pl-6 pr-2 pb-2 mt-1 border-l border-white/20 ml-2 space-y-1 max-h-[350px] overflow-y-auto">';
+    echo '<div class="border-b border-ui-line">';
+    echo '<button type="button" @click="activeAccordion = (activeAccordion === \'' . $key . '\' ? null : \'' . $key . '\')" :aria-expanded="(activeAccordion === \'' . $key . '\').toString()" class="w-full flex items-center justify-between h-14 px-1 text-[17px] font-medium text-ui-ink">';
+    echo '<span>' . $label . '</span>';
+    echo '<i class="ph ph-plus text-[18px] text-ui-muted transition-transform duration-450 ease-out" :class="activeAccordion === \'' . $key . '\' && \'rotate-45 !text-brand-600\'" aria-hidden="true"></i>';
+    echo '</button>';
+    echo '<div x-show="activeAccordion === \'' . $key . '\'" x-collapse.duration.400ms x-cloak>';
+    echo '<div class="pb-4 pl-1 grid gap-0.5">';
+
+    if (!empty($menu['url']) && $menu['url'] !== '#') {
+        echo '<a href="' . esc_url($menu['url']) . '" class="py-2 text-[15px] font-medium text-brand-600">' . esc_html__('Xem tất cả', 'ledmofan') . ' ' . $label . '</a>';
     }
 
     foreach ($groups as $group) {
         if (!empty($group['title'])) {
-            echo '<p class="pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-[#13B5EA]">' . esc_html($group['title']) . '</p>';
+            echo '<p class="pt-3 pb-1 text-[12px] font-medium text-ui-muted">' . esc_html($group['title']) . '</p>';
         }
         foreach ($group['items'] ?? [] as $item) {
-            echo '<a href="' . esc_url($item['url'] ?? '') . '" class="block py-1.5 text-[13px] text-white/80 hover:text-white transition-colors">' . esc_html($item['label'] ?? '') . '</a>';
+            echo '<a href="' . esc_url($item['url'] ?? '') . '" class="py-2 text-[15px] text-ui-body active:text-ui-ink">' . esc_html($item['label'] ?? '') . '</a>';
         }
     }
 
-    echo '</div></div>';
+    echo '</div></div></div>';
 }
 
 /**
