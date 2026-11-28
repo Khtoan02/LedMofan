@@ -269,7 +269,8 @@ function ledmofan_ui_process(array $steps) {
 /** Content typed in the WordPress editor for a template page (shown only when present). */
 function ledmofan_ui_page_content(array $page, $class = 'ui-section') {
     $content = trim((string) ($page['content'] ?? ''));
-    if ($content === '' || wp_strip_all_tags($content) === '') {
+    // Designed templates already present this information; skip hand-built legacy layouts.
+    if ($content === '' || wp_strip_all_tags($content) === '' || ledmofan_is_legacy_content($content)) {
         return;
     }
     echo '<section class="' . esc_attr($class) . '"><div class="ui-container"><div class="ui-prose max-w-[820px] mx-auto" data-reveal>';
@@ -290,4 +291,38 @@ function ledmofan_ui_feature_grid(array $items, $cols = 'sm:grid-cols-2 lg:grid-
         echo '</li>';
     }
     echo '</ul>';
+}
+
+/**
+ * Hand-built legacy content (inline <style>, dozens of style="" attributes or
+ * Flatsome builder shortcodes) carries its own design and must not be wrapped
+ * in the theme's card/prose styles.
+ */
+function ledmofan_is_legacy_content($html) {
+    $html = (string) $html;
+    if ($html === '') {
+        return false;
+    }
+    return stripos($html, '<style') !== false
+        || substr_count($html, 'style="') >= 12
+        || preg_match('/\[(?:ux_[a-z_]+|section|row|col|col_inner|row_inner|text_box|featured_box)\b/i', $html);
+}
+
+/** Remove page-builder (Flatsome) shortcode tags that this theme does not provide, keeping their inner content. */
+function ledmofan_strip_builder_shortcodes($html) {
+    $tags = 'ux_[a-z_]+|section|row|row_inner|col|col_inner|col_grid|gap|divider|title|text_box|featured_box|message_box|scroll_to|ux_stack|accordion|accordion-item|tabgroup|tab|button|follow|share|team_member|map|blog_posts|ux_products';
+    return preg_replace('/\[\/?(?:' . $tags . ')\b[^\]]*\]/i', '', (string) $html);
+}
+
+/** Render legacy content as-is inside the page width, with only safe layout resets. */
+function ledmofan_render_legacy_content($html) {
+    // wpautop would wrap lines of inline <style>/<script> in <p>, breaking them.
+    $had_autop = has_filter('the_content', 'wpautop');
+    if ($had_autop !== false) {
+        remove_filter('the_content', 'wpautop', $had_autop);
+    }
+    echo '<div class="ui-legacy">' . apply_filters('the_content', ledmofan_strip_builder_shortcodes($html)) . '</div>';
+    if ($had_autop !== false) {
+        add_filter('the_content', 'wpautop', $had_autop);
+    }
 }

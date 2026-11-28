@@ -184,8 +184,10 @@ function initReveal() {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-in');
-      observer.unobserve(entry.target);
+      // Cards inside a horizontal scroller appear together with the first one.
+      const scroller = entry.target.closest('.ui-scroller');
+      const targets = scroller ? scroller.querySelectorAll('[data-reveal]') : [entry.target];
+      targets.forEach((el) => { el.classList.add('is-in'); observer.unobserve(el); });
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 

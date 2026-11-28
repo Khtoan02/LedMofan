@@ -125,6 +125,31 @@ function ledmofan_scripts() {
 add_action('wp_enqueue_scripts', 'ledmofan_scripts');
 
 /**
+ * Theme JS/CSS are already minified by esbuild/Tailwind. WP Rocket's own
+ * minifier truncated app.js on the live site (Alpine never started, so the
+ * header menus stopped working). Keep optimisation plugins away from them.
+ */
+add_filter('rocket_exclude_js', function ($excluded) {
+    $excluded[] = '/wp-content/themes/(.*)/assets/js/(.*).js';
+    return $excluded;
+});
+add_filter('rocket_exclude_css', function ($excluded) {
+    $excluded[] = '/wp-content/themes/(.*)/assets/css/(.*).css';
+    return $excluded;
+});
+add_filter('rocket_exclude_defer_js', function ($excluded) {
+    $excluded[] = '/wp-content/themes/(.*)/assets/js/(.*).js';
+    return $excluded;
+});
+add_filter('rocket_delay_js_exclusions', function ($excluded) {
+    $excluded[] = '/wp-content/themes/(.*)/assets/js/(.*).js';
+    return $excluded;
+});
+// Autoptimize / LiteSpeed equivalents, in case either is enabled later.
+add_filter('autoptimize_filter_js_exclude', function ($exclude) { return $exclude . ', themes/LedMofan/assets/js/, themes/ledmofan/assets/js/'; });
+add_filter('litespeed_optimize_js_excludes', function ($excluded) { $excluded[] = 'assets/js/app.js'; $excluded[] = 'assets/js/home.js'; return $excluded; });
+
+/**
  * The homepage renders product summaries itself and does not use WooCommerce
  * blocks, cart actions or attribution tracking. Avoid loading those global
  * assets on this route; they account for most of the blocking CSS/JS weight.

@@ -23,7 +23,9 @@ $wide = !empty($wide);
       <?php if (!$wide && !empty($page['thumbnail'])): ?>
         <div class="ui-media rounded-[24px] sm:rounded-4xl aspect-[16/8] mb-12" data-reveal="scale"><img src="<?php echo esc_url($page['thumbnail']); ?>" alt="" fetchpriority="high"></div>
       <?php endif; ?>
-      <?php if (trim(wp_strip_all_tags(strip_shortcodes((string) ($page['content'] ?? '')))) !== '' || has_shortcode((string) ($page['content'] ?? ''), 'contact-form-7')): ?>
+      <?php if (ledmofan_is_legacy_content($page['content'] ?? '')): ?>
+        <?php ledmofan_render_legacy_content($page['content']); ?>
+      <?php elseif (trim(wp_strip_all_tags(strip_shortcodes((string) ($page['content'] ?? '')))) !== '' || has_shortcode((string) ($page['content'] ?? ''), 'contact-form-7')): ?>
         <div class="<?php echo $wide ? 'ui-prose max-w-none' : 'ui-card p-6 sm:p-12 ui-prose max-w-[880px] mx-auto'; ?>">
           <?php echo apply_filters('the_content', $page['content'] ?? ''); ?>
           <?php wp_link_pages(); ?>

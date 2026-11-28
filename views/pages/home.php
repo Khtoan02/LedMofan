@@ -154,9 +154,21 @@ $lines = [
   <!-- ═══ PROJECTS (real) ═══ -->
   <section class="ui-section bg-white" aria-labelledby="projects-title">
     <div class="ui-container">
-      <?php ledmofan_ui_section_head(__('Dự án đã thi công', 'ledmofan'), __('Công trình LEDMofan trên toàn quốc', 'ledmofan'), __('Tất cả dự án', 'ledmofan'), $projects_url, 'projects-title'); ?>
-      <div class="ui-scroller auto-cols-[82%] sm:auto-cols-[46%] lg:auto-cols-[31.5%] !gap-4 lg:!gap-6" data-reveal-group>
+      <div x-data="{ at: 0, max: 1, sync() { const t = $refs.track; this.at = t.scrollLeft; this.max = t.scrollWidth - t.clientWidth; }, go(d) { const t = $refs.track; t.scrollBy({ left: d * t.clientWidth * .9, behavior: 'smooth' }); } }" x-init="$nextTick(() => sync())" @resize.window.debounce.150ms="sync()">
+      <div class="ui-section-head" data-reveal>
+        <div>
+          <p class="ui-eyebrow"><?php esc_html_e('Dự án đã thi công', 'ledmofan'); ?></p>
+          <h2 id="projects-title" class="ui-h2"><?php esc_html_e('Công trình LEDMofan trên toàn quốc', 'ledmofan'); ?></h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="<?php echo esc_url($projects_url); ?>" class="ui-link hidden sm:inline-flex mr-3"><?php esc_html_e('Tất cả dự án', 'ledmofan'); ?><i class="ph ph-arrow-right ui-btn-arrow" aria-hidden="true"></i></a>
+          <button type="button" class="ui-icon-btn bg-white shadow-soft hidden sm:inline-grid disabled:opacity-40 disabled:cursor-default" :disabled="at <= 4" @click="go(-1)" aria-label="<?php esc_attr_e('Dự án trước', 'ledmofan'); ?>"><i class="ph ph-arrow-left text-[18px]" aria-hidden="true"></i></button>
+          <button type="button" class="ui-icon-btn bg-white shadow-soft hidden sm:inline-grid disabled:opacity-40 disabled:cursor-default" :disabled="at >= max - 4" @click="go(1)" aria-label="<?php esc_attr_e('Dự án tiếp theo', 'ledmofan'); ?>"><i class="ph ph-arrow-right text-[18px]" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="ui-scroller auto-cols-[82%] sm:auto-cols-[46%] lg:auto-cols-[31.5%] !gap-4 lg:!gap-6" x-ref="track" @scroll.passive.debounce.60ms="sync()" data-reveal-group>
         <?php foreach ($projects as $index => $project) { ledmofan_ui_project_card($project, '(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 410px', $index < 3); } ?>
+      </div>
       </div>
       <a href="<?php echo esc_url($projects_url); ?>" class="ui-link mt-6 sm:hidden"><?php esc_html_e('Tất cả dự án', 'ledmofan'); ?><i class="ph ph-arrow-right ui-btn-arrow" aria-hidden="true"></i></a>
     </div>
