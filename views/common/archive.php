@@ -146,7 +146,11 @@ if ($popular_posts_query->have_posts()) {
                 <?php if (!empty($featured_post['thumbnail'])): ?>
                   <img src="<?php echo esc_url($featured_post['thumbnail']); ?>" 
                        alt="<?php echo esc_attr($featured_post['title']); ?>" 
-                       class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103" />
+                       class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
+                       width="600"
+                       height="360"
+                       fetchpriority="high"
+                       decoding="async" />
                 <?php else: ?>
                   <div class="absolute inset-0 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center">
                     <i class="ph-bold ph-image text-slate-350 text-5xl"></i>
@@ -303,7 +307,7 @@ if ($popular_posts_query->have_posts()) {
         </div>
 
         <!-- Premium Solution Consultation Widget Banner -->
-        <div class="relative rounded-3xl overflow-hidden border border-red-950 bg-gradient-to-br from-[#8a0b10] to-[#2b0202] text-white p-6 shadow-md group/banner flex flex-col justify-between min-h-[220px]">
+        <div class="relative rounded-3xl overflow-hidden border border-cyan-950 bg-gradient-to-br from-[#0C8BA8] to-[#0A192F] text-white p-6 shadow-md group/banner flex flex-col justify-between min-h-[220px]">
           <!-- Pattern overlay -->
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_var(--tw-gradient-stops))] from-accent-green/20 via-transparent to-transparent pointer-events-none"></div>
           

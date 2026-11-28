@@ -207,6 +207,49 @@ function ledmofan_output_home_structured_data() {
     ];
 
     echo '<script type="application/ld+json">' . wp_json_encode($faq_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+
+    $org_schema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => 'LED Mofan',
+        'alternateName' => 'Công ty Cổ phần Công nghệ Mofan Việt Nam',
+        'url' => home_url('/'),
+        'logo' => get_template_directory_uri() . '/assets/images/mofan-logo.svg',
+        'contactPoint' => [
+            [
+                '@type' => 'ContactPoint',
+                'telephone' => '+84-931-056-111',
+                'contactType' => 'sales',
+                'areaServed' => 'VN',
+                'availableLanguage' => ['Vietnamese', 'English']
+            ],
+            [
+                '@type' => 'ContactPoint',
+                'telephone' => '+84-286-672-8779',
+                'contactType' => 'customer support',
+                'areaServed' => 'VN',
+                'availableLanguage' => ['Vietnamese']
+            ]
+        ],
+        'address' => [
+            [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Số 40 Ngõ 140/1 Nguyễn Xiển',
+                'addressLocality' => 'Thanh Xuân',
+                'addressRegion' => 'Hà Nội',
+                'addressCountry' => 'VN'
+            ],
+            [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Số 38 Ngô Bệ, Phường 13',
+                'addressLocality' => 'Tân Bình',
+                'addressRegion' => 'Hồ Chí Minh',
+                'addressCountry' => 'VN'
+            ]
+        ]
+    ];
+
+    echo '<script type="application/ld+json">' . wp_json_encode($org_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 }
 add_action('wp_head', 'ledmofan_output_home_structured_data', 30);
 

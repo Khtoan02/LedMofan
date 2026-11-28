@@ -20,7 +20,7 @@ Header LED Mofan sử dụng hệ màu tối công nghệ cao kết hợp điể
 
 ## 📐 2. Nhận Diện Logo & Không Gian Kỹ Thuật
 
-- **File Logo Chính**: `assets/images/logo-mofan.png`
+- **File Logo Chính**: `assets/images/ledmofanlogo.avif`
 - **Kích thước hiển thị**: `180px - 220px`, tỷ lệ gốc, căn giữa thanh điều hướng
 - **Định vị thẩm mỹ**: Hiện đại, tối giản, chuẩn xác. Tuyệt đối không sử dụng họa tiết phong kiến hoặc hoa văn trống đồng.
 

@@ -21,7 +21,7 @@ $hero_style = !empty($post['thumbnail'])
             <?php if (!empty($post['categories'])) : ?>
                 <div class="mb-6 flex flex-wrap justify-center gap-2">
                     <?php foreach ($post['categories'] as $category) : ?>
-                        <a href="<?php echo esc_url($category['link']); ?>" class="rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        <a href="<?php echo esc_url($category['link']); ?>" class="rounded-full border border-mofan-cyan/30 bg-mofan-cyan/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-mofan-cyan">
                             <?php echo esc_html($category['name']); ?>
                         </a>
                     <?php endforeach; ?>

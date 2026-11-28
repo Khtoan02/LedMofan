@@ -23,10 +23,10 @@ $in_stock     = true; // placeholder
 <div class="relative group w-full max-w-[400px] h-[310px] sm:h-[400px] md:h-[520px] rounded-[1.5rem] md:rounded-[2rem] transition-all duration-700 perspective-1000 mx-auto transform-gpu">
   
   <!-- Background chính của thẻ -->
-  <div class="absolute inset-0 rounded-[1.5rem] md:rounded-[2rem] bg-white/60 backdrop-blur-2xl border border-white/80 overflow-hidden shadow-[0_10px_30px_rgba(227,0,15,0.06)] transition-all duration-700 group-hover:border-white group-hover:bg-white/95 group-hover:shadow-[0_16px_36px_rgba(227,0,15,0.22)] transform-gpu">
+  <div class="absolute inset-0 rounded-[1.5rem] md:rounded-[2rem] bg-white/70 backdrop-blur-2xl border border-white/90 overflow-hidden shadow-[0_10px_30px_rgba(19,181,234,0.08)] transition-all duration-700 group-hover:border-mofan-cyan/40 group-hover:bg-white group-hover:shadow-[0_16px_36px_rgba(19,181,234,0.22)] transform-gpu">
     
-    <!-- Lớp điểm nhấn ánh sáng đỏ mượt phía sau thẻ khi hover -->
-    <div class="absolute top-0 left-0 w-72 h-72 bg-gradient-to-br from-[#E3000F]/22 via-[#D4AF37]/15 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
+    <!-- Lớp điểm nhấn ánh sáng xanh dương dịu mát phía sau thẻ khi hover -->
+    <div class="absolute top-0 left-0 w-72 h-72 bg-gradient-to-br from-mofan-cyan/20 via-mofan-green/15 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0"></div>
     
     <!-- Link ẩn bao trọn card -->
     <a href="<?php echo esc_url($permalink); ?>" class="absolute inset-0 z-30" aria-label="<?php echo esc_attr($image_alt); ?>">
@@ -45,6 +45,8 @@ $in_stock     = true; // placeholder
             <img 
               src="<?php echo esc_url($thumbnail); ?>" 
               alt="<?php echo esc_attr($image_alt); ?>"
+              width="400"
+              height="400"
               class="relative z-10 w-full h-full object-contain filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.12)] md:drop-shadow-[0_20px_30px_rgba(0,0,0,0.15)]"
               loading="lazy"
               decoding="async"
@@ -52,7 +54,7 @@ $in_stock     = true; // placeholder
             />
           <?php else: ?>
             <div class="relative z-10 w-4/5 h-4/5 flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-slate-100/60 to-mofan-cyan/10 rounded-2xl border border-dashed border-slate-200/80 p-4 text-center my-auto">
-              <i class="ph-bold ph-monitor-play text-3xl md:text-4xl text-mofan-cyan/50 mb-1"></i>
+              <i class="ph-bold ph-monitor-play text-3xl md:text-4xl text-mofan-cyan/50 mb-1" aria-hidden="true"></i>
               <span class="text-[9px] md:text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">LED Mofan</span>
             </div>
           <?php endif; ?>
@@ -74,13 +76,13 @@ $in_stock     = true; // placeholder
           <div class="flex flex-wrap gap-1 md:gap-1.5">
             <!-- Tag Chính Hãng -->
             <span class="px-1.5 md:px-2 py-0.5 md:py-1 text-[7.5px] md:text-[8.5px] font-extrabold tracking-wider text-mofan-dark bg-mofan-cyan rounded-md md:rounded-full flex items-center gap-0.5 md:gap-1 uppercase shadow-sm">
-              <i class="ph-bold ph-shield-check"></i> Chính Hãng
+              <i class="ph-bold ph-shield-check" aria-hidden="true"></i> Chính Hãng
             </span>
             <span class="px-1 md:px-2 py-0.5 md:py-1 text-[7.5px] md:text-[8.5px] font-bold tracking-wider text-slate-600 bg-slate-100 border border-slate-200 rounded-md md:rounded-full flex items-center gap-0.5 md:gap-1 uppercase transition-colors">
-              <i class="ph-bold ph-check-circle text-mofan-green"></i> BH 24-36T
+              <i class="ph-bold ph-check-circle text-mofan-green" aria-hidden="true"></i> BH 24-36T
             </span>
             <span class="px-1 md:px-2 py-0.5 md:py-1 text-[7.5px] md:text-[8.5px] font-bold tracking-wider text-slate-600 bg-slate-100 border border-slate-200 rounded-md md:rounded-full flex items-center gap-0.5 md:gap-1 uppercase transition-colors">
-              <i class="ph-bold ph-check-circle text-mofan-cyan"></i> CO/CQ
+              <i class="ph-bold ph-check-circle text-mofan-cyan" aria-hidden="true"></i> CO/CQ
             </span>
           </div>
 
@@ -91,9 +93,9 @@ $in_stock     = true; // placeholder
               </h3>
               
               <!-- Tag 5 Ngôi sao -->
-              <div class="flex items-center gap-0.5 mt-0.5 md:mt-1">
+              <div class="flex items-center gap-0.5 mt-0.5 md:mt-1" aria-label="<?php esc_attr_e('Đánh giá 5 trên 5 sao', 'ledmofan'); ?>">
                 <?php for($i=1; $i<=5; $i++): ?>
-                  <i class="ph-fill ph-star text-[10px] md:text-[13px] text-amber-400"></i>
+                  <i class="ph-fill ph-star text-[10px] md:text-[13px] text-amber-400" aria-hidden="true"></i>
                 <?php endfor; ?>
               </div>
 
@@ -114,7 +116,7 @@ $in_stock     = true; // placeholder
 
             <!-- Nút xem chi tiết -->
             <div class="flex flex-shrink-0 w-6 h-6 md:w-10 md:h-10 items-center justify-center rounded-md md:rounded-2xl bg-gray-100 border border-gray-200 text-gray-600 transition-all duration-300 group-hover:bg-mofan-cyan group-hover:border-mofan-cyan group-hover:text-mofan-dark group-hover:shadow-[0_0_20px_rgba(45,175,201,0.3)] group-hover:scale-105 pointer-events-auto relative z-40">
-              <i class="ph-bold ph-arrow-up-right text-[10px] md:text-lg transition-transform duration-300 group-hover:rotate-12"></i>
+              <i class="ph-bold ph-arrow-up-right text-[10px] md:text-lg transition-transform duration-300 group-hover:rotate-12" aria-hidden="true"></i>
             </div>
           </div>
         </div>

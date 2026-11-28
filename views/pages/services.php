@@ -50,7 +50,9 @@ $this->renderHeader($header_type ?? 'default');
                alt="Hệ thống AV Pro LED Mofan" 
                class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                fetchpriority="high"
-               decoding="async">
+               decoding="async"
+               width="800"
+               height="500">
         </div>
       </div>
     </div>
@@ -81,7 +83,11 @@ $this->renderHeader($header_type ?? 'default');
           <div class="relative aspect-[21/9] md:aspect-[16/7] overflow-hidden bg-slate-100 border-b border-slate-100">
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-indoor.webp'); ?>" 
                  alt="Màn hình LED trong nhà" 
-                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500">
+                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                 loading="lazy"
+                 decoding="async"
+                 width="600"
+                 height="262">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
             <div class="absolute bottom-5 left-6 right-6">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-cyan/90 text-[10px] font-bold text-white uppercase tracking-wider">
@@ -113,7 +119,11 @@ $this->renderHeader($header_type ?? 'default');
           <div class="relative aspect-[21/9] md:aspect-[16/7] overflow-hidden bg-slate-100 border-b border-slate-100">
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-outdoor.webp'); ?>" 
                  alt="Màn hình LED ngoài trời" 
-                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500">
+                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                 loading="lazy"
+                 decoding="async"
+                 width="600"
+                 height="262">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
             <div class="absolute bottom-5 left-6 right-6">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-green/90 text-[10px] font-bold text-primary-dark uppercase tracking-wider">
@@ -259,7 +269,11 @@ $this->renderHeader($header_type ?? 'default');
               <div class="w-full flex-grow flex items-center justify-center overflow-hidden rounded-2xl bg-slate-50 border border-slate-100 p-4">
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-blueprint.webp'); ?>" 
                      alt="Bản vẽ kết cấu khung màn hình LED LED Mofan" 
-                     class="w-full max-h-[440px] object-contain rounded-lg">
+                     class="w-full max-h-[440px] object-contain rounded-lg"
+                     loading="lazy"
+                     decoding="async"
+                     width="600"
+                     height="440">
               </div>
             </div>
           </div>
@@ -283,11 +297,15 @@ $this->renderHeader($header_type ?? 'default');
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left: Illustration of Sound System integration (span-5) -->
         <div class="lg:col-span-5 relative group gsap-reveal" data-direction="right" data-delay="0.2">
-          <div class="absolute -inset-1 bg-gradient-to-r from-accent-green to-yellow-500 rounded-3xl blur opacity-15 group-hover:opacity-30 transition-opacity"></div>
+          <div class="absolute -inset-1 bg-gradient-to-r from-accent-green to-cyan-500 rounded-3xl blur opacity-15 group-hover:opacity-30 transition-opacity"></div>
           <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/10] shadow-lg">
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-audio.webp'); ?>" 
                  alt="Hệ thống âm thanh đi kèm LED Mofan" 
-                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500">
+                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                 loading="lazy"
+                 decoding="async"
+                 width="600"
+                 height="375">
           </div>
         </div>
 
@@ -351,7 +369,11 @@ $this->renderHeader($header_type ?? 'default');
           <div class="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[16/10] lg:aspect-[3/4] shadow-lg">
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-repair.webp'); ?>" 
                  alt="Kỹ thuật viên sửa chữa màn hình LED" 
-                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500">
+                 class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                 loading="lazy"
+                 decoding="async"
+                 width="500"
+                 height="667">
           </div>
         </div>
 
@@ -464,10 +486,11 @@ $this->renderHeader($header_type ?? 'default');
         
         <!-- FAQ 1 -->
         <div class="border border-slate-200/80 rounded-2xl bg-white shadow-sm overflow-hidden">
-          <button @click="activeFaq === 1 ? activeFaq = null : activeFaq = 1" 
-                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors">
+          <button type="button" @click="activeFaq === 1 ? activeFaq = null : activeFaq = 1" 
+                  :aria-expanded="activeFaq === 1"
+                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan">
             <span class="text-xs sm:text-sm font-bold text-slate-900"><?php _e('Màn hình LED có tuổi thọ bao lâu và cần lưu ý gì?', 'ledmofan'); ?></span>
-            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 1 ? 'ph-minus rotate-180' : 'ph-plus'"></i>
+            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 1 ? 'ph-minus rotate-180' : 'ph-plus'" aria-hidden="true"></i>
           </button>
           <div x-show="activeFaq === 1" x-collapse x-cloak class="px-6 pb-5 border-t border-slate-100/50 pt-4 text-xs text-slate-500 leading-relaxed font-light space-y-2">
             <p>
@@ -481,10 +504,11 @@ $this->renderHeader($header_type ?? 'default');
 
         <!-- FAQ 2 -->
         <div class="border border-slate-200/80 rounded-2xl bg-white shadow-sm overflow-hidden">
-          <button @click="activeFaq === 2 ? activeFaq = null : activeFaq = 2" 
-                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors">
+          <button type="button" @click="activeFaq === 2 ? activeFaq = null : activeFaq = 2" 
+                  :aria-expanded="activeFaq === 2"
+                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan">
             <span class="text-xs sm:text-sm font-bold text-slate-900"><?php _e('LED Mofan có hỗ trợ khảo sát mặt bằng và vẽ thiết kế trước không?', 'ledmofan'); ?></span>
-            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 2 ? 'ph-minus rotate-180' : 'ph-plus'"></i>
+            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 2 ? 'ph-minus rotate-180' : 'ph-plus'" aria-hidden="true"></i>
           </button>
           <div x-show="activeFaq === 2" x-collapse x-cloak class="px-6 pb-5 border-t border-slate-100/50 pt-4 text-xs text-slate-500 leading-relaxed font-light">
             <?php _e('Có. LED Mofan hỗ trợ khảo sát thực tế mặt bằng lắp đặt tận nơi, kiểm tra kết cấu chịu lực, nguồn cấp điện và lên phối cảnh bản vẽ 2D/3D chi tiết gửi khách hàng hoàn toàn miễn phí trước khi tiến hành ký kết hợp đồng.', 'ledmofan'); ?>
@@ -493,10 +517,11 @@ $this->renderHeader($header_type ?? 'default');
 
         <!-- FAQ 3 -->
         <div class="border border-slate-200/80 rounded-2xl bg-white shadow-sm overflow-hidden">
-          <button @click="activeFaq === 3 ? activeFaq = null : activeFaq = 3" 
-                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors">
+          <button type="button" @click="activeFaq === 3 ? activeFaq = null : activeFaq = 3" 
+                  :aria-expanded="activeFaq === 3"
+                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan">
             <span class="text-xs sm:text-sm font-bold text-slate-900"><?php _e('Hệ thống âm thanh đi kèm được tích hợp như thế nào?', 'ledmofan'); ?></span>
-            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 3 ? 'ph-minus rotate-180' : 'ph-plus'"></i>
+            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 3 ? 'ph-minus rotate-180' : 'ph-plus'" aria-hidden="true"></i>
           </button>
           <div x-show="activeFaq === 3" x-collapse x-cloak class="px-6 pb-5 border-t border-slate-100/50 pt-4 text-xs text-slate-500 leading-relaxed font-light">
             <?php _e('Chúng tôi đồng bộ hóa giải pháp hiển thị và âm thanh thông qua bộ xử lý trung tâm đa kênh. Tùy thuộc vào ứng dụng (phòng họp trực tuyến hay hội trường lớn), LED Mofan sẽ bố trí loa cột âm trần thẩm mỹ cao hoặc loa Line Array treo hai bên màn hình LED để âm thanh khuếch tán đều, triệt tiêu tiếng vang hú khó chịu.', 'ledmofan'); ?>
@@ -505,10 +530,11 @@ $this->renderHeader($header_type ?? 'default');
 
         <!-- FAQ 4 -->
         <div class="border border-slate-200/80 rounded-2xl bg-white shadow-sm overflow-hidden">
-          <button @click="activeFaq === 4 ? activeFaq = null : activeFaq = 4" 
-                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors">
+          <button type="button" @click="activeFaq === 4 ? activeFaq = null : activeFaq = 4" 
+                  :aria-expanded="activeFaq === 4"
+                  class="w-full text-left px-6 py-5 flex justify-between items-center hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan">
             <span class="text-xs sm:text-sm font-bold text-slate-900"><?php _e('Chi phí sửa chữa màn hình LED được tính như thế nào và mất bao lâu?', 'ledmofan'); ?></span>
-            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 4 ? 'ph-minus rotate-180' : 'ph-plus'"></i>
+            <i class="ph-bold text-slate-500 transition-transform duration-300" :class="activeFaq === 4 ? 'ph-minus rotate-180' : 'ph-plus'" aria-hidden="true"></i>
           </button>
           <div x-show="activeFaq === 4" x-collapse x-cloak class="px-6 pb-5 border-t border-slate-100/50 pt-4 text-xs text-slate-500 leading-relaxed font-light">
             <?php _e('Mức giá sửa chữa phụ thuộc vào nguyên nhân lỗi (chết bóng LED, hỏng nguồn, hỏng IC điều khiển hay card nhận) và số lượng linh kiện cần thay thế. LED Mofan cam kết chẩn đoán đúng bệnh, báo giá minh bạch. Thời gian sửa chữa thông thường được cam kết hoàn thành không quá 48 giờ sau khi tiếp nhận để hạn chế tối đa gián đoạn công việc của khách hàng.', 'ledmofan'); ?>
@@ -520,10 +546,10 @@ $this->renderHeader($header_type ?? 'default');
 
     <!-- SECTION 5: CALL TO ACTION (CTA) -->
     <div class="gsap-reveal" data-direction="up" data-delay="0.2">
-      <div class="relative rounded-3xl overflow-hidden bg-[#4A0505] border border-white/10 p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-2xl">
-        <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+      <div class="relative rounded-3xl overflow-hidden bg-mofan-dark border border-white/10 p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-2xl">
+        <div class="absolute inset-0 mofan-tech-grid opacity-15 pointer-events-none"></div>
         <div class="relative z-10 space-y-6">
-          <span class="text-xs font-bold text-accent-green uppercase tracking-widest font-mono"><?php _e('LIÊN HỆ KHẢO SÁT & BÁO GIÁ', 'ledmofan'); ?></span>
+          <span class="text-xs font-bold text-mofan-green uppercase tracking-widest font-mono"><?php _e('LIÊN HỆ KHẢO SÁT & BÁO GIÁ', 'ledmofan'); ?></span>
           <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight uppercase">
             <?php _e('Bạn đang cần lắp đặt hoặc sửa chữa màn hình LED?', 'ledmofan'); ?>
           </h3>
@@ -531,12 +557,12 @@ $this->renderHeader($header_type ?? 'default');
             <?php _e('Đội ngũ chuyên gia LED Mofan luôn sẵn sàng hỗ trợ khảo sát mặt bằng thực địa tận nơi và lên bản vẽ thiết kế kỹ thuật hoàn toàn miễn phí. Cam kết cung cấp giải pháp trọn gói chất lượng cao nhất.', 'ledmofan'); ?>
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-green to-yellow-500 hover:from-yellow-500 hover:to-accent-green text-primary-dark font-extrabold text-xs uppercase px-8 py-4 rounded-full tracking-wider shadow-lg transition-all duration-300">
+            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-mofan-cyan to-mofan-green hover:opacity-90 text-white font-extrabold text-xs uppercase px-8 py-4 rounded-full tracking-wider shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
               <?php _e('Yêu cầu báo giá', 'ledmofan'); ?>
-              <i class="ph-bold ph-arrow-right text-[11px]"></i>
+              <i class="ph-bold ph-arrow-right text-[11px]" aria-hidden="true"></i>
             </a>
-            <a href="tel:0931056111" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white/60 text-white font-bold text-xs uppercase px-8 py-4 rounded-full tracking-wider transition-all duration-300">
-              <i class="ph-fill ph-phone-call text-[13px]"></i>
+            <a href="tel:0931056111" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white/60 text-white font-bold text-xs uppercase px-8 py-4 rounded-full tracking-wider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-green focus-visible:ring-offset-2">
+              <i class="ph-fill ph-phone-call text-[13px] text-mofan-green" aria-hidden="true"></i>
               <span>Hotline: 0931.056.111</span>
             </a>
           </div>

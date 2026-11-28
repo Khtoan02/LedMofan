@@ -18,7 +18,7 @@ $this->renderHeader($header_type ?? 'default');
             <nav class="mb-5 text-xs font-semibold uppercase tracking-widest text-slate-400">
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="transition hover:text-white"><?php echo esc_html__('Trang chủ', 'ledmofan'); ?></a>
                 <span class="mx-2">/</span>
-                <span class="text-amber-300"><?php echo esc_html($page['title']); ?></span>
+                <span class="text-mofan-cyan"><?php echo esc_html($page['title']); ?></span>
             </nav>
             <h1 class="max-w-5xl text-4xl font-black leading-tight sm:text-6xl">
                 <?php echo esc_html($page['title']); ?>
@@ -28,7 +28,7 @@ $this->renderHeader($header_type ?? 'default');
 
     <?php if (!empty($page['thumbnail'])) : ?>
         <div class="mx-auto -mb-10 max-w-[1440px] px-4 pt-10 lg:px-8">
-            <img src="<?php echo esc_url($page['thumbnail']); ?>" alt="<?php echo esc_attr($page['title']); ?>" class="max-h-[680px] w-full rounded-3xl object-cover shadow-xl">
+            <img src="<?php echo esc_url($page['thumbnail']); ?>" alt="<?php echo esc_attr($page['title']); ?>" width="1440" height="680" loading="eager" decoding="async" class="max-h-[680px] w-full rounded-3xl object-cover shadow-xl">
         </div>
     <?php endif; ?>
 

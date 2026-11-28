@@ -48,13 +48,13 @@ $image_url = get_the_post_thumbnail_url($product_id, 'full') ?: wc_placeholder_i
                         <?php echo wp_kses_post($product->get_price_html()); ?>
                     </div>
                 <?php endif; ?>
-                <a href="#chi-tiet-san-pham" class="mt-8 inline-flex items-center rounded-full bg-red-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-red-500">
+                <a href="#chi-tiet-san-pham" class="mt-8 inline-flex items-center rounded-full bg-mofan-cyan px-7 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-mofan-cyan">
                     <?php echo esc_html__('Xem cấu hình và báo giá', 'ledmofan'); ?>
                 </a>
             </div>
 
             <div class="relative mx-auto w-full max-w-xl">
-                <div class="absolute inset-8 rounded-full bg-red-600/20 blur-3xl"></div>
+                <div class="absolute inset-8 rounded-full bg-mofan-cyan/20 blur-3xl"></div>
                 <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($product->get_name()); ?>" class="relative aspect-square w-full rounded-3xl border border-white/10 object-cover shadow-2xl">
             </div>
         </div>

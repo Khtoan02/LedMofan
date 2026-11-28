@@ -17,7 +17,7 @@ if ( !$projects_query->have_posts() ) {
 ?>
 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
     <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-        <i class="ph-bold ph-monitor text-[#D90429]"></i>
+        <i class="ph-bold ph-monitor text-[#13B5EA]" aria-hidden="true"></i>
         Dự án mới thi công
     </h3>
     <div class="space-y-4">
@@ -26,7 +26,7 @@ if ( !$projects_query->have_posts() ) {
             while ( $projects_query->have_posts() ) : $projects_query->the_post();
                 ?>
                 <div class="flex items-center gap-3 group">
-                    <a href="<?php the_permalink(); ?>" class="w-14 h-10 rounded overflow-hidden flex-shrink-0 bg-gray-50">
+                    <a href="<?php the_permalink(); ?>" class="w-14 h-10 rounded overflow-hidden flex-shrink-0 bg-gray-50" aria-label="<?php the_title_attribute(); ?>">
                         <?php 
                         if ( has_post_thumbnail() ) {
                             the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110' ) );
@@ -36,7 +36,7 @@ if ( !$projects_query->have_posts() ) {
                         ?>
                     </a>
                     <div class="min-w-0 flex-1">
-                        <a href="<?php the_permalink(); ?>" class="text-[11px] font-bold text-gray-800 hover:text-[#D90429] transition-colors line-clamp-2 leading-tight">
+                        <a href="<?php the_permalink(); ?>" class="text-[11px] font-bold text-gray-800 hover:text-[#13B5EA] transition-colors line-clamp-2 leading-tight">
                             <?php the_title(); ?>
                         </a>
                     </div>

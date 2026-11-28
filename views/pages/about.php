@@ -112,16 +112,16 @@ $this->renderHeader($header_type ?? 'default');
           </div>
           <div class="relative z-10 flex flex-wrap items-center justify-around gap-8 md:gap-12">
             <div class="h-10 w-32 flex items-center justify-center filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vingroup-logo.svg" alt="Vingroup" class="max-h-full max-w-full object-contain">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vingroup-logo.svg" alt="Vingroup" class="max-h-full max-w-full object-contain" width="128" height="40" loading="lazy" decoding="async">
             </div>
             <div class="h-10 w-28 flex items-center justify-center filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/viettel-logo.svg" alt="Viettel" class="max-h-full max-w-full object-contain">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/viettel-logo.svg" alt="Viettel" class="max-h-full max-w-full object-contain" width="112" height="40" loading="lazy" decoding="async">
             </div>
             <div class="h-10 w-32 flex items-center justify-center filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vietinbank-logo.png" alt="VietinBank" class="max-h-full max-w-full object-contain">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vietinbank-logo.png" alt="VietinBank" class="max-h-full max-w-full object-contain" width="128" height="40" loading="lazy" decoding="async">
             </div>
             <div class="h-10 w-20 flex items-center justify-center filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/fpt-logo.svg" alt="FPT" class="max-h-full max-w-full object-contain">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/fpt-logo.svg" alt="FPT" class="max-h-full max-w-full object-contain" width="80" height="40" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -177,19 +177,19 @@ $this->renderHeader($header_type ?? 'default');
             </div>
             <ul class="space-y-3 text-xs text-slate-300">
               <li class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0"></i>
+                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0" aria-hidden="true"></i>
                 <span>Module nhập khẩu chính ngạch 100% kèm CO, CQ</span>
               </li>
               <li class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0"></i>
+                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0" aria-hidden="true"></i>
                 <span>Cabinet nhôm đúc liền khối, sai số ghép nối &le; 0.1mm</span>
               </li>
               <li class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0"></i>
+                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0" aria-hidden="true"></i>
                 <span>Tần số quét chuẩn 3840Hz chống sọc khi ghi hình</span>
               </li>
               <li class="flex items-center gap-2">
-                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0"></i>
+                <i class="ph-bold ph-check-circle text-mofan-green text-base shrink-0" aria-hidden="true"></i>
                 <span>Bảo hành chính hãng tận nơi từ 24 - 36 tháng</span>
               </li>
             </ul>
@@ -220,7 +220,7 @@ $this->renderHeader($header_type ?? 'default');
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-5 relative group gsap-reveal" data-direction="right" data-delay="0.2">
             <div class="relative rounded-xl overflow-hidden border border-slate-200 aspect-[16/10] shadow-md bg-slate-900">
-              <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-indoor.webp'); ?>" alt="Màn hình LED lắp trong nhà" class="w-full h-full object-cover">
+              <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-indoor.webp'); ?>" alt="Màn hình LED lắp trong nhà" class="w-full h-full object-cover" width="600" height="375" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="lg:col-span-7 space-y-4 gsap-reveal pl-0 lg:pl-6" data-direction="left" data-delay="0.3">
@@ -230,8 +230,8 @@ $this->renderHeader($header_type ?? 'default');
               <?php _e('Giải pháp màn hình LED trong nhà của LED Mofan đem lại chất lượng hiển thị chân thực với dải màu rộng, độ tương phản cao và góc nhìn lên tới 160 độ. Thích hợp cho phòng họp hội đồng, phòng điều hành trung tâm, khán phòng tiệc cưới và showroom trưng bày sản phẩm.', 'ledmofan'); ?>
             </p>
             <div class="pt-2">
-              <a href="<?php echo esc_url(home_url('/man-hinh-led-trong-nha/')); ?>" class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-mofan-cyan hover:bg-mofan-cyanDark text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md">
-                <?php _e('Xem chi tiết giải pháp', 'ledmofan'); ?> <i class="ph-bold ph-caret-double-right"></i>
+              <a href="<?php echo esc_url(home_url('/man-hinh-led-trong-nha/')); ?>" class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-mofan-cyan hover:bg-[#259bb3] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
+                <?php _e('Xem chi tiết giải pháp', 'ledmofan'); ?> <i class="ph-bold ph-caret-double-right" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -246,14 +246,14 @@ $this->renderHeader($header_type ?? 'default');
               <?php _e('Hệ thống màn hình LED ngoài trời của Mofan đạt chuẩn kháng nước kháng bụi IP65/IP66, độ sáng lên tới 7,500 nits giúp nội dung hiển thị rõ ràng ngay cả dưới ánh nắng chói chang. Thiết kế cabinet nhôm đúc tản nhiệt tự nhiên, vận hành bền bỉ 24/7.', 'ledmofan'); ?>
             </p>
             <div class="pt-2">
-              <a href="<?php echo esc_url(home_url('/man-hinh-led-ngoai-troi/')); ?>" class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-mofan-green hover:bg-mofan-greenDark text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md">
-                <?php _e('Xem chi tiết giải pháp', 'ledmofan'); ?> <i class="ph-bold ph-caret-double-right"></i>
+              <a href="<?php echo esc_url(home_url('/man-hinh-led-ngoai-troi/')); ?>" class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-mofan-green hover:bg-[#7ab133] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-green focus-visible:ring-offset-2">
+                <?php _e('Xem chi tiết giải pháp', 'ledmofan'); ?> <i class="ph-bold ph-caret-double-right" aria-hidden="true"></i>
               </a>
             </div>
           </div>
           <div class="lg:col-span-5 relative group gsap-reveal order-1 lg:order-2" data-direction="left" data-delay="0.2">
             <div class="relative rounded-xl overflow-hidden border border-slate-200 aspect-[16/10] shadow-md bg-slate-900">
-              <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-outdoor.webp'); ?>" alt="Màn hình LED lắp ngoài trời" class="w-full h-full object-cover">
+              <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/services-outdoor.webp'); ?>" alt="Màn hình LED lắp ngoài trời" class="w-full h-full object-cover" width="600" height="375" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -275,12 +275,12 @@ $this->renderHeader($header_type ?? 'default');
             <?php _e('LED Mofan hỗ trợ khảo sát thực địa tận nơi và lên thiết kế bản vẽ kỹ thuật chi tiết hoàn toàn miễn phí. Đội ngũ kỹ sư sẽ tư vấn cấu hình tối ưu nhất cho không gian và ngân sách của bạn.', 'ledmofan'); ?>
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-mofan-cyan to-mofan-green hover:opacity-90 text-white font-extrabold text-xs uppercase px-8 py-4 rounded-full tracking-wider shadow-lg transition-all duration-300">
+            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-mofan-cyan to-mofan-green hover:opacity-90 text-white font-extrabold text-xs uppercase px-8 py-4 rounded-full tracking-wider shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
               <?php _e('Yêu cầu báo giá nhanh', 'ledmofan'); ?>
-              <i class="ph-bold ph-arrow-right text-[11px]"></i>
+              <i class="ph-bold ph-arrow-right text-[11px]" aria-hidden="true"></i>
             </a>
-            <a href="tel:0931056111" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/50 text-white font-bold text-xs uppercase px-8 py-4 rounded-full tracking-wider transition-all duration-300">
-              <i class="ph-fill ph-phone-call text-[13px] text-mofan-green"></i>
+            <a href="tel:0931056111" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/50 text-white font-bold text-xs uppercase px-8 py-4 rounded-full tracking-wider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-green focus-visible:ring-offset-2">
+              <i class="ph-fill ph-phone-call text-[13px] text-mofan-green" aria-hidden="true"></i>
               <span>Hotline: 0931.056.111</span>
             </a>
           </div>

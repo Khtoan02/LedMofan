@@ -184,12 +184,12 @@ $this->renderHeader($header_type ?? 'default');
             <?php _e('Hãy để LED Mofan trở thành đối tác tin cậy của quý khách hàng và cùng nhau xây dựng giải pháp hiển thị thành công, bền vững.', 'ledmofan'); ?>
           </p>
           <div class="flex flex-wrap items-center gap-4 pt-3">
-            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-gradient-to-r from-mofan-cyan to-mofan-green text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-md">
+            <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-gradient-to-r from-mofan-cyan to-mofan-green text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
               <?php _e('Liên hệ ngay', 'ledmofan'); ?>
-              <i class="ph-bold ph-arrow-right text-[10px]"></i>
+              <i class="ph-bold ph-arrow-right text-[10px]" aria-hidden="true"></i>
             </a>
-            <a href="tel:0931056111" class="inline-flex items-center gap-2 text-white font-bold text-xs uppercase hover:underline">
-              <i class="ph-fill ph-phone-call text-[13px] text-mofan-green"></i>
+            <a href="tel:0931056111" class="inline-flex items-center gap-2 text-white font-bold text-xs uppercase hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-green focus-visible:ring-offset-2 rounded-lg px-2 py-1">
+              <i class="ph-fill ph-phone-call text-[13px] text-mofan-green" aria-hidden="true"></i>
               <span>0931.056.111</span>
             </a>
           </div>

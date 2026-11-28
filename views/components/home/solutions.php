@@ -61,7 +61,7 @@
     }
     
     .sol-expanding-card.is-expanded .content-overlay {
-        background: linear-gradient(to top, rgba(179, 18, 23, 0.95) 0%, rgba(16, 19, 24, 0.75) 55%, transparent 100%);
+        background: linear-gradient(to top, rgba(11, 27, 51, 0.96) 0%, rgba(19, 181, 234, 0.65) 50%, transparent 100%);
     }
 
     .sol-expanding-card .card-inner-flex {
@@ -140,7 +140,7 @@
     }
 
     .sol-expanding-card:focus-visible {
-        outline: 2px solid #b31217;
+        outline: 2px solid #13B5EA;
         outline-offset: 3px;
     }
 
@@ -166,22 +166,22 @@
         
         <!-- ─── Synchronized Section Header ─── -->
         <div class="text-center max-w-4xl mx-auto mb-7 md:mb-9 fade-up">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 mb-3 shadow-sm">
-                <i class="ph-fill ph-sparkle text-[#b31217] text-sm"></i>
-                <span class="text-[#b31217] text-[11px] md:text-xs font-black uppercase tracking-[0.16em] whitespace-nowrap">Giải pháp màn hình LED</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 mb-3 shadow-sm">
+                <i class="ph-fill ph-sparkle text-mofan-green text-sm"></i>
+                <span class="text-mofan-green text-[11px] md:text-xs font-black uppercase tracking-[0.16em] whitespace-nowrap">Giải pháp màn hình LED</span>
             </div>
 
-            <h2 id="giai-phap-toan-dien" class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-[-0.035em] text-slate-800 leading-[1.04] mb-4">
-                Giải pháp hiển thị <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#b31217] to-[#e11d48]">cho mọi không gian</span>
+            <h2 id="giai-phap-toan-dien" class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-[-0.035em] text-slate-900 leading-[1.04] mb-4">
+                Giải pháp hiển thị <span class="text-mofan-green">cho mọi không gian</span>
             </h2>
 
             <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-3xl mx-auto">
-                Cung cấp các giải pháp màn hình LED tối ưu, đáp ứng đa dạng nhu cầu từ hội trường, phòng họp đến sân khấu, studio và nhiều không gian khác.
+                Cung cấp các giải pháp màn hình LED tối ưu <span class="text-red-500 font-bold">•</span> đáp ứng đa dạng nhu cầu từ hội trường, phòng họp đến sân khấu, studio và công trình hiện đại.
             </p>
 
             <div class="flex items-center justify-center mt-5">
-                <button type="button" onclick="openMofanledCalcModal()" class="inline-flex items-center justify-center gap-2.5 min-h-10 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#b31217] text-white text-xs md:text-sm font-bold transition-all duration-300 shadow-lg shadow-slate-900/10 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b31217] focus-visible:ring-offset-2">
-                    <i class="ph-bold ph-calculator text-[#fbbf24] text-base"></i>
+                <button type="button" onclick="openMofanledCalcModal()" class="inline-flex items-center justify-center gap-2.5 min-h-10 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#13B5EA] text-white text-xs md:text-sm font-bold transition-all duration-300 shadow-lg shadow-slate-900/10 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13B5EA] focus-visible:ring-offset-2">
+                    <i class="ph-bold ph-calculator text-[#13B5EA] text-base"></i>
                     <span>Công cụ Tính Pixel & Size</span>
                 </button>
             </div>
@@ -209,10 +209,10 @@
 <!-- ========================================== -->
 
 <!-- Solution Detail Modal -->
-<div id="solDetailModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+<div id="solDetailModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Chi tiết giải pháp LED Mofan">
     <div class="bg-[#141820] text-white rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl border border-white/15 relative max-h-[90vh] overflow-y-auto">
-        <button type="button" onclick="closeMofanledModal('solDetailModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white/70 hover:text-white hover:bg-white/20 flex items-center justify-center transition">
-            <i class="ph-bold ph-x text-base"></i>
+        <button type="button" onclick="closeMofanledModal('solDetailModal')" aria-label="Đóng chi tiết giải pháp" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white/70 hover:text-white hover:bg-white/20 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-[#13B5EA]">
+            <i class="ph-bold ph-x text-base" aria-hidden="true"></i>
         </button>
         <div id="solDetailModalContent">
             <!-- Rendered dynamically -->
@@ -221,18 +221,18 @@
 </div>
 
 <!-- LED Calculator Modal -->
-<div id="solCalcModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+<div id="solCalcModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="solCalcTitle">
     <div class="bg-[#141820] text-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-white/15 relative max-h-[90vh] overflow-y-auto">
-        <button type="button" onclick="closeMofanledModal('solCalcModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white/70 hover:text-white hover:bg-white/20 flex items-center justify-center transition">
-            <i class="ph-bold ph-x text-base"></i>
+        <button type="button" onclick="closeMofanledModal('solCalcModal')" aria-label="Đóng công cụ tính" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white/70 hover:text-white hover:bg-white/20 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-[#13B5EA]">
+            <i class="ph-bold ph-x text-base" aria-hidden="true"></i>
         </button>
 
         <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 rounded-xl bg-[#fbbf24]/20 text-[#fbbf24] border border-[#fbbf24]/30 flex items-center justify-center text-lg font-bold shrink-0">
-                <i class="ph-fill ph-calculator"></i>
+            <div class="w-10 h-10 rounded-xl bg-[#13B5EA]/20 text-[#13B5EA] border border-[#13B5EA]/30 flex items-center justify-center text-lg font-bold shrink-0">
+                <i class="ph-fill ph-calculator" aria-hidden="true"></i>
             </div>
             <div>
-                <h3 class="text-lg font-black text-white">Công Cụ Tính Pixel & Size Màn LED</h3>
+                <h3 id="solCalcTitle" class="text-lg font-black text-white">Công Cụ Tính Pixel & Size Màn LED</h3>
                 <p class="text-xs text-white/70">Xác định Pixel Pitch (P1.25, P2, P2.5...) & khoảng cách xem tối ưu</p>
             </div>
         </div>
@@ -240,40 +240,40 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-bold text-white/80 mb-1">Môi trường lắp đặt</label>
-                    <select id="solCalcEnv" onchange="runMofanledCalc()" class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#fbbf24]">
+                    <label for="solCalcEnv" class="block text-xs font-bold text-white/80 mb-1">Môi trường lắp đặt</label>
+                    <select id="solCalcEnv" onchange="runMofanledCalc()" class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#13B5EA]">
                         <option value="indoor" class="bg-[#141820] text-white">Trong nhà (Indoor)</option>
                         <option value="outdoor" class="bg-[#141820] text-white">Ngoài trời (Outdoor)</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-white/80 mb-1">Khoảng cách xem gần nhất (m)</label>
-                    <input type="number" id="solCalcDistance" value="3" min="1" max="50" step="0.5" oninput="runMofanledCalc()" class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#fbbf24]">
+                    <label for="solCalcDistance" class="block text-xs font-bold text-white/80 mb-1">Khoảng cách xem gần nhất (m)</label>
+                    <input type="number" id="solCalcDistance" value="3" min="1" max="50" step="0.5" oninput="runMofanledCalc()" class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#13B5EA]">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-white/80 mb-1">Chiều rộng ước tính (m)</label>
-                    <input type="number" id="solCalcWidth" value="4" min="1" max="30" step="0.5" oninput="runMofanledCalc()" class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#fbbf24]">
+                    <label for="solCalcWidth" class="block text-xs font-bold text-white/80 mb-1">Chiều rộng ước tính (m)</label>
+                    <input type="number" id="solCalcWidth" value="4" min="1" max="30" step="0.5" oninput="runMofanledCalc()" class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#13B5EA]">
                 </div>
             </div>
 
             <!-- Result Box -->
-            <div class="bg-white/5 rounded-2xl p-4 border border-[#fbbf24]/30 flex flex-col justify-between">
+            <div class="bg-white/5 rounded-2xl p-4 border border-[#13B5EA]/30 flex flex-col justify-between">
                 <div>
-                    <span class="text-[10px] font-extrabold text-[#fbbf24] uppercase tracking-wider">ĐỀ XUẤT KỸ THUẬT</span>
+                    <span class="text-[10px] font-extrabold text-[#13B5EA] uppercase tracking-wider">ĐỀ XUẤT KỸ THUẬT</span>
                     <div class="mt-2">
                         <p class="text-xs text-white/60">Pixel Pitch khuyên dùng:</p>
-                        <p id="solCalcResultPitch" class="text-2xl font-black text-[#fbbf24] my-1">LED P2.0</p>
+                        <p id="solCalcResultPitch" class="text-2xl font-black text-[#13B5EA] my-1">LED P2.0</p>
                     </div>
                     <div class="mt-3 space-y-1.5 text-xs text-white/80">
-                        <p class="flex items-center gap-1.5"><i class="ph-bold ph-check text-[#fbbf24]"></i>Kích thước: <span id="solCalcResultInch" class="font-bold text-white">180 inch</span></p>
-                        <p class="flex items-center gap-1.5"><i class="ph-bold ph-check text-[#fbbf24]"></i>Độ phân giải: <span id="solCalcResultRes" class="font-bold text-white">1920 x 1080 (Full HD)</span></p>
-                        <p class="flex items-center gap-1.5"><i class="ph-bold ph-check text-[#fbbf24]"></i>Khoảng cách xem: <span id="solCalcResultDist" class="font-bold text-white">2.5m - 12m</span></p>
+                        <p class="flex items-center gap-1.5"><i class="ph-bold ph-check text-[#13B5EA]" aria-hidden="true"></i>Kích thước: <span id="solCalcResultInch" class="font-bold text-white">180 inch</span></p>
+                        <p class="flex items-center gap-1.5"><i class="ph-bold ph-check text-[#13B5EA]" aria-hidden="true"></i>Độ phân giải: <span id="solCalcResultRes" class="font-bold text-white">1920 x 1080 (Full HD)</span></p>
+                        <p class="flex items-center gap-1.5"><i class="ph-bold ph-check text-[#13B5EA]" aria-hidden="true"></i>Khoảng cách xem: <span id="solCalcResultDist" class="font-bold text-white">2.5m - 12m</span></p>
                     </div>
                 </div>
-                <a href="tel:0986086714" class="mt-4 w-full py-2 bg-[#b31217] hover:bg-white text-white hover:text-black font-extrabold text-xs rounded-xl shadow-md transition text-center inline-block">
-                    Nhận tư vấn giải pháp này
+                <a href="tel:0931056111" class="mt-4 w-full py-2 bg-[#13B5EA] hover:bg-[#8DC63F] text-white hover:text-slate-900 font-extrabold text-xs rounded-xl shadow-md transition text-center inline-block focus:outline-none focus:ring-2 focus:ring-[#8DC63F]">
+                    Nhận tư vấn giải pháp này (0931.056.111)
                 </a>
             </div>
         </div>
@@ -514,7 +514,7 @@
             card.setAttribute('aria-label', `Xem chi tiết ${item.title}`);
 
             card.innerHTML = `
-                <img src="${item.image}" alt="${item.title}" class="card-bg-img" loading="lazy">
+                <img src="${item.image}" alt="${item.title}" class="card-bg-img" loading="lazy" width="600" height="380" decoding="async">
 
                 <!-- Vertical Title Preview for Collapsed State (Desktop) -->
                 <div class="card-collapsed-title hidden md:flex absolute inset-0 items-center justify-center pointer-events-none z-10 pb-10">
@@ -534,7 +534,7 @@
                                 <h3 class="font-black text-xs sm:text-base lg:text-lg text-white drop-shadow mb-0.5">${item.title}</h3>
                                 <p class="text-[11px] sm:text-xs text-white/85 leading-snug drop-shadow line-clamp-2">${item.description}</p>
                                 <div class="mt-1.5 flex items-center gap-1.5">
-                                    <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold text-[#fbbf24]">
+                                    <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold text-[#13B5EA]">
                                         <span>Xem giải pháp</span> <i class="ph-bold ph-arrow-right"></i>
                                     </span>
                                 </div>
@@ -567,17 +567,17 @@
         iconItems.forEach(item => {
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = 'bg-white border border-slate-200/90 hover:border-[#b31217]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2';
+            card.className = 'bg-white border border-slate-200/90 hover:border-[#13B5EA]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group rounded-2xl p-4 flex items-start gap-3.5 cursor-pointer h-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2';
             card.setAttribute('aria-label', `Xem chi tiết ${item.title}`);
             
             card.innerHTML = `
-                <div class="w-11 h-11 rounded-xl bg-rose-50 text-[#b31217] border border-rose-100 flex items-center justify-center text-lg shrink-0 group-hover:bg-[#b31217] group-hover:text-white transition-colors shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-cyan-50/80 text-mofan-cyan border border-cyan-100 flex items-center justify-center text-lg shrink-0 group-hover:bg-mofan-cyan group-hover:text-white transition-colors shadow-sm">
                     <i class="ph-fill ${item.badgeIcon}"></i>
                 </div>
                 <div class="flex flex-col flex-1 min-w-0">
                     <div class="flex items-start justify-between gap-2">
-                        <h3 class="font-black text-sm text-slate-900 leading-snug line-clamp-2 group-hover:text-[#b31217] transition-colors">${item.title}</h3>
-                        <i class="ph-bold ph-arrow-up-right text-slate-300 group-hover:text-[#b31217] transition-colors mt-0.5"></i>
+                        <h3 class="font-black text-sm text-slate-900 leading-snug line-clamp-2 group-hover:text-[#13B5EA] transition-colors">${item.title}</h3>
+                        <i class="ph-bold ph-arrow-up-right text-slate-300 group-hover:text-[#13B5EA] transition-colors mt-0.5"></i>
                     </div>
                     <p class="text-xs text-slate-500 leading-relaxed line-clamp-2 mt-1">${item.description}</p>
                 </div>
@@ -598,18 +598,18 @@
 
         content.innerHTML = `
             <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-[#fbbf24]/20 text-[#fbbf24] border border-[#fbbf24]/30 flex items-center justify-center text-lg shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-[#13B5EA]/20 text-[#13B5EA] border border-[#13B5EA]/30 flex items-center justify-center text-lg shrink-0">
                     <i class="ph-fill ${item.badgeIcon}"></i>
                 </div>
                 <div>
-                    <span class="text-[10px] font-extrabold text-[#fbbf24] uppercase tracking-wider">GIẢI PHÁP CHUYÊN SÂU LED MOFAN</span>
+                    <span class="text-[10px] font-extrabold text-[#13B5EA] uppercase tracking-wider">GIẢI PHÁP CHUYÊN SÂU LED MOFAN</span>
                     <h3 class="text-xl sm:text-2xl font-black text-white">${item.title}</h3>
                 </div>
             </div>
 
             ${item.type === 'image' ? `
                 <div class="h-48 sm:h-64 rounded-2xl overflow-hidden mb-5 relative border border-white/10">
-                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" width="700" height="350" loading="lazy" decoding="async">
                     <div class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-lg text-white text-xs">
                         <i class="ph-bold ph-camera mr-1"></i> Ảnh ứng dụng thực tế
                     </div>
@@ -623,7 +623,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     ${item.highlights.map(hl => `
                         <div class="bg-white/5 p-2.5 rounded-xl border border-white/10 text-xs text-white/90 flex items-start gap-2">
-                            <i class="ph-fill ph-check-circle text-[#fbbf24] mt-0.5 shrink-0"></i>
+                            <i class="ph-fill ph-check-circle text-[#13B5EA] mt-0.5 shrink-0"></i>
                             <span>${hl}</span>
                         </div>
                     `).join('')}
@@ -631,7 +631,7 @@
             </div>
 
             <div class="bg-white/5 rounded-2xl p-4 border border-white/10 mb-6">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#fbbf24] mb-3 flex items-center gap-1.5">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#13B5EA] mb-3 flex items-center gap-1.5">
                     <i class="ph-bold ph-sliders"></i>Thông số kỹ thuật đề xuất
                 </h4>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
@@ -645,7 +645,7 @@
             </div>
 
             <div class="flex items-center justify-end">
-                <a href="${item.url}" class="w-full sm:w-auto px-6 py-3 bg-[#b31217] hover:bg-white text-white hover:text-black text-center rounded-xl font-extrabold text-xs shadow-lg transition">
+                <a href="${item.url}" class="w-full sm:w-auto px-6 py-3 bg-[#13B5EA] hover:bg-white text-white hover:text-black text-center rounded-xl font-extrabold text-xs shadow-lg transition">
                     <i class="ph-bold ph-arrow-right mr-1"></i>Xem trang chi tiết giải pháp
                 </a>
             </div>

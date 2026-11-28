@@ -47,7 +47,7 @@ $this->renderHeader($header_type ?? 'default');
       <div class="lg:col-span-7 space-y-6">
         
         <h3 class="text-lg font-extrabold text-mofan-dark flex items-center gap-2 mb-4">
-          <i class="ph-fill ph-map-pin text-mofan-cyan text-xl"></i>
+          <i class="ph-fill ph-map-pin text-mofan-cyan text-xl" aria-hidden="true"></i>
           <?php _e('Hệ thống văn phòng & Chi nhánh', 'ledmofan'); ?>
         </h3>
 
@@ -59,15 +59,15 @@ $this->renderHeader($header_type ?? 'default');
           </div>
           <ul class="space-y-2 text-xs text-slate-600">
             <li class="flex items-start gap-2.5">
-              <i class="ph-fill ph-map-pin text-mofan-cyan mt-0.5 shrink-0 text-sm"></i>
+              <i class="ph-fill ph-map-pin text-mofan-cyan mt-0.5 shrink-0 text-sm" aria-hidden="true"></i>
               <span><?php _e('Số 40, Ngõ 14 Phố Mễ Trì Hạ, Phường Mễ Trì, Quận Nam Từ Liêm, TP. Hà Nội', 'ledmofan'); ?></span>
             </li>
             <li class="flex items-start gap-2.5">
-              <i class="ph-fill ph-phone-call text-mofan-cyan mt-0.5 shrink-0 text-sm"></i>
+              <i class="ph-fill ph-phone-call text-mofan-cyan mt-0.5 shrink-0 text-sm" aria-hidden="true"></i>
               <span>Hotline Báo giá: <a href="tel:0931056111" class="text-mofan-dark font-bold hover:text-mofan-cyan transition-colors">0931.056.111</a></span>
             </li>
             <li class="flex items-start gap-2.5">
-              <i class="ph-fill ph-envelope text-mofan-cyan mt-0.5 shrink-0 text-sm"></i>
+              <i class="ph-fill ph-envelope text-mofan-cyan mt-0.5 shrink-0 text-sm" aria-hidden="true"></i>
               <span>Email: <a href="mailto:contact@ledmofan.com" class="text-slate-700 hover:text-mofan-cyan transition-colors">contact@ledmofan.com</a></span>
             </li>
           </ul>
@@ -81,11 +81,11 @@ $this->renderHeader($header_type ?? 'default');
           </div>
           <ul class="space-y-2 text-xs text-slate-600">
             <li class="flex items-start gap-2.5">
-              <i class="ph-fill ph-map-pin text-mofan-green mt-0.5 shrink-0 text-sm"></i>
+              <i class="ph-fill ph-map-pin text-mofan-green mt-0.5 shrink-0 text-sm" aria-hidden="true"></i>
               <span><?php _e('Số 3/20 Đường số 3, Khu phố 3, Phường Hiệp Bình Phước, TP. Thủ Đức, TP. HCM', 'ledmofan'); ?></span>
             </li>
             <li class="flex items-start gap-2.5">
-              <i class="ph-fill ph-phone-call text-mofan-green mt-0.5 shrink-0 text-sm"></i>
+              <i class="ph-fill ph-phone-call text-mofan-green mt-0.5 shrink-0 text-sm" aria-hidden="true"></i>
               <span>Điện thoại: <a href="tel:02866728779" class="text-mofan-dark font-bold hover:text-mofan-green transition-colors">0286.672.8779</a> - Hotline: <a href="tel:0931056111" class="text-mofan-dark font-bold hover:text-mofan-green transition-colors">0931.056.111</a></span>
             </li>
           </ul>
@@ -94,7 +94,7 @@ $this->renderHeader($header_type ?? 'default');
         <!-- Online Support Box -->
         <div class="p-6 rounded-2xl bg-mofan-dark text-white border border-white/10 shadow-md">
           <div class="flex items-center gap-3 mb-2">
-            <i class="ph-fill ph-clock text-mofan-green text-xl"></i>
+            <i class="ph-fill ph-clock text-mofan-green text-xl" aria-hidden="true"></i>
             <h4 class="text-sm font-bold uppercase tracking-wider"><?php _e('Thời gian làm việc & Tiếp nhận dự án', 'ledmofan'); ?></h4>
           </div>
           <p class="text-xs text-slate-300 leading-relaxed font-light">
@@ -116,20 +116,20 @@ $this->renderHeader($header_type ?? 'default');
 
           <form action="#" method="POST" class="space-y-4">
             <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Họ và tên của bạn *', 'ledmofan'); ?></label>
-              <input type="text" required placeholder="<?php _e('Nguyễn Văn A', 'ledmofan'); ?>" 
-                     class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan transition-colors bg-slate-50/50">
+              <label for="contact_name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Họ và tên của bạn *', 'ledmofan'); ?></label>
+              <input type="text" id="contact_name" name="contact_name" autocomplete="name" required placeholder="<?php _e('Nguyễn Văn A', 'ledmofan'); ?>" 
+                     class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan focus:ring-1 focus:ring-mofan-cyan transition-colors bg-slate-50/50">
             </div>
 
             <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Số điện thoại / Zalo *', 'ledmofan'); ?></label>
-              <input type="text" required placeholder="<?php _e('Ví dụ: 0931056111', 'ledmofan'); ?>" 
-                     class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan transition-colors bg-slate-50/50">
+              <label for="contact_phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Số điện thoại / Zalo *', 'ledmofan'); ?></label>
+              <input type="tel" id="contact_phone" name="contact_phone" autocomplete="tel" required placeholder="<?php _e('Ví dụ: 0931056111', 'ledmofan'); ?>" 
+                     class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan focus:ring-1 focus:ring-mofan-cyan transition-colors bg-slate-50/50">
             </div>
 
             <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Nhu cầu lắp đặt', 'ledmofan'); ?></label>
-              <select class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan transition-colors bg-slate-50/50">
+              <label for="contact_demand" class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Nhu cầu lắp đặt', 'ledmofan'); ?></label>
+              <select id="contact_demand" name="contact_demand" class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan focus:ring-1 focus:ring-mofan-cyan transition-colors bg-slate-50/50">
                 <option value="indoor"><?php _e('Màn hình LED trong nhà (P0.9 - P3)', 'ledmofan'); ?></option>
                 <option value="outdoor"><?php _e('Màn hình LED ngoài trời (P2.5 - P10)', 'ledmofan'); ?></option>
                 <option value="meeting"><?php _e('Màn hình LED phòng họp / hội trường', 'ledmofan'); ?></option>
@@ -139,12 +139,12 @@ $this->renderHeader($header_type ?? 'default');
             </div>
 
             <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Kích thước dự kiến hoặc ghi chú', 'ledmofan'); ?></label>
-              <textarea rows="3" placeholder="<?php _e('Ví dụ: Cần lắp màn hình P2 kích thước 3m x 2m cho hội trường tại Hà Nội...', 'ledmofan'); ?>" 
-                        class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan transition-colors bg-slate-50/50"></textarea>
+              <label for="contact_message" class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?php _e('Kích thước dự kiến hoặc ghi chú', 'ledmofan'); ?></label>
+              <textarea id="contact_message" name="contact_message" rows="3" placeholder="<?php _e('Ví dụ: Cần lắp màn hình P2 kích thước 3m x 2m cho hội trường tại Hà Nội...', 'ledmofan'); ?>" 
+                        class="w-full text-xs px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-mofan-cyan focus:ring-1 focus:ring-mofan-cyan transition-colors bg-slate-50/50"></textarea>
             </div>
 
-            <button type="button" class="w-full py-4 rounded-xl bg-gradient-to-r from-mofan-cyan to-mofan-green hover:opacity-90 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all duration-300">
+            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-mofan-cyan to-mofan-green hover:opacity-90 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
               <?php _e('Gửi yêu cầu khảo sát & Báo giá', 'ledmofan'); ?>
             </button>
           </form>

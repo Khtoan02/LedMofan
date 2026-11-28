@@ -25,7 +25,7 @@ $latest_articles = $latest_articles ?? [];
 
   <!-- Ambient Light glows (Theme design system) -->
   <div
-    class="absolute top-20 left-10 w-[400px] h-[400px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none z-0">
+    class="absolute top-20 left-10 w-[400px] h-[400px] bg-mofan-cyan/5 rounded-full blur-[120px] pointer-events-none z-0">
   </div>
   <div
     class="absolute top-1/2 right-10 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none z-0">
@@ -153,7 +153,7 @@ $latest_articles = $latest_articles ?? [];
           <!-- CTAs -->
           <div class="flex flex-wrap items-center gap-3.5">
             <a href="<?php echo esc_url(ledmofan_managed_page_url('commitment')); ?>"
-              class="group relative px-6 py-3 bg-gradient-to-r from-[#FFD700] via-[#F5A623] to-[#D90429] text-[#2D0202] text-[11px] font-extrabold uppercase tracking-widest rounded-xl shadow-lg hover:shadow-red-500/30 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 border border-[#FFD700]/40">
+              class="group relative px-6 py-3 bg-gradient-to-r from-[#FFD700] via-[#F5A623] to-[#13B5EA] text-[#0F172A] text-[11px] font-extrabold uppercase tracking-widest rounded-xl shadow-lg hover:shadow-cyan-500/30 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 border border-[#FFD700]/40">
               <span
                 class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700"></span>
               <i class="ph-bold ph-file-text text-sm"></i>
@@ -177,15 +177,15 @@ $latest_articles = $latest_articles ?? [];
           <p class="text-sm font-bold text-slate-800">1000+ Tập đoàn & Doanh nghiệp đã hợp tác</p>
         </div>
         <div class="w-full md:w-auto flex flex-wrap items-center justify-center md:justify-end gap-6 md:gap-8">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/viettel-logo.svg" alt="Viettel"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/viettel-logo.svg" alt="Viettel" width="120" height="32" loading="lazy" decoding="async"
             class="h-6 md:h-8 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/samsung-logo.svg" alt="Samsung"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/samsung-logo.svg" alt="Samsung" width="120" height="24" loading="lazy" decoding="async"
             class="h-5 md:h-6 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vingroup-logo.svg" alt="Vingroup"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/vingroup-logo.svg" alt="Vingroup" width="120" height="32" loading="lazy" decoding="async"
             class="h-6 md:h-8 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/fpt-logo.svg" alt="FPT"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/fpt-logo.svg" alt="FPT" width="120" height="28" loading="lazy" decoding="async"
             class="h-5 md:h-7 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/evn-logo.svg" alt="EVN"
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/evn-logo.svg" alt="EVN" width="120" height="32" loading="lazy" decoding="async"
             class="h-6 md:h-8 object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
         </div>
       </div>
@@ -205,7 +205,7 @@ $latest_articles = $latest_articles ?? [];
         <?php if (!empty($navigation_categories)): ?>
           <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
             <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-              <i class="ph-bold ph-squares-four text-[#D90429]"></i>
+              <i class="ph-bold ph-squares-four text-[#13B5EA]"></i>
               <span><?php esc_html_e('Giải pháp liên quan', 'ledmofan'); ?></span>
             </h3>
             <div class="flex flex-col gap-2">
@@ -222,16 +222,16 @@ $latest_articles = $latest_articles ?? [];
 
         <!-- Widget 2: Hotline & Support commitments (Mofanled privileges - Premium Light Style) -->
         <div
-          class="bg-gradient-to-br from-white to-red-50/20 border border-gray-100 rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+          class="bg-gradient-to-br from-white to-cyan-50/20 border border-gray-100 rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden group">
           <div
             class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-[0.03] pointer-events-none transition-transform group-hover:scale-110 duration-500">
-            <i class="ph-fill ph-shield-check text-[120px] text-red-500"></i>
+            <i class="ph-fill ph-shield-check text-[120px] text-mofan-cyan"></i>
           </div>
 
           <h3
             class="text-sm font-extrabold pb-3 border-b border-gray-100 mb-4 flex items-center gap-2.5 text-gray-900 uppercase tracking-wide">
             <div
-              class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#D90429] to-red-600 flex items-center justify-center text-white shadow-md shadow-red-200">
+              class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#13B5EA] to-cyan-600 flex items-center justify-center text-white shadow-md shadow-cyan-200">
               <i class="ph-bold ph-crown text-xs"></i>
             </div>
             <span>Đặc quyền tại Mofanled</span>
@@ -249,7 +249,7 @@ $latest_articles = $latest_articles ?? [];
               </div>
             </li>
             <li class="flex items-start gap-3">
-              <div class="mt-0.5 w-6 h-6 rounded-md bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+              <div class="mt-0.5 w-6 h-6 rounded-md bg-cyan-50 text-mofan-cyan flex items-center justify-center shrink-0">
                 <i class="ph-bold ph-wrench text-sm"></i>
               </div>
               <div>
@@ -380,10 +380,11 @@ $latest_articles = $latest_articles ?? [];
               :class="expanded ? 'sticky bottom-6 z-[120] mt-8 pb-4 w-fit mx-auto' : 'text-center mt-4 border-t border-gray-100 pt-4'"
               class="transition-all duration-300">
               <button
+                type="button"
                 @click="if (expanded) { expanded = false; window.scrollTo({ top: $refs.content.getBoundingClientRect().top + window.scrollY - 180, behavior: 'smooth' }); } else { const currentScroll = window.scrollY; expanded = true; $nextTick(function() { window.scrollTo(0, currentScroll); }); }"
-                :class="expanded ? 'inline-flex items-center gap-2 bg-[#D90429] hover:bg-[#b90323] text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5' : 'inline-flex items-center gap-1 text-xs font-bold text-[#D90429] hover:text-red-700 transition-colors uppercase tracking-wider'">
+                :class="expanded ? 'inline-flex items-center gap-2 bg-[#13B5EA] hover:bg-[#0ea5e9] text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan' : 'inline-flex items-center gap-1 text-xs font-bold text-[#13B5EA] hover:text-mofan-cyan transition-colors uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan rounded-md'">
                 <span x-text="expanded ? 'Thu gọn nội dung' : 'Xem thêm chi tiết'"></span>
-                <i class="ph-bold" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
+                <i class="ph-bold" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'" aria-hidden="true"></i>
               </button>
             </div>
 
@@ -396,13 +397,16 @@ $latest_articles = $latest_articles ?? [];
               x-transition:leave-start="opacity-100" 
               x-transition:leave-end="opacity-0"
               x-cloak 
+              role="dialog"
+              aria-modal="true"
+              aria-label="<?php esc_attr_e('Xem ảnh phóng to', 'ledmofan'); ?>"
               class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-md p-4" 
               @click="lightboxOpen = false" 
               @keydown.escape.window="lightboxOpen = false">
               
               <!-- Close button -->
-              <button class="absolute top-6 right-6 text-white/80 hover:text-white text-3xl focus:outline-none transition-colors" @click="lightboxOpen = false">
-                <i class="ph-bold ph-x"></i>
+              <button type="button" aria-label="<?php esc_attr_e('Đóng ảnh phóng to', 'ledmofan'); ?>" class="absolute top-6 right-6 text-white/80 hover:text-white text-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan rounded-lg p-1 transition-colors" @click="lightboxOpen = false">
+                <i class="ph-bold ph-x" aria-hidden="true"></i>
               </button>
               
               <!-- Image container with scale transition -->
@@ -414,7 +418,7 @@ $latest_articles = $latest_articles ?? [];
                 x-transition:leave="transition ease-in duration-200 transform"
                 x-transition:leave-start="scale-100"
                 x-transition:leave-end="scale-95">
-                <img :src="lightboxImage" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain border border-white/10" @click.stop />
+                <img :src="lightboxImage" alt="<?php esc_attr_e('Hình ảnh sản phẩm chi tiết', 'ledmofan'); ?>" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain border border-white/10" @click.stop />
               </div>
             </div>
           </div>
@@ -436,11 +440,11 @@ $latest_articles = $latest_articles ?? [];
 
             <div class="space-y-4">
               <?php foreach ($faq['items'] as $index => $faqItem): ?>
-                <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/40 p-5 md:p-6 transition-all duration-300 open:border-[#D90429]/30 open:bg-white open:shadow-[0_15px_30px_rgba(217,4,41,0.03)]"
+                <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/40 p-5 md:p-6 transition-all duration-300 open:border-[#13B5EA]/30 open:bg-white open:shadow-[0_15px_30px_rgba(217,4,41,0.03)]"
                   <?php echo $index === 0 ? 'open' : ''; ?>>
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm md:text-base font-heading font-extrabold text-slate-800 transition-colors hover:text-[#D90429] group-open:text-[#D90429] [&_::-webkit-details-marker]:hidden focus:outline-none outline-none">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm md:text-base font-heading font-extrabold text-slate-800 transition-colors hover:text-[#13B5EA] group-open:text-[#13B5EA] [&_::-webkit-details-marker]:hidden focus:outline-none outline-none">
                     <span><?php echo esc_html($faqItem['question']); ?></span>
-                    <i class="ph-bold ph-caret-down text-slate-500 transition-transform duration-300 group-open:text-[#D90429] group-open:rotate-180 text-sm md:text-base"></i>
+                    <i class="ph-bold ph-caret-down text-slate-500 transition-transform duration-300 group-open:text-[#13B5EA] group-open:rotate-180 text-sm md:text-base"></i>
                   </summary>
                   <div class="border-t border-slate-100 mt-4 pt-4 text-sm leading-relaxed text-slate-600 prose prose-slate max-w-none">
                     <?php echo wp_kses_post($faqItem['answer']); ?>
@@ -459,12 +463,12 @@ $latest_articles = $latest_articles ?? [];
     <div class="mt-16 pt-12 border-t border-slate-200/60">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
         <div>
-          <span class="text-xs font-extrabold text-[#D90429] uppercase tracking-widest mb-1 block">Tin tức & Hướng
+          <span class="text-xs font-extrabold text-[#13B5EA] uppercase tracking-widest mb-1 block">Tin tức & Hướng
             dẫn</span>
           <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">Kiến thức chuyên sâu & dự án thực tế</h2>
         </div>
         <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts'))); ?>"
-          class="mt-4 md:mt-0 text-xs font-bold text-[#D90429] hover:text-red-700 uppercase tracking-wider flex items-center gap-1">
+          class="mt-4 md:mt-0 text-xs font-bold text-[#13B5EA] hover:text-mofan-cyan uppercase tracking-wider flex items-center gap-1">
           Xem tất cả bài viết <i class="ph-bold ph-caret-right"></i>
         </a>
       </div>
@@ -482,10 +486,10 @@ $latest_articles = $latest_articles ?? [];
             <a href="<?php echo esc_url($article['url']); ?>"
               class="group bg-white rounded-2xl border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_40px_rgba(0,0,0,0.08)] transition-all duration-500 p-3 flex flex-col justify-start">
               <div class="relative w-full aspect-[4/3] rounded-[14px] overflow-hidden mb-5">
-                <img src="<?php echo esc_url($thumbnail); ?>" alt="<?php echo esc_attr($article['title']); ?>"
+                <img src="<?php echo esc_url($thumbnail); ?>" alt="<?php echo esc_attr($article['title']); ?>" width="400" height="300" loading="lazy" decoding="async"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                 <div
-                  class="absolute top-3 left-3 bg-[#D90429] text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-widest shadow-sm z-10">
+                  class="absolute top-3 left-3 bg-[#13B5EA] text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-widest shadow-sm z-10">
                   <?php echo esc_html($badge); ?>
                 </div>
               </div>
@@ -493,7 +497,7 @@ $latest_articles = $latest_articles ?? [];
                 <span
                   class="text-[10px] text-slate-400 font-mono font-medium block mb-2 uppercase tracking-wider"><?php echo esc_html($article['date']); ?></span>
                 <h3
-                  class="text-[15px] md:text-base font-extrabold text-slate-800 line-clamp-2 leading-snug group-hover:text-[#D90429] transition-colors">
+                  class="text-[15px] md:text-base font-extrabold text-slate-800 line-clamp-2 leading-snug group-hover:text-[#13B5EA] transition-colors">
                   <?php echo esc_html($article['title']); ?>
                 </h3>
               </div>
@@ -506,21 +510,20 @@ $latest_articles = $latest_articles ?? [];
     </div>
 
     <!-- SECTION 6: CALL TO ACTION - CTA (Chốt Sale) -->
-    <div class="mt-16 rounded-3xl relative overflow-hidden text-white border border-[#F5A623]/30 shadow-2xl"
-      style="background: linear-gradient(135deg, #4A0404 0%, #0A0000 100%);">
+    <div class="mt-16 rounded-3xl relative overflow-hidden text-white border border-mofan-cyan/30 shadow-2xl bg-gradient-to-br from-mofan-navy via-slate-900 to-mofan-dark">
       <div
         class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none">
       </div>
       <div
-        class="absolute -right-20 -bottom-20 w-80 h-80 bg-[#D90429]/10 rounded-full blur-[100px] pointer-events-none">
+        class="absolute -right-20 -bottom-20 w-80 h-80 bg-[#13B5EA]/10 rounded-full blur-[100px] pointer-events-none">
       </div>
 
       <div class="relative z-10 px-8 py-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
         <div class="max-w-xl text-center md:text-left">
-          <span class="text-xs font-extrabold text-yellow-300 uppercase tracking-[0.2em] mb-2 block">Tư vấn kỹ thuật
+          <span class="text-xs font-extrabold text-cyan-300 uppercase tracking-[0.2em] mb-2 block">Tư vấn kỹ thuật
             miễn phí</span>
           <h2
-            class="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-yellow-200">
+            class="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-cyan-200">
             Cần lên bản vẽ 3D và báo giá chi tiết?
           </h2>
           <p class="text-sm text-slate-300 font-light leading-relaxed">

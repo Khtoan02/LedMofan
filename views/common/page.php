@@ -28,7 +28,7 @@ $this->renderHeader($header_type ?? 'default');
     <!-- Featured Header Image -->
     <?php if (!empty($page['thumbnail'])): ?>
       <div class="w-full h-64 md:h-[400px] rounded-2xl overflow-hidden border border-slate-200/80 mb-10">
-        <img src="<?php echo esc_url($page['thumbnail']); ?>" alt="<?php echo esc_attr($page['title']); ?>" class="w-full h-full object-cover">
+        <img src="<?php echo esc_url($page['thumbnail']); ?>" alt="<?php echo esc_attr($page['title']); ?>" width="896" height="400" loading="eager" decoding="async" class="w-full h-full object-cover">
       </div>
     <?php endif; ?>
 

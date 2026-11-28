@@ -37,18 +37,17 @@
 
     --mofan-dark: #111B24;
     --mofan-dark-deep: #0B1219;
-    --mofan-cyan: #2DAFC9;
-    --mofan-cyan-light: #38C0DB;
-    --mofan-cyan-dark: #1B7C91;
-    --mofan-green: #8CCA40;
+    --mofan-cyan: #13B5EA;
+    --mofan-cyan-light: #42D0F5;
+    --mofan-cyan-dark: #0C8BA8;
+    --mofan-green: #8DC63F;
     --mofan-green-soft: #F0F9E8;
-    --mofan-red: #C93345;
     --mofan-surface: #F6F8F7;
     --mofan-ink: #0F1720;
     --mofan-muted: #64748B;
-    --mofan-gradient-shell: linear-gradient(135deg, #162430 0%, #111B24 55%, #0B1219 100%);
-    --mofan-gradient-panel: linear-gradient(135deg, #1A2936 0%, #111B24 100%);
-    --mofan-gradient-line: linear-gradient(90deg, #2DAFC9 0%, #8CCA40 100%);
+    --mofan-gradient-shell: #FFFFFF;
+    --mofan-gradient-panel: linear-gradient(135deg, #0E294A 0%, #0A192F 100%);
+    --mofan-gradient-line: linear-gradient(90deg, #13B5EA 0%, #8DC63F 100%);
   }
 
   body {
@@ -126,7 +125,7 @@
 
 @layer utilities {
   .text-gradient-red {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-accent-rose to-accent-orange;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-accent-green to-accent-orange;
   }
   .bg-grid-pattern {
     background-size: 40px 40px;
@@ -147,7 +146,7 @@
     scrollbar-width: none;
   }
   .mofan-brand-shell {
-    background: var(--mofan-gradient-shell);
+    background: #FFFFFF;
   }
   .mofan-brand-panel {
     background:
@@ -308,7 +307,7 @@
   color: rgba(148,163,184,0.7); pointer-events: none;
   transition: color 0.2s;
 }
-.hdr-search form:focus-within .hdr-search-icon { color: #fbbf24; }
+.hdr-search form:focus-within .hdr-search-icon { color: #13B5EA; }
 
 /* ─── HOTLINE blocks ────────────────────────────────────────────── */
 .hdr-hotline {
@@ -344,8 +343,8 @@
   transition: color 0.2s;
 }
 .hdr-hotline-cskh .hdr-hotline-number  { color: #fff; }
-.hdr-hotline-sales .hdr-hotline-number { color: #fbbf24; }
-.hdr-hotline-cskh:hover .hdr-hotline-number  { color: #fbbf24; }
+.hdr-hotline-sales .hdr-hotline-number { color: #13B5EA; }
+.hdr-hotline-cskh:hover .hdr-hotline-number  { color: #13B5EA; }
 .hdr-hotline-sales:hover .hdr-hotline-number { color: #fff; }
 
 /* Ping ring for hotline */
@@ -453,13 +452,13 @@
 .hdr-item:hover > .hdr-link,
 .hdr-link:hover,
 .hdr-link:focus-visible {
-  color: #fbbf24;
+  color: #13B5EA;
   border-bottom-color: #f59e0b;
   background: rgba(255,255,255,0.04);
 }
 .hdr-item:hover > .hdr-link .hdr-chev {
   transform: rotate(180deg);
-  color: #fbbf24;
+  color: #13B5EA;
 }
 
 /* ─── LED MOFAN DYNAMIC MEGA MENU & DROPDOWNS ────────────────────────────── */
@@ -548,7 +547,7 @@
   width: 16px;
   height: 16px;
 }
-.mofan-dropdown-icon.is-red, .mofan-mega-heading-icon.is-red { color: #b31217; background: #fff1f2; }
+.mofan-dropdown-icon.is-red, .mofan-mega-heading-icon.is-red { color: #13B5EA; background: #fff1f2; }
 .mofan-dropdown-icon.is-gold, .mofan-mega-heading-icon.is-gold { color: #d97706; background: #fffbeb; }
 .mofan-dropdown-icon.is-slate, .mofan-mega-heading-icon.is-slate { color: #475569; background: #f1f5f9; }
 .mofan-dropdown-label {
@@ -614,7 +613,7 @@
   height: 14px;
   flex: 0 0 auto;
   opacity: 0;
-  color: #b31217;
+  color: #13B5EA;
   transform: translateX(-5px);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
@@ -633,7 +632,7 @@
   line-height: 1;
   letter-spacing: .04em;
 }
-.mofan-mega-badge.is-red { color: #b31217; background: #fee2e2; }
+.mofan-mega-badge.is-red { color: #13B5EA; background: #fee2e2; }
 .mofan-mega-badge.is-gold { color: #b45309; background: #fef3c7; }
 
 .mofan-mega-visual {
@@ -679,7 +678,7 @@
   margin-bottom: 10px;
   padding: 5px 8px;
   color: #fff;
-  background: #b31217;
+  background: #13B5EA;
   border-radius: 5px;
   font-size: 9px;
   font-weight: 750;
@@ -699,7 +698,7 @@
   align-items: center;
   gap: 7px;
   margin-top: 10px;
-  color: #fbbf24;
+  color: #13B5EA;
   font-size: 12px;
   font-weight: 600;
 }
@@ -798,7 +797,7 @@
   font-size: 9px; font-weight: 900;
   text-transform: uppercase; letter-spacing: 0.09em;
   padding: 3px 10px; border-radius: 20px;
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  background: linear-gradient(90deg, #f59e0b, #13B5EA);
   color: var(--mofan-ink);
   box-shadow: 0 2px 8px rgba(251,191,36,0.5);
   margin-bottom: 12px;
@@ -815,7 +814,7 @@
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 11px; font-weight: 800;
   text-transform: uppercase; letter-spacing: 0.05em;
-  color: #fbbf24;
+  color: #13B5EA;
   transition: gap 0.15s;
 }
 .mega-highlight:hover .mega-highlight-cta { gap: 8px; }
@@ -830,7 +829,7 @@
   text-decoration: none;
   transition: all 0.18s ease;
 }
-.mega-chip:hover { border-color: #fbbf24; color: #b45309; background: #fef3c7; }
+.mega-chip:hover { border-color: #13B5EA; color: #b45309; background: #fef3c7; }
 
 /* ─── SIMPLE DROPDOWN (Tin Tức) ─────────────────────────────────── */
 .simple-dd {
@@ -1021,7 +1020,7 @@
   @apply w-16 text-center border-none text-base font-bold text-slate-800 bg-transparent py-2.5 focus:ring-0;
 }
 .single-product-container button.single_add_to_cart_button {
-  @apply inline-flex items-center justify-center px-8 py-3 bg-accent-cyan text-white text-base font-bold uppercase rounded-lg hover:bg-red-700 transition-all shadow-md float-left h-[46px];
+  @apply inline-flex items-center justify-center px-8 py-3 bg-accent-cyan text-white text-base font-bold uppercase rounded-lg hover:bg-mofan-cyan transition-all shadow-md float-left h-[46px];
 }
 
 /* LED Mofan Single Product Custom Refinements */
@@ -1102,7 +1101,7 @@
     position: relative;
     border: 1px solid transparent;
     background:
-        linear-gradient(145deg, #a8031d 0%, #d90429 50%, #700110 100%) padding-box,
+        linear-gradient(145deg, #a8031d 0%, #13B5EA 50%, #700110 100%) padding-box,
         linear-gradient(120deg, #b8811f 0%, #ffe9a8 20%, #ffffff 35%, #ffb23e 50%, #ffd700 70%, #b8811f 100%) border-box;
     box-shadow: 0 16px 40px -8px rgba(217, 4, 41, 0.4), 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 0 25px rgba(255, 200, 100, 0.12);
     transition: box-shadow 0.3s ease, transform 0.3s ease;
@@ -1255,7 +1254,7 @@
 .sp-showcase-nav:hover {
     background: #fff;
     box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    color: #D90429;
+    color: #13B5EA;
     transform: translateY(-50%) scale(1.08);
 }
 .sp-showcase-prev { left: 12px; }
@@ -1306,7 +1305,7 @@
     transform: translateY(-2px);
 }
 .sp-thumb-active {
-    border-color: #D90429 !important;
+    border-color: #13B5EA !important;
     box-shadow: 0 3px 12px rgba(217, 4, 41, 0.25) !important;
     transform: translateY(-2px);
 }

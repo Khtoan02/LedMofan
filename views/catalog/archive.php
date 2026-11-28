@@ -23,7 +23,7 @@ $featured_projects = $featured_projects ?? [];
 
   <!-- Ambient Light glows (Theme design system) -->
   <div
-    class="absolute top-20 left-10 w-[400px] h-[400px] bg-red-600/5 rounded-full blur-[120px] pointer-events-none z-0">
+    class="absolute top-20 left-10 w-[400px] h-[400px] bg-mofan-cyan/5 rounded-full blur-[120px] pointer-events-none z-0">
   </div>
   <div
     class="absolute top-1/2 right-10 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none z-0">
@@ -85,15 +85,15 @@ $featured_projects = $featured_projects ?? [];
     <?php if (!empty($navigation_categories)): ?>
         <div class="mb-8">
           <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-            <i class="ph-bold ph-squares-four text-[#D90429]"></i>
+            <i class="ph-bold ph-squares-four text-[#13B5EA]"></i>
             <span>Danh mục nổi bật</span>
           </h3>
           <div class="flex items-center gap-3 overflow-x-auto pb-3 scrollbar-thin scrollbar-thumb-slate-200">
             <?php foreach ($navigation_categories as $category): ?>
                 <a href="<?php echo esc_url($category['url']); ?>"
-                  class="flex-shrink-0 flex items-center gap-3 px-4 py-2.5 rounded-2xl border bg-white text-slate-700 border-slate-100 hover:border-slate-300 hover:shadow-md transition-all duration-200 shadow-sm">
+                  class="flex-shrink-0 flex items-center gap-3 px-4 py-2.5 rounded-2xl border bg-white text-slate-700 border-slate-100 hover:border-slate-300 hover:shadow-md transition-all duration-200 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan">
                   <img src="<?php echo esc_url($category['image']); ?>" alt="<?php echo esc_attr($category['name']); ?>"
-                    class="w-8 h-8 rounded-lg object-cover bg-slate-50" />
+                    class="w-8 h-8 rounded-lg object-cover bg-slate-50" width="32" height="32" loading="lazy" decoding="async" />
                   <span class="text-xs md:text-sm font-bold tracking-tight"><?php echo esc_html($category['name']); ?></span>
                 </a>
             <?php endforeach; ?>
@@ -152,11 +152,12 @@ $featured_projects = $featured_projects ?? [];
               <div x-show="showButton"
                 :class="expanded ? 'sticky bottom-6 z-[120] mt-8 pb-4 w-fit mx-auto' : 'text-center mt-4 border-t border-gray-100 pt-4'"
                 class="transition-all duration-300">
-                <button
+                <button type="button"
+                  aria-label="Thu gọn hoặc xem thêm nội dung"
                   @click="if (expanded) { expanded = false; window.scrollTo({ top: $refs.content.getBoundingClientRect().top + window.scrollY - 180, behavior: 'smooth' }); } else { const currentScroll = window.scrollY; expanded = true; $nextTick(function() { window.scrollTo(0, currentScroll); }); }"
-                  :class="expanded ? 'inline-flex items-center gap-2 bg-[#D90429] hover:bg-[#b90323] text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5' : 'inline-flex items-center gap-1 text-xs font-bold text-[#D90429] hover:text-red-700 transition-colors uppercase tracking-wider'">
+                  :class="expanded ? 'inline-flex items-center gap-2 bg-[#13B5EA] hover:bg-[#259bb3] text-white font-extrabold px-6 py-3 rounded-full shadow-2xl text-[10.5px] uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5' : 'inline-flex items-center gap-1 text-xs font-bold text-[#13B5EA] hover:text-mofan-cyan transition-colors uppercase tracking-wider'">
                   <span x-text="expanded ? 'Thu gọn nội dung' : 'Xem thêm chi tiết'"></span>
-                  <i class="ph-bold" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'"></i>
+                  <i class="ph-bold" :class="expanded ? 'ph-caret-up' : 'ph-caret-down'" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -171,7 +172,7 @@ $featured_projects = $featured_projects ?? [];
         <?php if (!empty($navigation_categories)): ?>
             <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
               <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-                <i class="ph-bold ph-tree-structure text-[#D90429]"></i>
+                <i class="ph-bold ph-tree-structure text-[#13B5EA]"></i>
                 <span>Danh mục sản phẩm</span>
               </h3>
               <div class="flex flex-col gap-2">
@@ -188,25 +189,25 @@ $featured_projects = $featured_projects ?? [];
 
         <!-- Widget 2: Hotline & Support commitments (Mofanled privileges - Premium Light Style) -->
         <div
-          class="bg-gradient-to-br from-white to-red-50/20 border border-gray-100 rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+          class="bg-gradient-to-br from-white to-cyan-50/20 border border-gray-100 rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative overflow-hidden group">
           <div
             class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-[0.03] pointer-events-none transition-transform group-hover:scale-110 duration-500">
-            <i class="ph-fill ph-shield-check text-[120px] text-red-500"></i>
+            <i class="ph-fill ph-shield-check text-[120px] text-mofan-cyan"></i>
           </div>
 
           <h3
             class="text-sm font-extrabold pb-3 border-b border-gray-100 mb-4 flex items-center gap-2.5 text-gray-900 uppercase tracking-wide">
             <div
-              class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#D90429] to-red-600 flex items-center justify-center text-white shadow-md shadow-red-200">
-              <i class="ph-bold ph-crown text-xs"></i>
+              class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#13B5EA] to-cyan-600 flex items-center justify-center text-white shadow-md shadow-cyan-200">
+              <i class="ph-bold ph-crown text-xs" aria-hidden="true"></i>
             </div>
-            <span>Đặc quyền tại Mofanled</span>
+            <span>Đặc quyền tại LED Mofan</span>
           </h3>
           <ul class="space-y-4 text-xs text-gray-600 font-medium relative z-10">
             <li class="flex items-start gap-3">
               <div
                 class="mt-0.5 w-6 h-6 rounded-md bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0">
-                <i class="ph-bold ph-shield-check text-sm"></i>
+                <i class="ph-bold ph-shield-check text-sm" aria-hidden="true"></i>
               </div>
               <div>
                 <span class="font-bold text-gray-900 block mb-0.5">Cam kết chính hãng</span>
@@ -215,8 +216,8 @@ $featured_projects = $featured_projects ?? [];
               </div>
             </li>
             <li class="flex items-start gap-3">
-              <div class="mt-0.5 w-6 h-6 rounded-md bg-red-50 text-red-500 flex items-center justify-center shrink-0">
-                <i class="ph-bold ph-wrench text-sm"></i>
+              <div class="mt-0.5 w-6 h-6 rounded-md bg-cyan-50 text-mofan-cyan flex items-center justify-center shrink-0">
+                <i class="ph-bold ph-wrench text-sm" aria-hidden="true"></i>
               </div>
               <div>
                 <span class="font-bold text-gray-900 block mb-0.5">Bảo hành 24-36 tháng</span>
@@ -226,7 +227,7 @@ $featured_projects = $featured_projects ?? [];
             </li>
             <li class="flex items-start gap-3">
               <div class="mt-0.5 w-6 h-6 rounded-md bg-blue-50 text-blue-500 flex items-center justify-center shrink-0">
-                <i class="ph-bold ph-truck text-sm"></i>
+                <i class="ph-bold ph-truck text-sm" aria-hidden="true"></i>
               </div>
               <div>
                 <span class="font-bold text-gray-900 block mb-0.5">Thi công nhanh chóng</span>
@@ -244,8 +245,9 @@ $featured_projects = $featured_projects ?? [];
                 class="text-sm font-extrabold text-mofan-cyan hover:text-mofan-dark transition-colors">0931.056.111</a>
             </div>
             <a href="tel:0931056111"
-              class="w-10 h-10 rounded-xl bg-mofan-cyan flex items-center justify-center text-mofan-dark hover:bg-[#259bb3] hover:shadow-lg hover:shadow-mofan-cyan/30 hover:-translate-y-0.5 transition-all">
-              <i class="ph-bold ph-phone-call text-lg animate-pulse"></i>
+              aria-label="Gọi hotline LED Mofan 0931.056.111"
+              class="w-10 h-10 rounded-xl bg-mofan-cyan flex items-center justify-center text-mofan-dark hover:bg-[#259bb3] hover:shadow-lg hover:shadow-mofan-cyan/30 hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan">
+              <i class="ph-bold ph-phone-call text-lg animate-pulse" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -253,7 +255,7 @@ $featured_projects = $featured_projects ?? [];
         <!-- Widget 3: Dự án tiêu biểu mới -->
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
           <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-            <i class="ph-bold ph-monitor text-[#D90429]"></i>
+            <i class="ph-bold ph-monitor text-[#13B5EA]" aria-hidden="true"></i>
             Dự án mới thi công
           </h3>
           <div class="space-y-4">
@@ -263,13 +265,14 @@ $featured_projects = $featured_projects ?? [];
                 ?>
                     <div class="flex items-center gap-3 group">
                       <a href="<?php echo esc_url($project['url']); ?>"
+                        aria-label="<?php echo esc_attr($project['title']); ?>"
                         class="w-14 h-10 rounded overflow-hidden flex-shrink-0 bg-gray-50">
-                        <?php if ($project['thumbnail']): ?><img src="<?php echo esc_url($project['thumbnail']); ?>" alt=""
-                              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"><?php endif; ?>
+                        <?php if ($project['thumbnail']): ?><img src="<?php echo esc_url($project['thumbnail']); ?>" alt="<?php echo esc_attr($project['title']); ?>"
+                              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" width="56" height="40" loading="lazy" decoding="async"><?php endif; ?>
                       </a>
                       <div class="min-w-0 flex-1">
                         <a href="<?php echo esc_url($project['url']); ?>"
-                          class="text-[11px] font-bold text-gray-800 hover:text-[#D90429] transition-colors line-clamp-2 leading-tight">
+                          class="text-[11px] font-bold text-gray-800 hover:text-[#13B5EA] transition-colors line-clamp-2 leading-tight">
                           <?php echo esc_html($project['title']); ?>
                         </a>
                       </div>

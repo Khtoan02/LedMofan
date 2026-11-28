@@ -1,9 +1,9 @@
     <script<?php echo wp_is_mobile() ? ' type="text/plain" data-ledmofan-deferred-script' : ''; ?>>
     (function() {
-        var COLOR_MAIN  = '#d32f2f';
-        var COLOR_ALT   = '#dfb931';
-        var COLOR_PULSE = '#ffb300';
-        var COLOR_DOT   = '#C4941A';
+        var COLOR_MAIN  = '#13B5EA';
+        var COLOR_ALT   = '#8DC63F';
+        var COLOR_PULSE = '#42D0F5';
+        var COLOR_DOT   = '#13B5EA';
         var GRID        = 40;
         var PART_COUNT  = 50;
         var PART_SPEED  = 0.22;
@@ -171,7 +171,7 @@
                         if (distSq < LINK_DIST*LINK_DIST) {
                             var al = (1 - Math.sqrt(distSq)/LINK_DIST) * 0.10;
                             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-                            ctx.strokeStyle = 'rgba(204,0,0,'+al+')';
+                            ctx.strokeStyle = 'rgba(19,181,234,'+al+')';
                             ctx.lineWidth = 0.6; ctx.stroke();
                         }
                     }

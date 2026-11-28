@@ -29,14 +29,14 @@ $this->renderHeader($header_type ?? 'default');
     <!-- Action Buttons -->
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm mx-auto">
       <a href="<?php echo esc_url(home_url('/')); ?>"
-         class="w-full sm:w-auto flex-1 bg-mofan-cyan hover:bg-[#259bb3] text-mofan-dark font-extrabold px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 text-xs uppercase tracking-wider shadow-md hover:-translate-y-0.5 whitespace-nowrap">
-        <i class="ph-bold ph-house text-base"></i>
+         class="w-full sm:w-auto flex-1 bg-mofan-cyan hover:bg-[#259bb3] text-mofan-dark font-extrabold px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 text-xs uppercase tracking-wider shadow-md hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
+        <i class="ph-bold ph-house text-base" aria-hidden="true"></i>
         <span>Quay về trang chủ</span>
       </a>
 
       <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>"
-         class="w-full sm:w-auto flex-1 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 text-xs uppercase tracking-wider hover:-translate-y-0.5 whitespace-nowrap shadow-sm">
-        <i class="ph-bold ph-headset text-base text-mofan-cyan"></i>
+         class="w-full sm:w-auto flex-1 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold px-6 py-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 text-xs uppercase tracking-wider hover:-translate-y-0.5 whitespace-nowrap shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan focus-visible:ring-offset-2">
+        <i class="ph-bold ph-headset text-base text-mofan-cyan" aria-hidden="true"></i>
         <span>Liên hệ hỗ trợ</span>
       </a>
     </div>

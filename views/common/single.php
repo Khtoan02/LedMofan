@@ -51,7 +51,7 @@ $this->renderHeader($header_type ?? 'default');
         <!-- Featured Image -->
         <?php if (!empty($post['thumbnail'])): ?>
           <div class="w-full h-64 md:h-[380px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm group">
-            <img src="<?php echo esc_url($post['thumbnail']); ?>" alt="<?php echo esc_attr($post['title']); ?>" class="w-full h-full object-cover group-hover:scale-101 transition-transform duration-500">
+            <img src="<?php echo esc_url($post['thumbnail']); ?>" alt="<?php echo esc_attr($post['title']); ?>" class="w-full h-full object-cover group-hover:scale-101 transition-transform duration-500" width="800" height="380" fetchpriority="high" decoding="async">
           </div>
         <?php endif; ?>
 
@@ -195,7 +195,7 @@ $this->renderHeader($header_type ?? 'default');
               <div class="mt-12 pt-8 border-t border-slate-100 space-y-5">
                 <div class="flex flex-col gap-1 mb-5">
                   <h3 class="text-sm font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                    <i class="ph-bold ph-question text-[#D90429] text-base"></i>
+                    <i class="ph-bold ph-question text-[#13B5EA] text-base"></i>
                     <span><?php echo esc_html(!empty($faq['title']) ? $faq['title'] : __('Câu hỏi thường gặp', 'ledmofan')); ?></span>
                   </h3>
                   <?php if (!empty($faq['intro'])): ?>
@@ -205,12 +205,12 @@ $this->renderHeader($header_type ?? 'default');
                 
                 <div class="space-y-4">
                   <?php foreach ($faq['items'] as $index => $faqItem): ?>
-                    <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/20 px-6 py-5 transition-all duration-300 hover:border-slate-300 hover:bg-slate-50/50 open:border-[#D90429]/30 open:bg-white open:shadow-[0_12px_30px_rgba(217,4,41,0.04)]"
+                    <details class="group rounded-2xl border border-slate-200/80 bg-slate-50/20 px-6 py-5 transition-all duration-300 hover:border-slate-300 hover:bg-slate-50/50 open:border-[#13B5EA]/30 open:bg-white open:shadow-[0_12px_30px_rgba(217,4,41,0.04)]"
                       <?php echo $index === 0 ? 'open' : ''; ?>>
-                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xs sm:text-[13px] font-extrabold text-slate-800 transition-colors hover:text-[#D90429] group-open:text-[#D90429] [&_::-webkit-details-marker]:hidden focus:outline-none outline-none">
+                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-xs sm:text-[13px] font-extrabold text-slate-800 transition-colors hover:text-[#13B5EA] group-open:text-[#13B5EA] [&_::-webkit-details-marker]:hidden focus:outline-none outline-none">
                         <span><?php echo esc_html($faqItem['question']); ?></span>
-                        <span class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center transition-all duration-300 group-hover:border-slate-300 group-open:bg-red-50 group-open:border-red-200/60 shrink-0 shadow-sm">
-                          <i class="ph-bold ph-caret-down text-slate-400 transition-transform duration-300 group-open:text-[#D90429] group-open:rotate-180 text-xs"></i>
+                        <span class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center transition-all duration-300 group-hover:border-slate-300 group-open:bg-cyan-50 group-open:border-cyan-200/60 shrink-0 shadow-sm">
+                          <i class="ph-bold ph-caret-down text-slate-400 transition-transform duration-300 group-open:text-[#13B5EA] group-open:rotate-180 text-xs"></i>
                         </span>
                       </summary>
                       <div class="border-t border-slate-100 mt-4 pt-4 text-xs leading-relaxed text-slate-650 prose prose-slate max-w-none">
@@ -296,7 +296,7 @@ $this->renderHeader($header_type ?? 'default');
                     :class="h.level === 'h3' ? 'pl-4' : ''">
                   <!-- Timeline Node Dot -->
                   <span class="absolute -left-[17px] top-[7px] w-2 h-2 rounded-full border-2 border-white transition-all duration-300"
-                        :class="activeId === h.id ? 'bg-[#D90429] scale-125 shadow-md shadow-red-200 z-10' : 'bg-slate-300'"></span>
+                        :class="activeId === h.id ? 'bg-[#13B5EA] scale-125 shadow-md shadow-cyan-200 z-10' : 'bg-slate-300'"></span>
                   
                   <a :href="'#' + h.id" 
                      @click.prevent="
@@ -305,8 +305,8 @@ $this->renderHeader($header_type ?? 'default');
                          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: 'smooth' });
                        }
                      "
-                     class="block hover:text-[#D90429] transition-colors leading-relaxed"
-                     :class="activeId === h.id ? 'text-[#D90429] font-black text-[11.5px]' : (h.level === 'h2' ? 'text-slate-800 font-bold text-[11px]' : 'text-slate-500 font-medium text-[10.5px]')">
+                     class="block hover:text-[#13B5EA] transition-colors leading-relaxed"
+                     :class="activeId === h.id ? 'text-[#13B5EA] font-black text-[11.5px]' : (h.level === 'h2' ? 'text-slate-800 font-bold text-[11px]' : 'text-slate-500 font-medium text-[10.5px]')">
                     <span x-text="h.text" class="line-clamp-2"></span>
                   </a>
                 </li>

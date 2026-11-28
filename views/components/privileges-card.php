@@ -47,7 +47,7 @@ $class         = $args['class'] ?? '';
     <!-- Header -->
     <div class="flex items-center gap-3.5 mb-4 relative z-10">
         <div class="w-11 h-11 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-mofan-cyan/15 border border-mofan-cyan/30 text-mofan-cyan shadow-sm shrink-0">
-            <i class="ph-bold ph-certificate text-2xl text-mofan-cyan"></i>
+            <i class="ph-bold ph-certificate text-2xl text-mofan-cyan" aria-hidden="true"></i>
         </div>
         <div>
             <h3 class="font-heading font-black text-lg md:text-xl tracking-wider uppercase text-white"><?php echo esc_html($title); ?></h3>
@@ -71,7 +71,7 @@ $class         = $args['class'] ?? '';
             <ul class="space-y-2.5">
                 <?php foreach ($commitments as $item): ?>
                     <li class="flex items-start gap-2.5 text-slate-200 hover:text-white transition-colors">
-                        <i class="ph-bold ph-check-circle text-mofan-green text-base mt-0.5 flex-shrink-0"></i>
+                        <i class="ph-bold ph-check-circle text-mofan-green text-base mt-0.5 flex-shrink-0" aria-hidden="true"></i>
                         <span class="text-sm leading-snug font-medium"><?php echo esc_html($item); ?></span>
                     </li>
                 <?php endforeach; ?>
@@ -89,7 +89,7 @@ $class         = $args['class'] ?? '';
             <ul class="space-y-2.5">
                 <?php foreach ($perks as $item): ?>
                     <li class="flex items-start gap-2.5 text-slate-200 hover:text-white transition-colors">
-                        <i class="ph-bold ph-shield-check text-mofan-cyan text-base mt-0.5 flex-shrink-0"></i>
+                        <i class="ph-bold ph-shield-check text-mofan-cyan text-base mt-0.5 flex-shrink-0" aria-hidden="true"></i>
                         <span class="text-sm leading-snug font-medium"><?php echo esc_html($item); ?></span>
                     </li>
                 <?php endforeach; ?>
@@ -103,7 +103,7 @@ $class         = $args['class'] ?? '';
     <div class="mt-5 pt-4 border-t border-white/10 relative z-10">
         <?php if (!empty($package_title)): ?>
         <h4 class="text-xs lg:text-sm font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-2">
-            <i class="ph-bold ph-package text-mofan-cyan text-base"></i>
+            <i class="ph-bold ph-package text-mofan-cyan text-base" aria-hidden="true"></i>
             <span><?php echo esc_html($package_title); ?></span>
         </h4>
         <?php endif; ?>

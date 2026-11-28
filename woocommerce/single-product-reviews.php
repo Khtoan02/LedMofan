@@ -88,7 +88,7 @@ foreach($comments as $comment) {
                     <div class="w-full bg-slate-50/60 border border-slate-200/80 rounded-2xl p-5 shadow-xs">
                         <div class="border-b border-slate-200/60 pb-3 mb-4">
                             <h3 class="text-xs md:text-sm font-bold text-slate-900 flex items-center gap-2">
-                                <i class="ph-bold ph-pencil-line text-[#D90429]"></i>
+                                <i class="ph-bold ph-pencil-line text-mofan-cyan" aria-hidden="true"></i>
                                 <span>Viết đánh giá của bạn</span>
                             </h3>
                         </div>
@@ -109,12 +109,13 @@ foreach($comments as $comment) {
                                     <div class="flex items-center gap-1">
                                         <template x-for="i in 5">
                                             <button type="button" 
+                                                    :aria-label="'Chọn ' + i + ' sao'"
                                                     @click="rating = i" 
                                                     @mouseenter="hoverRating = i" 
                                                     @mouseleave="hoverRating = 0"
-                                                    class="p-0.5 focus:outline-none transition-transform hover:scale-110">
+                                                    class="p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-mofan-cyan rounded-md transition-transform hover:scale-110">
                                                 <i class="ph-fill ph-star text-2xl transition-colors duration-150"
-                                                   :class="(hoverRating ? i <= hoverRating : i <= rating) ? 'text-amber-500' : 'text-slate-200'"></i>
+                                                   :class="(hoverRating ? i <= hoverRating : i <= rating) ? 'text-amber-500' : 'text-slate-200'" aria-hidden="true"></i>
                                             </button>
                                         </template>
                                     </div>
@@ -127,15 +128,15 @@ foreach($comments as $comment) {
                                 <!-- Author -->
                                 <div class="space-y-1">
                                     <label for="author" class="block text-xs font-bold text-slate-700">Họ và tên <?php echo $name_email_required ? '<span class="text-red-500">*</span>' : ''; ?></label>
-                                    <input id="author" name="author" type="text" value="<?php echo esc_attr($commenter['comment_author']); ?>" <?php echo $name_email_required ? 'required' : ''; ?>
-                                           class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#D90429] focus:ring-2 focus:ring-red-100 transition-all placeholder-slate-400" placeholder="Nguyễn Văn A" />
+                                    <input id="author" name="author" type="text" autocomplete="name" value="<?php echo esc_attr($commenter['comment_author']); ?>" <?php echo $name_email_required ? 'required' : ''; ?>
+                                           class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-mofan-cyan focus:ring-2 focus:ring-cyan-100 transition-all placeholder-slate-400" placeholder="Nguyễn Văn A" />
                                 </div>
                                 
                                 <!-- Email -->
                                 <div class="space-y-1">
                                     <label for="email" class="block text-xs font-bold text-slate-700">Địa chỉ email <?php echo $name_email_required ? '<span class="text-red-500">*</span>' : ''; ?></label>
-                                    <input id="email" name="email" type="email" value="<?php echo esc_attr($commenter['comment_author_email']); ?>" <?php echo $name_email_required ? 'required' : ''; ?>
-                                           class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#D90429] focus:ring-2 focus:ring-red-100 transition-all placeholder-slate-400" placeholder="name@example.com" />
+                                    <input id="email" name="email" type="email" autocomplete="email" value="<?php echo esc_attr($commenter['comment_author_email']); ?>" <?php echo $name_email_required ? 'required' : ''; ?>
+                                           class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-mofan-cyan focus:ring-2 focus:ring-cyan-100 transition-all placeholder-slate-400" placeholder="name@example.com" />
                                 </div>
                             </div>
 
@@ -143,13 +144,13 @@ foreach($comments as $comment) {
                             <div class="space-y-1">
                                 <label for="comment" class="block text-xs font-bold text-slate-700">Nội dung đánh giá <span class="text-red-500">*</span></label>
                                 <textarea id="comment" name="comment" rows="4" required
-                                          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#D90429] focus:ring-2 focus:ring-red-100 transition-all placeholder-slate-400" placeholder="Chia sẻ trải nghiệm thực tế của bạn về sản phẩm này..."></textarea>
+                                          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-mofan-cyan focus:ring-2 focus:ring-cyan-100 transition-all placeholder-slate-400" placeholder="Chia sẻ trải nghiệm thực tế của bạn về sản phẩm này..."></textarea>
                             </div>
 
                             <!-- Submit -->
                             <div class="pt-1">
                                 <button type="submit" name="submit" id="submit" 
-                                        class="w-full inline-flex items-center justify-center px-5 py-2.5 bg-[#D90429] hover:bg-[#b90323] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                                        class="w-full inline-flex items-center justify-center px-5 py-2.5 bg-mofan-cyan hover:bg-[#259bb3] text-mofan-dark font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md hover:-translate-y-0.5 transition-all duration-200">
                                     Gửi đánh giá
                                 </button>
                             </div>
@@ -218,16 +219,16 @@ foreach($comments as $comment) {
                 <!-- Filter Tabs for quick desktop view -->
                 <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-100 pb-3">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1.5">Lọc theo:</span>
-                    <button @click="selectedStar = null" 
-                            class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all"
-                            :class="selectedStar === null ? 'bg-[#D90429] text-white border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'">
+                    <button type="button" @click="selectedStar = null" 
+                            class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all"
+                            :class="selectedStar === null ? 'bg-mofan-cyan text-mofan-dark border-transparent shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'">
                         Tất cả (<?php echo esc_html($count); ?>)
                     </button>
                     <template x-for="star in [5, 4, 3, 2, 1]">
-                        <button @click="selectStarFilter(star)" 
-                                class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all flex items-center gap-1"
-                                :class="selectedStar === star ? 'bg-[#D90429] text-white border-transparent' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'">
-                            <span x-text="star"></span> <i class="ph-fill ph-star text-[10px]" :class="selectedStar === star ? 'text-white' : 'text-amber-500'"></i>
+                        <button type="button" @click="selectStarFilter(star)" 
+                                class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all flex items-center gap-1"
+                                :class="selectedStar === star ? 'bg-mofan-cyan text-mofan-dark border-transparent shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'">
+                            <span x-text="star"></span> <i class="ph-fill ph-star text-[10px]" :class="selectedStar === star ? 'text-mofan-dark' : 'text-amber-500'" aria-hidden="true"></i>
                         </button>
                     </template>
                 </div>
@@ -248,7 +249,7 @@ foreach($comments as $comment) {
                             <li class="py-3.5 flex items-start gap-3.5">
                                 <div class="flex-shrink-0">
                                     <template x-if="review.avatar">
-                                        <img :src="review.avatar" class="w-10 h-10 rounded-full border border-slate-100 shadow-xs object-cover" />
+                                        <img :src="review.avatar" alt="Avatar" width="40" height="40" class="w-10 h-10 rounded-full border border-slate-100 shadow-xs object-cover" />
                                     </template>
                                     <template x-if="!review.avatar">
                                         <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 font-bold text-base uppercase" x-text="review.author.charAt(0)"></div>
@@ -276,10 +277,10 @@ foreach($comments as $comment) {
 
                     <!-- "Show More Reviews" Button -->
                     <div x-show="filteredReviews.length > limit" class="text-center mt-4 pt-3 border-t border-slate-100">
-                        <button @click="limit += 5" 
-                                class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#D90429] hover:text-red-700 transition-colors uppercase tracking-wider">
+                        <button type="button" @click="limit += 5" 
+                                class="inline-flex items-center gap-1.5 text-[11px] font-bold text-mofan-cyan hover:text-cyan-700 transition-colors uppercase tracking-wider">
                             <span>Xem thêm đánh giá</span>
-                            <i class="ph-bold ph-caret-down"></i>
+                            <i class="ph-bold ph-caret-down" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
