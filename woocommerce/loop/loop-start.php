@@ -13,6 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $columns = wc_get_loop_prop( 'columns' );
-$grid_class = 'grid-cols-2 lg:grid-cols-3'; // Default to 3 columns max
+$grid_class = 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 sm:gap-x-5 gap-y-10';
 ?>
-<div class="grid <?php echo esc_attr( $grid_class ); ?> gap-5 xl:gap-6 products columns-<?php echo esc_attr( $columns ); ?>">
+<div class="grid <?php echo esc_attr( $grid_class ); ?> products columns-<?php echo esc_attr( $columns ); ?>">

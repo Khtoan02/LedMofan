@@ -1,16 +1,3 @@
-const base = require('./tailwind.config.js');
-
-module.exports = {
-  ...base,
-  content: [
-    './app/Support/header-menu.php',
-    './app/Config/header-menu.php',
-    './views/pages/home.php',
-    './views/components/headers/header-default.php',
-    './views/components/headers/mega/*.php',
-    './views/components/footers/footer-default.php',
-    './views/components/home/*.php',
-    './views/components/product-card.php',
-    './src/js/app.js',
-  ],
-};
+// Homepage build: same tokens and content as the main build, so shared helpers
+// (app/Support/ui.php, components) can never lose their classes on the homepage.
+module.exports = require('./tailwind.config.js');

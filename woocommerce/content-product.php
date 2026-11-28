@@ -24,19 +24,16 @@ $category_name = ( ! empty( $terms ) && ! is_wp_error( $terms ) ) ? $terms[0]->n
 // Instantiate controller to render the component
 $controller = new \LedMofan\Theme\Controllers\ProductController();
 ?>
-<div <?php wc_product_class( 'h-full', $product ); ?>>
+<div <?php wc_product_class('h-full list-none', $product); ?>>
     <?php
+    // Only real data: pitch comes from product meta or the title, never a default.
     $controller->renderComponent('product-card', [
-        'title'        => get_the_title(),
-        'description'  => $product->get_short_description() ?: get_the_excerpt(),
-        'permalink'    => get_permalink(),
-        'thumbnail'    => get_the_post_thumbnail_url(get_the_ID(), 'large') ?: '',
-        'price'        => $product->get_price_html() ?: __('Liên hệ', 'ledmofan'),
-        'category'     => $category_name,
-        'pitch'        => get_post_meta(get_the_ID(), '_led_pitch', true) ?: (get_post_meta(get_the_ID(), '_product_pitch', true) ?: 'P2.5'),
-        'brightness'   => get_post_meta(get_the_ID(), '_led_brightness', true) ?: (get_post_meta(get_the_ID(), '_product_brightness', true) ?: '1000 nits'),
-        'refresh_rate' => get_post_meta(get_the_ID(), '_led_refresh', true) ?: (get_post_meta(get_the_ID(), '_product_refresh', true) ?: '3840Hz'),
-        'variant'      => 'light'
+        'title'     => get_the_title(),
+        'permalink' => get_permalink(),
+        'image_id'  => (int) $product->get_image_id(),
+        'category'  => $category_name,
+        'post_id'   => $product->get_id(),
+        'sizes'     => '(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 300px',
     ]);
     ?>
 </div>

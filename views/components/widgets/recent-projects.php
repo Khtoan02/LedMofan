@@ -1,52 +1,32 @@
 <?php
 /**
- * Reusable Sidebar Widget: Recent Featured Projects
+ * Sidebar widget: recent projects (only LED Mofan project categories).
  */
-$projects_query = new WP_Query( array(
-    'post_type'      => 'post',
-    'posts_per_page' => 3,
-    'category_name'  => 'du-an-tieu-bieu-moi',
-) );
-if ( !$projects_query->have_posts() ) {
-    $projects_query = new WP_Query( array(
-        'post_type'      => 'post',
-        'posts_per_page' => 3,
-        'category_name'  => 'projects,du-an,hang-muc-da-thi-cong',
-    ) );
+
+defined('ABSPATH') || exit;
+
+$projects_query = new WP_Query([
+    'post_type'           => 'post',
+    'posts_per_page'      => 3,
+    'category_name'       => 'du-an-tieu-bieu-moi,projects,du-an,hang-muc-da-thi-cong,du-an-trong-nha,du-an-ngoai-troi',
+    'ignore_sticky_posts' => true,
+    'no_found_rows'       => true,
+]);
+
+if (!$projects_query->have_posts()) {
+    return;
 }
 ?>
-<div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-    <h3 class="text-sm font-bold text-gray-900 pb-3 border-b border-gray-100 mb-4 flex items-center gap-2">
-        <i class="ph-bold ph-monitor text-[#13B5EA]" aria-hidden="true"></i>
-        Dự án mới thi công
-    </h3>
-    <div class="space-y-4">
-        <?php
-        if ( $projects_query->have_posts() ) :
-            while ( $projects_query->have_posts() ) : $projects_query->the_post();
-                ?>
-                <div class="flex items-center gap-3 group">
-                    <a href="<?php the_permalink(); ?>" class="w-14 h-10 rounded overflow-hidden flex-shrink-0 bg-gray-50" aria-label="<?php the_title_attribute(); ?>">
-                        <?php 
-                        if ( has_post_thumbnail() ) {
-                            the_post_thumbnail( 'thumbnail', array( 'class' => 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-110' ) );
-                        } else {
-                            echo '<div class="w-full h-full bg-slate-50 flex items-center justify-center"><i class="ph-bold ph-image text-slate-350 text-sm"></i></div>';
-                        }
-                        ?>
-                    </a>
-                    <div class="min-w-0 flex-1">
-                        <a href="<?php the_permalink(); ?>" class="text-[11px] font-bold text-gray-800 hover:text-[#13B5EA] transition-colors line-clamp-2 leading-tight">
-                            <?php the_title(); ?>
-                        </a>
-                    </div>
-                </div>
-                <?php
-            endwhile;
-            wp_reset_postdata();
-        else :
-            echo '<p class="text-xs text-gray-400">Không có dự án mới.</p>';
-        endif;
-        ?>
-    </div>
+<div class="ui-card p-6">
+  <h3 class="text-[15px] font-semibold text-ui-ink mb-4"><?php esc_html_e('Dự án mới thi công', 'ledmofan'); ?></h3>
+  <ul class="grid gap-4">
+    <?php while ($projects_query->have_posts()): $projects_query->the_post(); ?>
+      <li>
+        <a href="<?php the_permalink(); ?>" class="group ui-zoom flex items-center gap-3">
+          <span class="ui-media w-16 h-16 rounded-2xl shrink-0"><?php if (has_post_thumbnail()) the_post_thumbnail('thumbnail', ['loading' => 'lazy', 'alt' => '']); ?></span>
+          <span class="text-[14px] font-medium leading-snug text-ui-ink line-clamp-2 group-hover:text-brand-600 transition-colors"><?php the_title(); ?></span>
+        </a>
+      </li>
+    <?php endwhile; wp_reset_postdata(); ?>
+  </ul>
 </div>

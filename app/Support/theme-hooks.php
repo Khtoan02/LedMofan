@@ -235,6 +235,23 @@ add_action('template_redirect', 'ledmofan_front_page_start_image_dimension_buffe
 
 remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
 
+/**
+ * The shop page only lists LED Mofan products (the database is shared with
+ * other brands). Category archives are already scoped by their own term.
+ */
+add_action('pre_get_posts', function ($query) {
+    if (is_admin() || !$query->is_main_query() || !function_exists('is_shop') || !$query->is_post_type_archive('product')) {
+        return;
+    }
+    $ids = \LedMofan\Theme\Repositories\CatalogRepository::rootTermIds();
+    if (!$ids) {
+        return;
+    }
+    $tax_query = (array) $query->get('tax_query');
+    $tax_query[] = ['taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => $ids, 'include_children' => true];
+    $query->set('tax_query', $tax_query);
+});
+
 // Disable WooCommerce default CSS to avoid conflicts with TailwindCSS
 add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 

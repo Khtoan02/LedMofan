@@ -8,10 +8,26 @@ use WP_Term;
  * Read-only catalog queries shared by shop and product-category pages.
  */
 class CatalogRepository {
+    /**
+     * The WordPress install is shared with other brands, so the catalog only
+     * ever shows these LED Mofan root categories (and their children).
+     */
+    const ROOT_SLUGS = ['man-hinh-led', 'man-hinh-ghep', 'he-thong-am-thanh', 'he-thong-anh-sang'];
+
+    /** Post categories that belong to LED Mofan. */
+    const ARTICLE_SLUGS = 'tin-tuc,tin-tuc-su-kien,su-kien,blog-man-hinh-led,blog-am-thanh,kien-thuc-ky-thuat,huong-dan-ky-thuat,blog,news';
+
     public function topLevelCategories() {
         return $this->normalizeTerms(get_terms([
-            'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => false,
+            'taxonomy' => 'product_cat', 'slug' => self::ROOT_SLUGS, 'hide_empty' => true,
+            'orderby' => 'include',
         ]));
+    }
+
+    /** Term IDs of the Mofan roots, used to scope the shop query. */
+    public static function rootTermIds() {
+        $ids = get_terms(['taxonomy' => 'product_cat', 'slug' => self::ROOT_SLUGS, 'fields' => 'ids', 'hide_empty' => false]);
+        return is_wp_error($ids) ? [] : array_map('intval', $ids);
     }
 
     public function categoryNavigation($term) {
@@ -64,15 +80,11 @@ class CatalogRepository {
     public function latestArticles($limit = 4) {
         $limit = max(1, absint($limit));
 
-        $items = $this->posts([
+        // No fallback to "any post": other brands' articles live in the same database.
+        return $this->posts([
             'post_type' => 'post', 'posts_per_page' => $limit,
-            'category_name' => 'blog,tin-tuc,news', 'post_status' => 'publish',
+            'category_name' => self::ARTICLE_SLUGS, 'post_status' => 'publish',
             'ignore_sticky_posts' => true,
-        ], 'large');
-
-        return $items ?: $this->posts([
-            'post_type' => 'post', 'posts_per_page' => $limit,
-            'post_status' => 'publish', 'ignore_sticky_posts' => true,
         ], 'large');
     }
 
