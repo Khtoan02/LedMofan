@@ -232,21 +232,25 @@ function ledmofan_ui_pagination($query = null) {
 
 /** Real project card (data from app/Config/brand.php). */
 function ledmofan_ui_project_card(array $project, $sizes = '(max-width: 640px) 82vw, (max-width: 1024px) 46vw, 410px', $eager = false) {
-    $url = ledmofan_url_for_slug($project['slug'] ?? '');
+    $url = !empty($project['url']) ? $project['url'] : ledmofan_url_for_slug($project['slug'] ?? '');
     $small = str_replace('.webp', '-640.webp', $project['image']);
     ?>
     <a href="<?php echo esc_url($url); ?>" class="group ui-zoom block">
       <div class="ui-media aspect-[16/11] rounded-[22px]">
         <img src="<?php echo esc_url($project['image']); ?>" srcset="<?php echo esc_url($small); ?> 640w, <?php echo esc_url($project['image']); ?> 1600w"
              sizes="<?php echo esc_attr($sizes); ?>" alt="<?php echo esc_attr(sprintf(__('Màn hình LED %1$s tại %2$s', 'ledmofan'), $project['spec'], $project['title'])); ?>" loading="<?php echo $eager ? 'eager' : 'lazy'; ?>" decoding="async">
-        <span class="ui-chip absolute top-3 left-3 !h-7 !bg-white/90 backdrop-blur"><?php echo esc_html($project['spec']); ?></span>
+        <?php if (!empty($project['spec'])): ?><span class="ui-chip absolute top-3 left-3 !h-7 !bg-white/90 backdrop-blur"><?php echo esc_html($project['spec']); ?></span><?php endif; ?>
       </div>
       <div class="mt-4 px-1">
         <h3 class="text-[16.5px] font-medium leading-snug text-ui-ink group-hover:text-brand-600 transition-colors duration-200"><?php echo esc_html($project['title']); ?></h3>
-        <p class="mt-1 flex items-center gap-2 text-[13.5px] text-ui-muted">
-          <span class="inline-flex items-center gap-1"><i class="ph ph-map-pin" aria-hidden="true"></i><?php echo esc_html($project['place']); ?></span>
-          <span aria-hidden="true">·</span><span><?php echo esc_html($project['size']); ?></span>
-        </p>
+        <?php $meta = array_filter([(string) ($project['place'] ?? ''), (string) ($project['size'] ?? '')]); ?>
+        <?php if ($meta): ?>
+          <p class="mt-1 flex flex-wrap items-center gap-x-2 text-[13.5px] text-ui-muted">
+            <?php if (!empty($project['place'])): ?><span class="inline-flex items-center gap-1"><i class="ph ph-map-pin" aria-hidden="true"></i><?php echo esc_html($project['place']); ?></span><?php endif; ?>
+            <?php if (count($meta) > 1): ?><span aria-hidden="true">·</span><?php endif; ?>
+            <?php if (!empty($project['size'])): ?><span><?php echo esc_html($project['size']); ?></span><?php endif; ?>
+          </p>
+        <?php endif; ?>
       </div>
     </a>
     <?php
