@@ -25,6 +25,7 @@ $desktop_keys = [
     'about'     => __('Giới thiệu', 'ledmofan'),
     'led'       => __('Màn hình LED', 'ledmofan'),
     'videowall' => __('Màn hình ghép', 'ledmofan'),
+    'led_trang_tri' => __('LED toà nhà', 'ledmofan'),
     'solutions' => __('Giải pháp', 'ledmofan'),
     'audio'     => __('Âm thanh', 'ledmofan'),
     'projects'  => __('Dự án', 'ledmofan'),
