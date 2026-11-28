@@ -14,6 +14,7 @@ require_once __DIR__ . '/Support/theme-upgrades.php';
 require_once __DIR__ . '/Support/managed-pages.php';
 require_once __DIR__ . '/Support/header-menu.php';
 require_once __DIR__ . '/Support/ui.php';
+require_once __DIR__ . '/Support/contact-form.php';
 require_once __DIR__ . '/Support/seo.php';
 require_once __DIR__ . '/Support/security-headers.php';
 require_once __DIR__ . '/Support/page-cache.php';

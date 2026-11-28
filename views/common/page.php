@@ -1,54 +1,33 @@
 <?php
 /**
- * Common Static Page Template View
+ * Generic page — light UI.
  *
- * @var array  $page
- * @var string $header_type
- * @var string $footer_type
+ * @var array $page {id,title,content,thumbnail}
  */
 
-// Render header
+defined('ABSPATH') || exit;
+
 $this->renderHeader($header_type ?? 'default');
+$wide = !empty($wide);
 ?>
+<main id="primary" class="overflow-x-clip">
+  <?php ledmofan_ui_page_hero([
+      'title'  => esc_html($page['title'] ?? ''),
+      'crumbs' => [[$page['title'] ?? '', null]],
+      'image'  => $wide ? ($page['thumbnail'] ?? '') : '',
+      'compact' => true,
+  ]); ?>
 
-<main class="relative bg-[#FAFAFA] pt-28 md:pt-64 pb-20 min-h-[70vh] overflow-hidden">
-  
-  <!-- Subtle back lights -->
-  <div class="absolute top-[20%] left-[-10%] w-[350px] h-[350px] rounded-full bg-accent-cyan/5 blur-[100px] pointer-events-none"></div>
-
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    
-    <!-- Breadcrumbs / Top Indicator -->
-    <div class="mb-4 text-xs font-semibold text-slate-450 uppercase tracking-widest flex items-center gap-2">
-      <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-accent-cyan transition-colors"><?php _e('Trang chủ', 'ledmofan'); ?></a>
-      <span>/</span>
-      <span class="text-slate-600"><?php echo esc_html($page['title']); ?></span>
-    </div>
-
-    <!-- Featured Header Image -->
-    <?php if (!empty($page['thumbnail'])): ?>
-      <div class="w-full h-64 md:h-[400px] rounded-2xl overflow-hidden border border-slate-200/80 mb-10">
-        <img src="<?php echo esc_url($page['thumbnail']); ?>" alt="<?php echo esc_attr($page['title']); ?>" width="896" height="400" loading="eager" decoding="async" class="w-full h-full object-cover">
+  <section class="pb-[var(--ui-section)] pt-6">
+    <div class="ui-container">
+      <?php if (!$wide && !empty($page['thumbnail'])): ?>
+        <div class="ui-media rounded-[24px] sm:rounded-4xl aspect-[16/8] mb-12" data-reveal="scale"><img src="<?php echo esc_url($page['thumbnail']); ?>" alt="" fetchpriority="high"></div>
+      <?php endif; ?>
+      <div class="<?php echo $wide ? 'ui-prose max-w-none' : 'ui-card p-6 sm:p-12 ui-prose max-w-[880px] mx-auto'; ?>">
+        <?php echo apply_filters('the_content', $page['content'] ?? ''); ?>
+        <?php wp_link_pages(); ?>
       </div>
-    <?php endif; ?>
-
-    <!-- Title -->
-    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 mb-8 tracking-tight">
-      <?php echo esc_html($page['title']); ?>
-    </h1>
-
-    <!-- Article Content -->
-    <article class="prose prose-slate max-w-none text-slate-600 leading-relaxed space-y-6">
-      <?php 
-      // Apply wordpress default content formatting filter
-      echo apply_filters('the_content', $page['content']); 
-      ?>
-    </article>
-
-  </div>
+    </div>
+  </section>
 </main>
-
-<?php
-// Render footer
-$this->renderFooter($footer_type ?? 'default');
-?>
+<?php $this->renderFooter($footer_type ?? 'default');

@@ -578,3 +578,10 @@
 .ui-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .4); transition: width var(--ui-base) var(--ui-ease), background-color var(--ui-base) var(--ui-ease); }
 .ui-dot.is-active { width: 26px; background: #fff; }
 .ui-dot:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* WordPress captions/figures inside long-form content */
+.ui-prose figure, .ui-prose .wp-caption { display: block !important; width: auto !important; max-width: 100% !important; }
+.ui-prose .wp-caption-text, .ui-prose figcaption { display: block !important; width: auto !important; }
+.ui-prose .aligncenter { margin-inline: auto; }
+.ui-prose .alignleft { float: left; margin: .3em 1.5em 1em 0; max-width: 50%; }
+.ui-prose .alignright { float: right; margin: .3em 0 1em 1.5em; max-width: 50%; }

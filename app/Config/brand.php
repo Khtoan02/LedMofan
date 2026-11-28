@@ -34,10 +34,10 @@ return [
         ['label' => 'Văn phòng Hà Nội', 'address' => 'Số 126 Hoàng Quốc Việt, Cầu Giấy, Hà Nội'],
     ],
 
-    // Official site: "Bảo hành uy tín ... lên đến 36 tháng" (project pages say 12–24 — confirm)
+    // Warranty policy page: "18 – 36 tháng (tùy hợp đồng)", technician on site within 36h.
     'promises' => [
         ['icon' => 'ph-seal-check',   'title' => 'Chính hãng CO/CQ',      'text' => 'Linh kiện chính hãng 100%, đủ CO/CQ chứng minh nguồn gốc.'],
-        ['icon' => 'ph-shield-check', 'title' => 'Bảo hành đến 36 tháng', 'text' => 'Chính sách bảo hành dài hạn, xử lý tận nơi.'],
+        ['icon' => 'ph-shield-check', 'title' => 'Bảo hành 18–36 tháng',  'text' => 'Tuỳ hợp đồng, tính từ ngày bàn giao đưa vào sử dụng.'],
         ['icon' => 'ph-headset',      'title' => 'Hỗ trợ 24/7',           'text' => 'Đường dây nóng kỹ thuật luôn sẵn sàng.'],
         ['icon' => 'ph-map-trifold',  'title' => 'Khảo sát miễn phí',     'text' => 'Kỹ sư khảo sát và tư vấn tận nơi.'],
     ],
@@ -47,7 +47,7 @@ return [
         ['icon' => 'ph-heart',          'title' => 'Sự hài lòng của khách hàng', 'text' => 'Sự hài lòng của bạn không phải là đích đến, mà là la bàn dẫn lối.'],
         ['icon' => 'ph-seal-check',     'title' => 'Sản phẩm chính hãng',        'text' => 'Linh kiện chính hãng 100%, có đầy đủ CO/CQ.'],
         ['icon' => 'ph-tag',            'title' => 'Giá cả cạnh tranh',          'text' => 'Nhập khẩu và phân phối trực tiếp, không qua trung gian.'],
-        ['icon' => 'ph-shield-check',   'title' => 'Bảo hành uy tín',            'text' => 'Bảo hành lên đến 36 tháng, hỗ trợ khách hàng 24/7.'],
+        ['icon' => 'ph-shield-check',   'title' => 'Bảo hành uy tín',            'text' => 'Bảo hành 18–36 tháng, kỹ thuật có mặt xử lý trong 36 giờ.'],
         ['icon' => 'ph-hard-hat',       'title' => 'Kỹ sư giàu kinh nghiệm',     'text' => 'Đội ngũ kỹ sư dự án đồng hành từ khảo sát đến bàn giao.'],
     ],
 
@@ -59,6 +59,39 @@ return [
         ['title' => 'Thi công & lắp đặt',  'text' => 'Đội kỹ thuật thi công trọn gói.'],
         ['title' => 'Hoàn thiện & bàn giao', 'text' => 'Nghiệm thu, hướng dẫn vận hành, bảo hành.'],
     ],
+
+    // "06 Bước lắp đặt màn hình LED tại LEDMofan" — installation service page
+    'install_steps' => [
+        ['title' => 'Tiếp nhận thông tin', 'text' => 'Bộ phận kinh doanh tiếp nhận nhu cầu và chuyển cho bộ phận kỹ thuật.'],
+        ['title' => 'Khảo sát và tư vấn',  'text' => 'Kỹ thuật khảo sát trực tiếp mặt bằng và tư vấn cấu hình.'],
+        ['title' => 'Ký hợp đồng',         'text' => 'Hai bên thống nhất điều khoản và ký kết hợp đồng.'],
+        ['title' => 'Thi công & lắp đặt',  'text' => 'Thi công theo đúng tiến độ hợp đồng.'],
+        ['title' => 'Hoàn thiện & bàn giao', 'text' => 'Nghiệm thu, hướng dẫn sử dụng, bảo quản và bảo dưỡng.'],
+        ['title' => 'Sửa chữa & bảo trì',  'text' => 'Sửa chữa, bảo trì hoặc thay mới trong thời gian bảo hành.'],
+    ],
+
+    // Warranty policy (https://ledmofan.com/chinh-sach-bao-hanh/)
+    'warranty' => [
+        'term'     => 'Sản phẩm được bảo hành 18 – 36 tháng (tùy hợp đồng) tính từ thời gian bàn giao đưa vào sử dụng.',
+        'response' => 'Kỹ thuật viên có mặt xử lý miễn phí sự cố trong vòng 36 giờ sau khi nhận được thông báo.',
+        'covered'  => [
+            'Sản phẩm còn trong thời hạn bảo hành.',
+            'Lỗi do nhà sản xuất hoặc do thi công, không do tác động của con người.',
+            'Còn đầy đủ giấy tờ, phiếu bảo hành.',
+        ],
+        'excluded' => [
+            'Mất phiếu bảo hành hoặc quá hạn bảo hành.',
+            'Trầy xước, bể móp, biến dạng do va đập.',
+            'Tự ý can thiệp, sửa chữa ở nơi khác.',
+            'Chập cháy do nguồn điện, thiên tai, lũ lụt.',
+        ],
+    ],
+
+    // Video wall brands listed on https://ledmofan.com/man-hinh-ghep/
+    'videowall_brands' => ['Orion', 'Vestel'],
+
+    // Product lines on https://ledmofan.com/led-trang-tri-toa-nha/
+    'building_lines' => ['LED thanh kiến trúc HHX', 'LED điểm phi 30', 'Bóng LED phi 34 DMX'],
 
     // "Tuyên ngôn về chất lượng" — about page
     'values' => [

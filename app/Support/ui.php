@@ -254,7 +254,8 @@ function ledmofan_ui_project_card(array $project, $sizes = '(max-width: 640px) 8
 
 /** Numbered 5-step process. */
 function ledmofan_ui_process(array $steps) {
-    echo '<ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" data-reveal-group>';
+    $cols = count($steps) === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-3';
+    echo '<ol class="grid sm:grid-cols-2 ' . $cols . ' gap-3 sm:gap-4" data-reveal-group>';
     foreach ($steps as $index => $step) {
         echo '<li class="ui-card p-6 lg:p-7 flex flex-col">';
         echo '<span class="text-[13px] font-semibold text-brand-600">' . esc_html(sprintf('%02d', $index + 1)) . '</span>';
@@ -263,4 +264,30 @@ function ledmofan_ui_process(array $steps) {
         echo '</li>';
     }
     echo '</ol>';
+}
+
+/** Content typed in the WordPress editor for a template page (shown only when present). */
+function ledmofan_ui_page_content(array $page, $class = 'ui-section') {
+    $content = trim((string) ($page['content'] ?? ''));
+    if ($content === '' || wp_strip_all_tags($content) === '') {
+        return;
+    }
+    echo '<section class="' . esc_attr($class) . '"><div class="ui-container"><div class="ui-prose max-w-[820px] mx-auto" data-reveal>';
+    echo apply_filters('the_content', $content);
+    echo '</div></div></section>';
+}
+
+/** Icon + title + text tiles. $items: [{icon,title,text}] */
+function ledmofan_ui_feature_grid(array $items, $cols = 'sm:grid-cols-2 lg:grid-cols-4') {
+    echo '<ul class="grid grid-cols-1 ' . esc_attr($cols) . ' gap-3 sm:gap-4" data-reveal-group>';
+    foreach ($items as $item) {
+        echo '<li class="ui-card p-6 sm:p-7">';
+        if (!empty($item['icon'])) {
+            echo '<span class="grid place-items-center w-12 h-12 rounded-2xl bg-brand-50 text-brand-600"><i class="ph ' . esc_attr($item['icon']) . ' text-[24px]" aria-hidden="true"></i></span>';
+        }
+        echo '<h3 class="ui-h3 mt-6 !text-[18px]">' . esc_html($item['title']) . '</h3>';
+        echo '<p class="mt-2 text-[14.5px] text-ui-muted leading-relaxed">' . esc_html($item['text']) . '</p>';
+        echo '</li>';
+    }
+    echo '</ul>';
 }
