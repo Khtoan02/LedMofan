@@ -73,20 +73,10 @@ class PageController extends Controller {
             'about' => 'about', 'building_led' => 'buildingLed', 'services' => 'services', 'projects' => 'projects',
             'commitment' => 'commitment', 'careers' => 'careers', 'job_detail' => 'jobDetail', 'contact' => 'contact',
         ];
-        $aliases = [
-            'about' => ['gioi-thieu', 've-chung-toi', 'gioi-thieu-ledmofan'],
-            'services' => ['dich-vu', 'lap-dat-man-hinh-led', 'dich-vu-lap-dat'],
-            'contact' => ['lien-he'],
-            'commitment' => ['cam-ket-chat-luong-dich-vu', 'cam-ket-chat-luong'],
-            'careers' => ['tuyen-dung'],
-            'building_led' => ['led-trang-tri-toa-nha'],
-            'projects' => ['du-an'],
-        ];
-
         $config = require get_template_directory() . '/app/Config/pages.php';
         $overrides = get_option('ledmofan_managed_page_slugs', []);
         foreach ($actions as $key => $action) {
-            $slugs = $aliases[$key] ?? [];
+            $slugs = $config[$key]['aliases'] ?? [];
             if (!empty($config[$key]['slug'])) $slugs[] = $config[$key]['slug'];
             if (is_array($overrides) && !empty($overrides[$key])) $slugs[] = $overrides[$key];
             if (in_array($slug, $slugs, true)) {
