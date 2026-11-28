@@ -1,6 +1,6 @@
 <?php
 /**
- * LED Mofan — footer (2026 light UI, dark base).
+ * LEDMofan — footer: rounded light card, same language as the header.
  */
 
 defined('ABSPATH') || exit;
@@ -23,7 +23,7 @@ $columns = [
     ],
     __('Công ty', 'ledmofan') => [
         [__('Giới thiệu', 'ledmofan'), ledmofan_managed_page_url('about')],
-                [__('Dịch vụ lắp đặt', 'ledmofan'), ledmofan_managed_page_url('services')],
+        [__('Dịch vụ lắp đặt', 'ledmofan'), ledmofan_managed_page_url('services')],
         [__('Tin tức', 'ledmofan'), ledmofan_managed_page_url('blog')],
         [__('Cam kết chất lượng', 'ledmofan'), ledmofan_managed_page_url('commitment')],
         [__('Tuyển dụng', 'ledmofan'), ledmofan_managed_page_url('careers')],
@@ -38,48 +38,59 @@ $columns = [
 ];
 ?>
 <footer id="site-footer" class="ui-footer">
-  <div class="ui-container pt-16 sm:pt-20 pb-10">
-    <div class="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+  <div class="ui-container pb-5 sm:pb-6">
+    <div class="ui-footer-card">
 
-      <div class="max-w-[420px]">
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="inline-flex items-center rounded-2xl bg-white px-4 py-3" aria-label="LEDMofan">
-          <img src="<?php echo esc_url($footer_logo); ?>" alt="LEDMofan" width="148" height="36" loading="lazy" class="h-9 w-auto">
-        </a>
-        <p class="mt-6 text-[15px] leading-relaxed"><?php echo esc_html($brand['description']); ?></p>
+      <!-- Top: brand + call to action -->
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 pb-10 sm:pb-12 border-b border-ui-line">
+        <div class="max-w-[520px]">
+          <a href="<?php echo esc_url(home_url('/')); ?>" class="inline-flex" aria-label="LEDMofan">
+            <img src="<?php echo esc_url($footer_logo); ?>" alt="LEDMofan" width="164" height="40" loading="lazy" class="h-10 w-auto">
+          </a>
+          <p class="mt-5 text-[clamp(1.25rem,1.1rem+.6vw,1.6rem)] leading-snug font-medium tracking-tight text-ui-ink"><?php echo esc_html($brand['tagline']); ?>.</p>
+          <p class="mt-3 text-[15px] leading-relaxed text-ui-muted"><?php echo esc_html($brand['description']); ?></p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="<?php echo esc_url(ledmofan_managed_page_url('contact')); ?>" class="ui-btn ui-btn--primary"><?php esc_html_e('Nhận báo giá', 'ledmofan'); ?><i class="ph ph-arrow-right ui-btn-arrow" aria-hidden="true"></i></a>
+          <a href="<?php echo esc_url($brand['hotline_tel']); ?>" class="ui-btn ui-btn--light"><i class="ph ph-phone" aria-hidden="true"></i><?php echo esc_html($brand['hotline']); ?></a>
+        </div>
+      </div>
 
-        <div class="mt-8 grid gap-3 text-[15px]">
-          <a href="<?php echo esc_url($brand['hotline_tel']); ?>" class="flex items-center gap-3 text-white"><i class="ph ph-phone text-[18px] text-brand-400" aria-hidden="true"></i><?php echo esc_html($brand['hotline']); ?><span class="text-white/50 text-[13px]">· 24/7</span></a>
-          <a href="mailto:<?php echo esc_attr($brand['email']); ?>" class="flex items-center gap-3"><i class="ph ph-envelope-simple text-[18px] text-brand-400" aria-hidden="true"></i><?php echo esc_html($brand['email']); ?></a>
+      <!-- Middle: contact + links -->
+      <div class="grid gap-10 lg:gap-12 lg:grid-cols-[1.25fr_2fr] py-10 sm:py-12">
+        <div class="grid gap-3 content-start">
+          <a href="mailto:<?php echo esc_attr($brand['email']); ?>" class="ui-footer-contact"><i class="ph ph-envelope-simple" aria-hidden="true"></i><span><span class="ui-footer-label"><?php esc_html_e('Email', 'ledmofan'); ?></span><?php echo esc_html($brand['email']); ?></span></a>
+          <a href="<?php echo esc_url($brand['hotline_tel']); ?>" class="ui-footer-contact"><i class="ph ph-headset" aria-hidden="true"></i><span><span class="ui-footer-label"><?php esc_html_e('Hotline 24/7', 'ledmofan'); ?></span><?php echo esc_html($brand['hotline']); ?></span></a>
           <?php foreach ($brand['offices'] as $office): ?>
-            <p class="flex items-start gap-3"><i class="ph ph-map-pin text-[18px] text-brand-400 mt-0.5" aria-hidden="true"></i><span><span class="block text-white/90"><?php echo esc_html($office['label']); ?></span><?php echo esc_html($office['address']); ?></span></p>
+            <a href="https://www.google.com/maps/search/?api=1&query=<?php echo rawurlencode($office['address']); ?>" target="_blank" rel="noopener" class="ui-footer-contact"><i class="ph ph-map-pin" aria-hidden="true"></i><span><span class="ui-footer-label"><?php echo esc_html($office['label']); ?></span><?php echo esc_html($office['address']); ?></span></a>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <?php foreach ($columns as $title => $links): ?>
+            <nav aria-label="<?php echo esc_attr($title); ?>">
+              <p class="ui-footer-title"><?php echo esc_html($title); ?></p>
+              <ul class="grid gap-2.5">
+                <?php foreach ($links as [$label, $url]): ?>
+                  <li><a class="ui-footer-link" href="<?php echo esc_url($url); ?>"><?php echo esc_html($label); ?></a></li>
+                <?php endforeach; ?>
+              </ul>
+            </nav>
           <?php endforeach; ?>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-10">
-        <?php foreach ($columns as $title => $links): ?>
-          <nav aria-label="<?php echo esc_attr($title); ?>">
-            <p class="ui-footer-title"><?php echo esc_html($title); ?></p>
-            <ul class="grid gap-3 text-[15px]">
-              <?php foreach ($links as [$label, $url]): ?>
-                <li><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($label); ?></a></li>
-              <?php endforeach; ?>
-            </ul>
-          </nav>
-        <?php endforeach; ?>
+      <!-- Bottom -->
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-5 pt-6 border-t border-ui-line text-[13px] text-ui-muted">
+        <p>© <?php echo esc_html(wp_date('Y')); ?> <?php echo esc_html($brand['legal_name']); ?> · <?php echo esc_html(sprintf(__('MST %1$s, cấp bởi %2$s', 'ledmofan'), $brand['tax_id'], $brand['tax_issuer'])); ?></p>
+        <div class="flex items-center gap-2">
+          <a href="<?php echo esc_url($brand['facebook']); ?>" target="_blank" rel="noopener" class="ui-footer-social" aria-label="Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="<?php echo esc_url($brand['zalo']); ?>" target="_blank" rel="noopener" class="ui-footer-social !w-auto px-3.5 text-[12.5px] font-semibold" aria-label="Zalo">Zalo</a>
+          <a href="<?php echo esc_url($brand['map']); ?>" target="_blank" rel="noopener" class="ui-footer-social" aria-label="<?php esc_attr_e('Bản đồ', 'ledmofan'); ?>"><i class="ph ph-map-trifold" aria-hidden="true"></i></a>
+        </div>
       </div>
-    </div>
 
-    <div class="mt-16 pt-8 border-t border-white/10 flex flex-col-reverse lg:flex-row gap-6 lg:items-center lg:justify-between text-[13px]">
-      <div class="grid gap-1">
-        <p>© <?php echo esc_html(wp_date('Y')); ?> <?php echo esc_html($brand['legal_name']); ?>.</p>
-        <p class="text-white/45"><?php echo esc_html(sprintf(__('MST: %1$s — Cấp bởi %2$s', 'ledmofan'), $brand['tax_id'], $brand['tax_issuer'])); ?></p>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="<?php echo esc_url($brand['facebook']); ?>" target="_blank" rel="noopener" class="grid place-items-center w-10 h-10 rounded-full bg-white/5 hover:bg-white/15" aria-label="Facebook"><i class="ph ph-facebook-logo text-[18px]" aria-hidden="true"></i></a>
-        <a href="<?php echo esc_url($brand['zalo']); ?>" target="_blank" rel="noopener" class="grid place-items-center w-10 h-10 rounded-full bg-white/5 hover:bg-white/15 text-[12px] font-semibold" aria-label="Zalo">Zalo</a>
-        <a href="<?php echo esc_url($brand['map']); ?>" target="_blank" rel="noopener" class="grid place-items-center w-10 h-10 rounded-full bg-white/5 hover:bg-white/15" aria-label="<?php esc_attr_e('Bản đồ', 'ledmofan'); ?>"><i class="ph ph-map-trifold text-[18px]" aria-hidden="true"></i></a>
-      </div>
+      <p class="ui-footer-wordmark" aria-hidden="true">LEDMofan</p>
     </div>
   </div>
 </footer>
