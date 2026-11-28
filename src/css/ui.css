@@ -469,42 +469,62 @@
 .ui-quickbar .is-primary { background: var(--ui-brand); color: #fff; }
 @media (min-width: 1200px) { .ui-quickbar { display: none; } }
 
-/* ── Footer: rounded light card, mirrors the header pill ───── */
-.ui-footer { color: var(--ui-body); }
-.ui-footer-card {
-  position: relative; overflow: hidden; isolation: isolate;
-  padding: clamp(28px, 5vw, 56px) clamp(22px, 5vw, 56px) clamp(20px, 3vw, 28px);
-  border-radius: clamp(28px, 3vw, 36px);
-  background: var(--ui-surface);
-  box-shadow: inset 0 0 0 1px rgba(227, 232, 239, .8), 0 24px 60px -40px rgba(11, 18, 32, .25);
+/* ── Footer: airy, hairline-separated, giant fading wordmark ── */
+.ui-footer { position: relative; overflow: hidden; color: var(--ui-body); border-top: 1px solid var(--ui-line); background: linear-gradient(180deg, var(--ui-bg) 0%, #fff 100%); }
+.ui-footer-grid {
+  display: grid; gap: 40px 32px; padding-block: clamp(48px, 7vw, 88px) clamp(32px, 5vw, 56px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.ui-footer-card::before {
-  content: ""; position: absolute; z-index: -1; right: -12%; top: -40%; width: 60%; aspect-ratio: 1;
-  border-radius: 999px; background: radial-gradient(closest-side, rgba(19, 181, 234, .10), transparent); pointer-events: none;
+.ui-footer-brand, .ui-footer-contact-col { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .ui-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ui-footer-contact-col { grid-column: auto; }
 }
-.ui-footer-title { font-size: 13px; font-weight: 600; color: var(--ui-ink); margin-bottom: 14px; }
-.ui-footer-link { font-size: 15px; color: var(--ui-muted); transition: color var(--ui-fast) var(--ui-ease); }
+@media (min-width: 1100px) {
+  .ui-footer-grid { grid-template-columns: 1.35fr 1fr 1fr 1fr 1.3fr; gap: 32px; }
+  .ui-footer-brand { grid-column: auto; }
+}
+.ui-footer-title { font-size: 13px; font-weight: 600; color: var(--ui-ink); margin-bottom: 18px; }
+.ui-footer-link { font-size: 14.5px; color: var(--ui-muted); transition: color var(--ui-fast) var(--ui-ease); }
 .ui-footer-link:hover { color: var(--ui-brand-600); }
-.ui-footer-contact {
-  display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 18px;
-  font-size: 15px; color: var(--ui-ink); background: var(--ui-bg);
-  transition: background-color var(--ui-fast) var(--ui-ease), transform var(--ui-base) var(--ui-ease);
-}
-.ui-footer-contact:hover { background: var(--ui-brand-50); }
-.ui-footer-contact > .ph { font-size: 20px; color: var(--ui-brand-600); margin-top: 2px; flex-shrink: 0; }
-.ui-footer-label { display: block; font-size: 12.5px; color: var(--ui-muted); margin-bottom: 2px; }
 .ui-footer-social {
-  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; font-size: 18px;
-  color: var(--ui-body); background: var(--ui-bg); transition: background-color var(--ui-fast) var(--ui-ease), color var(--ui-fast) var(--ui-ease);
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; font-size: 17px;
+  color: var(--ui-body); background: #fff; box-shadow: inset 0 0 0 1px var(--ui-line);
+  transition: background-color var(--ui-fast) var(--ui-ease), color var(--ui-fast) var(--ui-ease), box-shadow var(--ui-fast) var(--ui-ease);
 }
-.ui-footer-social:hover { background: var(--ui-ink); color: #fff; }
+.ui-footer-social:hover { background: var(--ui-ink); color: #fff; box-shadow: none; }
+.ui-footer-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  padding-block: 22px; border-top: 1px solid var(--ui-line); font-size: 13px; color: var(--ui-muted);
+}
 .ui-footer-wordmark {
-  margin: clamp(20px, 3vw, 32px) 0 calc(clamp(56px, 14vw, 190px) * -0.32);
-  font-size: clamp(56px, 14vw, 190px); line-height: .9; font-weight: 600; letter-spacing: -.055em; text-align: center;
-  background: linear-gradient(180deg, #E6EBF2 0%, rgba(230, 235, 242, 0) 92%);
+  margin: 0 0 -0.2em; padding-inline: 2vw;
+  font-size: clamp(64px, 19.5vw, 340px); line-height: .82; font-weight: 600; letter-spacing: -.06em; text-align: center;
+  background: linear-gradient(180deg, #DCE3EC 0%, rgba(220, 227, 236, .35) 55%, rgba(220, 227, 236, 0) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   user-select: none; pointer-events: none; white-space: nowrap;
 }
+
+/* ── Floating contact buttons ─────────────────────────────────── */
+.ui-float { position: fixed; right: 20px; bottom: 24px; z-index: 180; display: none; flex-direction: column; align-items: flex-end; gap: 12px; }
+@media (min-width: 1200px) { .ui-float { display: flex; } }
+.ui-float a { transition: transform var(--ui-base) var(--ui-ease), box-shadow var(--ui-base) var(--ui-ease); }
+.ui-float a:hover { transform: translateY(-2px); }
+.ui-float-zalo {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px;
+  background: #0068FF; color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em;
+  box-shadow: 0 12px 28px -10px rgba(0, 104, 255, .6);
+}
+.ui-float-call {
+  position: relative; display: flex; align-items: center; gap: 10px; height: 56px; padding: 6px 20px 6px 6px; border-radius: 999px;
+  background: var(--ui-ink); color: #fff; box-shadow: 0 14px 30px -12px rgba(11, 18, 32, .55);
+}
+.ui-float-call-icon { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--ui-brand); font-size: 20px; }
+.ui-float-call-icon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(19, 181, 234, .55); animation: ui-ring 2.2s var(--ui-ease) infinite; }
+.ui-float-call-text { display: grid; line-height: 1.15; }
+.ui-float-call-text span { font-size: 11.5px; color: rgba(255, 255, 255, .65); }
+.ui-float-call-text strong { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+@keyframes ui-ring { 0% { box-shadow: 0 0 0 0 rgba(19, 181, 234, .55); } 70% { box-shadow: 0 0 0 14px rgba(19, 181, 234, 0); } 100% { box-shadow: 0 0 0 0 rgba(19, 181, 234, 0); } }
 
 /* ── Page scaffolding ───────────────────────────────────────── */
 /* Space reserved under the floating header (12px offset + 64px bar + 12–20px air). */
@@ -611,4 +631,3 @@
 .ui-prose .aligncenter { margin-inline: auto; }
 .ui-prose .alignleft { float: left; margin: .3em 1.5em 1em 0; max-width: 50%; }
 .ui-prose .alignright { float: right; margin: .3em 0 1em 1.5em; max-width: 50%; }
-@media (max-width: 639px) { .ui-footer-wordmark { display: none; } }

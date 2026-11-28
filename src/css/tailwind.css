@@ -1359,60 +1359,7 @@
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Mobile Typography and Button Optimizations */
-@media (max-width: 767px) {
-  /* Paragraphs */
-  p, .prose-custom p, .prose p, .entry-content p {
-    font-size: 14px !important;
-    line-height: 1.6 !important;
-  }
-  
-  /* Heading 2 */
-  h2, .prose-custom h2, .prose h2, .entry-content h2, .woocommerce-loop-product__title {
-    font-size: 20px !important;
-    line-height: 1.3 !important;
-    margin-top: 0 !important;
-    margin-bottom: 0.5rem !important;
-  }
-  
-  /* Heading 1 */
-  h1, .prose-custom h1, .prose h1, .entry-content h1, .product_title {
-    font-size: 32px !important;
-    line-height: 1.2 !important;
-  }
-  
-  /* Descriptions, Notes, Annotations */
-  .desc, .description, .note, .notes, .metadata, .meta, .annotation, .comment, .info-text, .text-xs, .caption, figcaption, .woocommerce-product-details__short-description {
-    font-size: 14px !important;
-    line-height: 1.5 !important;
-  }
-  
-  /* Buttons Adjustment */
-  button, 
-  .btn, 
-  .button, 
-  input[type="submit"], 
-  input[type="button"], 
-  .single_add_to_cart_button,
-  .woocommerce-button,
-  .mega-highlight-cta,
-  a[class*="items-center"][class*="justify-center"][class*="px-6"][class*="py-3"],
-  a[class*="bg-gradient-to-r"][class*="from-accent-cyan"] {
-    font-size: 14px !important;
-    padding: 8px 16px !important; /* Reduced padding for mobile */
-    margin-top: 0.5rem !important;
-    margin-bottom: 0.5rem !important;
-    height: auto !important;
-    min-height: 38px !important;
-  }
-
-  /* Specific spacing tweaks for elements on mobile */
-  .single-product-container button.single_add_to_cart_button {
-    padding: 8px 16px !important;
-    font-size: 14px !important;
-    height: 40px !important;
-  }
-}
+/* Mobile sizing is handled by the fluid type scale in ui.css (clamp), no global overrides. */
 
 /* ================================================================
    WORDPRESS & GUTEBUG CONTENT STYLING OVERRIDES (Prose & Entry Content)
