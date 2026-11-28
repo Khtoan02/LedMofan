@@ -27,7 +27,7 @@ return [
             ['label' => 'Giới thiệu chung', 'url' => ledmofan_managed_page_url('about'), 'icon' => 'info', 'tone' => 'cyan'],
             ['label' => 'Dịch vụ chuyên nghiệp', 'url' => ledmofan_managed_page_url('services'), 'icon' => 'tool', 'tone' => 'cyan'],
             ['label' => 'Dự án đã thi công', 'url' => ledmofan_managed_page_url('projects'), 'icon' => 'document', 'tone' => 'green'],
-            ['label' => 'Tin tức & Blog', 'url' => home_url('/tin-tuc-su-kien/'), 'icon' => 'newspaper', 'tone' => 'cyan'],
+            ['label' => 'Tin tức & Blog', 'url' => ledmofan_managed_page_url('blog'), 'icon' => 'newspaper', 'tone' => 'cyan'],
             ['label' => 'Cam kết chất lượng', 'url' => ledmofan_managed_page_url('commitment'), 'icon' => 'shield', 'tone' => 'green'],
             ['label' => 'Tuyển dụng', 'url' => ledmofan_managed_page_url('careers'), 'icon' => 'user', 'tone' => 'slate'],
             ['label' => 'Liên hệ tư vấn', 'url' => ledmofan_managed_page_url('contact'), 'icon' => 'phone', 'tone' => 'cyan'],
@@ -202,7 +202,7 @@ return [
         'label' => 'Tin Tức & Blog',
         'enabled' => false,
         'kind' => 'dropdown',
-        'url' => home_url('/tin-tuc-su-kien/'),
+        'url' => ledmofan_managed_page_url('blog'),
         'items' => [
             ['label' => 'Blog về màn hình LED', 'url' => $category_url('blog-man-hinh-led'), 'icon' => 'monitor', 'tone' => 'cyan'],
             ['label' => 'Blog về âm thanh', 'url' => $category_url('blog-am-thanh'), 'icon' => 'speaker', 'tone' => 'green'],
